@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+<style>
+#dataTables-messagesList tr:nth-child(even) {background-color: #f2f2f2;}
+#dataTables-messagesList tr:nth-child(odd) {background-color: #f2f2f2;}
+#dataTables-messagesList th {background-color: #ffffff;}
+.unreadClass {
+	background-color: #ffffff !important;
+}
+</style>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+
+	<!-- Page content -->
+	<div class="page-content">
+
+		<div th:replace="fragments/common_navbar::sidebar" >Sidebar goes here</div>
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2"></i> 
+						<span th:text="${headerText}" class="font-weight-semibold">Dashboard></span></h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+
+			<!-- Content area -->
+			<div class="content pt-0">
+
+				
+
+
+				<!-- Dashboard content -->
+				<div class="row">
+					<div class="col-sm-6 col-xl-4">
+						<div class="card card-body">
+							<div class="media mb-3">
+								<div class="media-body">
+									<h1 th:text="${projSummary.totalCount}" class="font-weight-semibold mb-0">10</h1>
+									<span class="text-muted">Total Projects</span>
+								</div>
+
+								<div class="ml-3 align-self-center">
+									<i class="icon-paste2 icon-2x text-violet-400 opacity-75"></i>
+								</div>
+							</div>
+
+							<div class="progress mb-2" style="height: 0.125rem;">
+								<div class="progress-bar bg-violet-400" th:style="'width: ' + (${projSummary.percentComplete != null} ? ${projSummary.percentComplete} : '0') + '%'">
+									<span class="sr-only">67% Complete</span>
+								</div>
+							</div>
+
+							<div>
+				                <span th:text="${projSummary.percentComplete != null} ? ${projSummary.percentComplete} : '0' +'%'" class="float-right">67%</span>
+				                <span th:text="${projSummary.summaryDesc}">Submitted 7 out of 11</span>	
+			                </div>
+						</div>
+					</div>					
+
+					<div class="col-sm-6 col-xl-4">
+						<div class="card card-body">
+							<div class="media mb-3">
+								<div class="media-body">
+									<h1 th:text="${homeworkSummary.totalCount}" class="font-weight-semibold mb-0">58</h1>
+									<span class="text-muted">Total Homeworks</span>
+								</div>
+								
+								<div class="mr-3 align-self-center">
+									<i class="icon-books icon-2x text-blue-800 opacity-75"></i>
+								</div>
+							</div>
+
+							<div class="progress mb-2" style="height: 0.125rem;">
+								<div class="progress-bar bg-blue-800" th:style="'width: ' + (${homeworkSummary.percentComplete != null} ? ${homeworkSummary.percentComplete} : '0') + '%'">
+									<span class="sr-only">67% Complete</span>
+								</div>
+							</div>
+			                
+			                <div>
+			                	<span th:text="${homeworkSummary.percentComplete != null} ? ${homeworkSummary.percentComplete} : '0' + '%'" class="float-right">67%</span>
+			                	<span th:text="${homeworkSummary.summaryDesc}">Submitted 45 out of 58</span>
+			                </div>
+						</div>
+					</div>
+					
+					<div class="col-sm-6 col-xl-4">
+						<div class="card card-body">
+							<div class="media mb-3">
+								<div class="media-body">
+									<h1 th:text="${examSummary.totalCount}" class="font-weight-semibold mb-0">32</h1>
+									<span class="text-muted">Total Exams</span>
+								</div>
+
+								<div class="ml-3 align-self-center">
+									<i class="icon-drawer3 icon-2x text-green-800 opacity-75"></i>
+								</div>
+							</div>
+
+							<div class="progress mb-2" style="height: 0.125rem;">
+								<div class="progress-bar bg-green-800" th:style="'width: ' + (${examSummary.percentComplete != null} ? ${examSummary.percentComplete} : '0') + '%'">
+									<span class="sr-only">80% Complete</span>
+								</div>
+							</div>
+			                
+			                <div>
+			                	<span th:text="${examSummary.percentComplete != null} ? ${examSummary.percentComplete} : '0' + '%'" class="float-right">80%</span>
+			                	<span th:text="${examSummary.summaryDesc}">Taken 28 out of 32</span>
+			                </div>
+						</div>
+					</div>
+					
+					
+				</div>	
+
+				<div class="row">
+					<div class="col-xl-12">
+					
+						<!-- Subject List -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Subject List</h5>								
+							</div>
+							
+							<table class="table table-bordered table-hover" id="dataTables-subjectList">							
+								<thead>
+									<tr>
+										<th>Subject Name</th>
+										<th>Teacher Name</th>
+										<th>Projects</th>
+										<th>Homeworks</th>
+										<th>Exams</th>						
+										<th class="text-center">Actions</th>						
+									</tr>
+								</thead>
+								<tbody>
+									
+								</tbody>
+							</table>							
+						</div>
+						<!-- /Subject List -->
+						
+						<!-- Items That Need Attention List -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Items That Need Attention</h5>								
+							</div>
+							
+							<table class="table table-bordered table-hover" id="dataTables-needAttentionList">							
+								<thead>
+									<tr>
+										<th>Student Name</th>
+										<th>Subject Name</th>
+										<th>Section Name</th>
+										<th>Item</th>
+										<th>Date</th>
+										<th>Status</th>
+										<th>Actions</th>						
+									</tr>
+								</thead>
+								<tbody>
+									
+								</tbody>
+							</table>							
+						</div>
+						<!-- /Items That Need Attention List -->	
+					
+					</div>
+				</div>
+				
+				
+				<!-- /dashboard content -->
+
+			</div>
+			<!-- /content area -->
+
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+	
+	<script th:inline="javascript">
+    
+	    $(document).ready(function() {     
+	        
+	        $(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#dashboardNav").addClass("active");
+			
+			let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/ '';
+			let studentId = /*[[${studentId}]]*/ '';
+			
+			displaySubjectListDatatable();
+			displayNeedsAttentionListDatatable();
+			
+			function displaySubjectListDatatable(){
+	    		
+	    		var dataTable = $('#dataTables-subjectList').DataTable({	    			
+	    			"ajax" : {
+	    				url : contextRoot + "/parents/dashboardDto/"+studentId,
+	    				dataSrc: "sectionSubjectList",
+	    			},	    			
+	    			"lengthMenu": [5, 10, 25, 50],
+	    			"ordering": false,
+	                "columnDefs": [
+	    			    { "width": "5%", "targets": 5 }
+	    			],
+	    			"columns": [
+	    				{ 
+	    					data: "subjectName",
+	    					render : function(data, type, row, meta) {	    						
+	    						return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-teal-400 rounded-round btn-icon btn-sm'><span class='letter-icon'>"+ row.subjectIconLabel + "</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>" + data + "</a></div></div>";		    						
+	    					}
+	    				},
+	    				{ 
+	    					data: "teacherName",
+	    					render : function(data, type, row, meta) {	    						
+	    						return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-warning-400 rounded-round btn-icon btn-sm'><span class='letter-icon'>"+ row.teacherIconLabel + "</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>" + data + "</a></div></div>";		    						
+	    					}
+	    				},
+	    				{ data: "projectCount" },
+	    				{ data: "homeworkCount" },
+	    				{ data: "examCount" },	    				
+	    				{
+							data: "subjectId",
+							render: function(data, type, row, meta) {								
+								return "<a href='" + contextRoot + "/parents/subject_dashboard/"+studentId+"/"+data+"' class='list-icons-item'><i class='icon-select2'></i></a>";															
+							}
+						}
+	    			]
+	    		});  		
+	    	} //end displaySubjectListDatatable()
+	    	
+			function displayNeedsAttentionListDatatable(){
+	    		
+	    		var dataTable = $('#dataTables-needAttentionList').DataTable({	    			
+	    			"ajax" : {
+	    				url : contextRoot + "/parents/dashboardDto/"+studentId,
+	    				dataSrc: "needsAttentionList",
+	    			},	    			
+	    			"lengthMenu": [5, 10, 25, 50],
+	    			"ordering": false,
+	                "columnDefs": [
+	    			    { "width": "5%", "targets": 6 }
+	    			],
+	    			"columns": [
+	    				{ 
+	    					data: "studentName",
+	    					render : function(data, type, row, meta) {	    						
+	    						return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-success-400 rounded-round btn-icon btn-sm'><span class='letter-icon'>"+ row.studentIconLabel + "</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>" + data + "</a></div></div>";		    						
+	    					}
+	    				},
+	    				{ 
+	    					data: "subjectName",
+	    					render : function(data, type, row, meta) {	    						
+	    						return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-teal-400 rounded-round btn-icon btn-sm'><span class='letter-icon'>"+ row.subjectIconLabel + "</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>" + data + "</a></div></div>";		    						
+	    					}
+	    				},
+	    				{ 
+	    					data: "sectionName",
+	    					render : function(data, type, row, meta) {	    						
+	    						return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-warning-400 rounded-round btn-icon btn-sm'><span class='letter-icon'>"+ row.sectionIconLabel + "</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>" + "Grade " + data + "</a></div></div>";		    						
+	    					}
+	    				},
+	    				{ data: "itemType" },
+	    				{ data: "itemDate" },
+	    				{ 
+	    					data: "itemStatus",
+	    					render : function(data, type, row, meta) {	    						
+	    						return "<span class='badge bg-danger-400'>"+data+"</span>";		    						
+	    					}
+	    				},
+	    				{
+							data: "itemType",							
+							render: function(data, type, row, meta) {								
+								return "<div class='list-icons'><div class='dropdown'><a href='#' class='list-icons-item' data-toggle='dropdown'><i class='icon-menu9'></i></a><div class='dropdown-menu dropdown-menu-right'><a href='" + contextRoot + "/parents/chatblank_dashboard/" +data.substring(0, 1) + "/" + row.itemId + "' class='dropdown-item'><i class='icon-bubble-dots3'></i>Send Inquiry</a><a href='" + contextRoot + "/parents/" + data.toLowerCase() + "/viewdetails/" + row.itemId + "' class='dropdown-item'><i class='icon-search4'></i>View Details</a></div></div></div>";															
+							}
+						}
+	    			]
+	    		});  		
+	    	} //end displayNeedsAttentionListDatatable()
+	        
+	    });
+    
+    </script>
+
+</body>
+</html>

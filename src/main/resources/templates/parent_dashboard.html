@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+<!-- parent dashboard js and css goes here -->
+<link th:href="@{/parent_css/parent_dashboard.css}" rel="stylesheet" type="text/css">
+
+<style>
+#dataTables-messagesList tr:nth-child(even) {background-color: #f2f2f2;}
+#dataTables-messagesList tr:nth-child(odd) {background-color: #f2f2f2;}
+#dataTables-messagesList th {background-color: #ffffff;}
+.unreadClass {
+	background-color: #ffffff !important;
+}
+</style>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<div th:replace="fragments/common_navbar::sidebar" >Sidebar goes here</div>
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2"></i> <span class="font-weight-semibold">Dashboard</span></h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+
+			<!-- Content area -->
+			<div class="content pt-0">
+			
+				<div class="row">
+					<div class="col-xl-12">
+					
+						<!-- student list -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h6 class="card-title">Children</h6>								
+		                	</div>
+
+							<div class="card-body pb-0">
+								<div class="row">
+								
+								<th:block th:each="parent : ${session.parentStudentList}">
+									<div class="col-xl-4" id="childrenList">
+										<div class="media flex-column flex-sm-row mt-0 mb-3">
+				        					<div class="mr-sm-3 mb-2 mb-sm-0">
+												<div class="card-img-actions student-image">
+													<a href="#">
+														<img th:src="@{|/files/${parent.schoolId}/Student/${parent.studentId}|}" class="img-fluid img-preview rounded-circle" alt="">										
+													</a>
+												</div>
+											</div>
+
+				        					<div class="media-body">
+												<h6 class="media-title"><a th:href="@{|/parents/child/${parent.studentId}/dashboard|}" th:text="${parent.studentFirstName + ' ' + parent.studentLastName}">Student Name</a></h6>
+					                    		<ul class="text-muted mb-2 student-summary">
+					                    			<li class="student-summary-item" th:id="'P-' + ${parent.studentId}"></li>
+													<li class="student-summary-item" th:id="'H-' + ${parent.studentId}"></li>
+													<li class="student-summary-item" th:id="'E-' + ${parent.studentId}"></li>
+					                    		</ul>
+												<th:block th:text="|Section: Grade ${parent.studentSection}|">Grade and Section</th:block>
+											</div>
+										</div>
+									</div>
+								</th:block>
+								</div>
+							</div>
+						</div>
+						<!-- /student list -->
+						
+						<!-- Message List -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Messages and Notifications List</h5>
+								<div class="header-elements">
+									<div class="list-icons">
+										<a th:href="@{/parents/chatblank_dashboard/g/0}" class="list-icons-item">
+											<button type="button" class="btn bg-primary-400 btn-labeled">New Inquiry</button>											
+										</a>																				
+									</div>
+								</div>
+							</div>
+							
+							<table class="table table-bordered table-hover" id="dataTables-messagesList">							
+								<thead>
+									<tr>
+										<th>Date</th>
+										<th>Subject</th>
+										<th>Message Type</th>
+										<th>Actions</th>						
+									</tr>
+								</thead>
+								<tbody>
+									
+								</tbody>
+							</table>					
+							
+							
+						</div>
+						<!-- /Message List -->
+
+					</div>
+
+					
+				</div>
+				<!-- /dashboard content -->
+
+			</div>
+			<!-- /content area -->
+
+			<div th:replace="fragments/common::footer" >Page Footer goes here</div>
+		
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+	
+	<script th:inline="javascript">
+	
+		var request;
+		var timer;
+    
+	    $(document).ready(function() {     
+	    	
+	    	let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/ '';
+	        
+	        $(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#dashboardNav").addClass("active");
+			
+			loadingStart();
+			loadStudentsSummary();
+			displayMessagesDatatable();
+			
+			
+			function loadStudentsSummary(){
+				let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/ '';
+				
+				request = $.ajax({
+						url: contextRoot + "/parents/dashboard/children/ehpsummary", 
+						success: function(result){
+						
+							$.each( result , function(index, summary){
+								
+								var totalCompleted = summary.totalCompleted;
+								var totalCount = summary.totalCount;
+								
+								var $liElement = $("#"+ summary.type + "-" + summary.studentId);
+								var $iconElement = $liElement.find("i");
+								
+								if($liElement){
+									
+									var summaryText = totalCompleted + " out of " + totalCount + " Completed";
+									
+										if(summary.type == "P"){
+											$liElement.html(
+													"<i class='icon-book3 mr-1'></i> Project: " + summaryText
+											);
+											$liElement.addClass("loaded");
+										}
+										
+										
+										if(summary.type == "H"){
+											$liElement.html(
+													"<i class='icon-file-spreadsheet2 mr-1'></i> Homework: " + summaryText
+											);
+											$liElement.addClass("loaded");
+										}
+										
+										
+										if(summary.type == "E"){
+											$liElement.html(
+													"<i class='icon-file-text3 mr-1'></i> Exam: " + summaryText
+											);
+											$liElement.addClass("loaded");
+										}
+								}
+								
+							});
+						
+							
+							renderNoExamHomeworkProject();
+							clearTimeout(timer);
+							
+						}
+				});
+				
+			}
+
+
+			function renderNoExamHomeworkProject(){
+				
+				$("li[id^=P-]").not(".loaded").html(
+						"<i class='icon-book3 mr-1'></i> No project assign yet to student"
+				);
+				
+				$("li[id^=H-]").not(".loaded").html(
+						"<i class='icon-file-spreadsheet2 mr-1'></i> No homework assign yet to student"
+				);
+				
+				$("li[id^=E-]").not(".loaded").html(
+						"<i class='icon-file-text3 mr-1'></i> No exam assign yet to student"
+				);
+				
+			}
+
+
+			function loadingStart(){
+				$(".student-summary-item").html(
+						"<i class='spinner-border spinner-border-sm mr-1' role='status' aria-hidden='true'></i> Loading..."
+				);
+				
+				timer = setTimeout(loadingEnd, 4000);
+			}
+
+
+			function loadingEnd(){
+				
+				request.abort();
+				
+				$("li[id^=P-]").not(".loaded").html(
+						"<i class='icon-book3 mr-1'></i> Request timeout..."
+				);
+				
+				$("li[id^=H-]").not(".loaded").html(
+						"<i class='icon-file-spreadsheet2 mr-1'></i> Request timeout..."
+				);
+				
+				$("li[id^=E-]").not(".loaded").html(
+						"<i class='icon-file-text3 mr-1'></i> Request timeout..."
+				);
+				
+			}
+			
+			
+			function displayMessagesDatatable(){
+	    		
+	    		var dataTable = $('#dataTables-messagesList').DataTable({	    			
+	    			"ajax" : {
+	    				url : contextRoot + "/parents/messages",
+	    				dataSrc: "",
+	    			},
+	    			"createdRow": function( row, data, dataIndex){	    				
+	    				if(!data.readStatus){
+	    					$('td', row).addClass('unreadClass');
+	    				}	    				
+	                },
+	                "ordering": false,
+	                "columnDefs": [
+	    			    { "width": "5%", "targets": 3 }
+	    			],
+	    			"columns": [
+	    				{ data: "lastUpdated" },
+	    				{ data: "subject" },
+	    				{ 
+	    					data: "category",
+	    					render : function(data, type, row, meta) {
+	    						if(row.category === "General Inquiry"){
+	    							return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-primary rounded-round btn-icon btn-sm'><span class='letter-icon'>"+data.substring(0, 1)+"</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>"+data+"</a></div></div>";	
+	    						} else if(row.category === "Exam Inquiry"){
+	    							return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-teal rounded-round btn-icon btn-sm'><span class='letter-icon'>"+data.substring(0, 1)+"</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>"+data+"</a></div></div>";
+	    						} else if(row.category === "Project Inquiry"){
+	    							return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-pink rounded-round btn-icon btn-sm'><span class='letter-icon'>"+data.substring(0, 1)+"</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>"+data+"</a></div></div>";
+	    						} else {
+	    							return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-warning rounded-round btn-icon btn-sm'><span class='letter-icon'>"+data.substring(0, 1)+"</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>"+data+"</a></div></div>";
+	    						}
+	    					}
+	    				},
+	    				{
+							data: "messageThreadId",
+							render: function(data, type, row, meta) {								
+								return "<a href='" + contextRoot + "/parents/displayconversation/"+data+"' class='list-icons-item'><i class='icon-bubble-dots3'></i></a>";															
+							}
+						}
+	    			]
+	    		});  		
+	    	} //end displayMessagesDatatable()
+	        
+	    });
+    
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<!-- Main sidebar -->
+		<div th:replace="fragments/common_navbar::sidebar" ></div>
+		<!-- /main sidebar -->
+
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><span class="font-weight-semibold">File Library</span></h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+			<div class="content">
+
+				<div class="row">
+					<div class="col-sm-6 col-xl-3">
+						<div class="card card-body">
+							<div class="media mb-3">
+								<div class="media-body">
+									<h1 class="font-weight-semibold mb-0" th:text="${summary.totalPdf}">10</h1>
+									<span class="text-muted">Total PDF Files</span>
+								</div>
+
+								<div class="ml-3 align-self-center">
+									<i class="icon-file-pdf icon-2x text-danger-600"></i>
+								</div>
+							</div>							
+						</div>
+					</div>
+
+					<div class="col-sm-6 col-xl-3">
+						<div class="card card-body">
+							<div class="media mb-3">
+								<div class="media-body">
+									<h1 class="font-weight-semibold mb-0" th:text="${summary.totalWord}">58</h1>
+									<span class="text-muted">Total Word Files</span>
+								</div>
+								
+								<div class="mr-3 align-self-center">
+									<i class="icon-file-word icon-2x text-blue-800"></i>
+								</div>
+							</div>							
+						</div>
+					</div>
+					
+					<div class="col-sm-6 col-xl-3">
+						<div class="card card-body">
+							<div class="media mb-3">
+								<div class="media-body">
+									<h1 class="font-weight-semibold mb-0" th:text="${summary.totalExcel}">32</h1>
+									<span class="text-muted">Total Excel Files</span>
+								</div>
+
+								<div class="ml-3 align-self-center">
+									<i class="icon-file-excel icon-2x text-green-600"></i>
+								</div>
+							</div>							
+						</div>
+					</div>
+					
+					<div class="col-sm-6 col-xl-3">
+						<div class="card card-body">
+							<div class="media mb-3">
+								<div class="media-body">
+									<h1 class="font-weight-semibold mb-0" th:text="${summary.totalPowerpoint}">32</h1>
+									<span class="text-muted">Total Power Point Files</span>
+								</div>
+
+								<div class="ml-3 align-self-center">
+									<i class="icon-paypal icon-2x text-orange-600"></i>
+								</div>
+							</div>							
+						</div>
+					</div>
+					
+					<div class="col-sm-6 col-xl-3">
+						<div class="card card-body">
+							<div class="media mb-3">
+								<div class="media-body">
+									<h1 class="font-weight-semibold mb-0" th:text="${summary.totalImg}">32</h1>
+									<span class="text-muted">Total Image Files</span>
+								</div>
+
+								<div class="ml-3 align-self-center">
+									<i class="icon-images2 icon-2x text-violet-600"></i>
+								</div>
+							</div>							
+						</div>
+					</div>
+					
+					<div class="col-sm-6 col-xl-3">
+						<div class="card card-body">
+							<div class="media mb-3">
+								<div class="media-body">
+									<h1 class="font-weight-semibold mb-0" th:text="${summary.totalVideo}">32</h1>
+									<span class="text-muted">Total Video Files</span>
+								</div>
+
+								<div class="ml-3 align-self-center">
+									<i class="icon-youtube icon-2x text-danger-600"></i>
+								</div>
+							</div>							
+						</div>
+					</div>
+					
+					<div class="col-sm-6 col-xl-3">
+						<div class="card card-body">
+							<div class="media mb-3">
+								<div class="media-body">
+									<h1 class="font-weight-semibold mb-0" th:text="${summary.totalOthers}">32</h1>
+									<span class="text-muted">Total Other Files</span>
+								</div>
+
+								<div class="ml-3 align-self-center">
+									<i class="icon-file-music2 icon-2x text-purple-600"></i>
+								</div>
+							</div>							
+						</div>
+					</div>
+					
+					<div class="col-sm-6 col-xl-3">
+						<div class="card card-body">
+							<div class="media mb-3">
+								<div class="media-body">
+									<h1 class="font-weight-semibold mb-0" th:text="${summary.totalAllFiles}">32</h1>
+									<span class="text-muted">Total Files</span>
+								</div>
+
+								<div class="ml-3 align-self-center">
+									<i class="icon-archive icon-2x text-green-600"></i>
+								</div>
+							</div>							
+						</div>
+					</div>
+					
+					<!-- 
+					<div class="col-sm-6 col-xl-3" id="createNewFilesLink" style="cursor: pointer;">
+						<div class="card card-body">
+							<div class="media mb-3">
+								<div class="media-body">
+									<h1 class="font-weight-semibold mb-0">Add New File</h1>
+									<span class="text-muted">Click to Add Files</span>
+								</div>
+
+								<div class="ml-3 align-self-center">
+									<i class="icon-box-add icon-2x text-purple-600"></i>
+								</div>
+							</div>							
+						</div>
+					</div>
+					 -->
+								
+				</div>	
+				
+				<div class="row">
+					<div class="col-xl-12">
+						<!-- Class List -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">File Library Library</h5>
+								<div class="header-elements">
+									<div class="list-icons">
+										<a th:href="@{/teachers/createTeacherFile}" class="list-icons-item">
+											<button type="button" class="btn bg-primary-400">Add Files</button>											
+										</a>										
+									</div>
+								</div>								
+							</div>
+							
+							<table class="table table-bordered table-hover" id="dataTables-filesList">							
+								<thead>
+									<tr>
+										<th>File Name</th>
+										<th>Subject</th>
+										<th>Type</th>																
+									</tr>
+								</thead>
+								<tbody>
+									
+								</tbody>
+							</table>							
+						</div>
+						<!-- /Class List -->
+					</div>
+				</div>
+			</div>
+			<!-- /content area -->
+
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+	
+	<!-- Start of Javascript -->
+	<script th:inline="javascript">
+        
+		
+	
+    </script>
+    
+    <script th:inline="javascript">
+    	let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/'';
+    
+	    $('#createNewFilesLink').click(function(e) {
+
+	    	window.open(contextRoot + "/teachers/createTeacherFile");
+			
+		});
+    
+	    $(document).ready(function() {     
+	        
+	    	$(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#libraryNav").addClass("active");
+			
+			displayFileListDatatable();
+			
+			function displayFileListDatatable(){
+				
+				var dataTable = $('#dataTables-filesList').DataTable({	    			
+					"ajax" : {
+						url : contextRoot + "/teachers/teacherFileList",
+						dataSrc: "",
+					},	    			
+					"lengthMenu": [5, 10, 25, 50],
+					"ordering": false,
+		            "columnDefs": [
+					    { "width": "35%", "targets": 1 }
+					],
+					"columns": [
+						{ data: "originalFilename" },
+						{ data: "subjectName" },
+						{ data: "type" }
+					]
+				});  		
+			} //end displayFileListDatatable()
+	        
+	    });
+    
+    </script>
+</body>
+</html>

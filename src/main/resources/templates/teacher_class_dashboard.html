@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/common :: header('SPMS - Student Performance Management System')">
+
+</head>
+	
+<script>
+
+var studentJsonResponse = 
+	  [
+		{
+		  "studentId" : 1,
+		  "schoolId" : 1,
+		  "studentNo": "S00001",
+		  "username": "sian",
+		  "firstName": "Tom",
+		  "middleName": "D",
+		  "lastName": "Cruise",
+		  "mobile": "09154270248",
+		  "address": "Syracuse, NY",
+		  "birthDate": "July 3, 1962",
+		  "photo": "/images/student1.jpg",
+		  "project": "Projects 10 out of 15 Submitted",
+		  "homework": "Homework 10 out of 15 Completed",
+		  "exam": "Exams 10 out of 15 Completed"
+		},
+		{
+		  "studentId" : 1,
+		  "schoolId" : 1,
+		  "studentNo": "S00002",
+		  "username": "sjames",
+		  "firstName": "Robert",
+		  "middleName": "",
+		  "lastName": "Downey-Jr",
+		  "mobile": "09154270248",
+		  "Born At": "New York City, NY",
+		  "Birthdate": "April 4, 1965",
+		  "photo": "/images/student2.jpg",
+		  "project": "Projects 10 out of 15 Submitted",
+		  "homework": "Homework 10 out of 15 Completed",
+		  "exam": "Exams 10 out of 15 Completed"
+		},
+		{
+		  "studentId" : 1,
+		  "schoolId" : 1,
+		  "studentNo": "S0000",
+		  "username": "sjames",
+		  "firstName": "Dianne",
+		  "middleName": "",
+		  "lastName": "Downey-Jr",
+		  "mobile": "09154270248",
+		  "Born At": "New York City, NY",
+		  "Birthdate": "April 4, 1965",
+		  "photo": "/images/student3.jpg",
+		  "project": "Projects 10 out of 15 Submitted",
+		  "homework": "Homework 10 out of 15 Completed",
+		  "exam": "Exams 10 out of 15 Completed"
+		}
+	  ]
+	;
+	
+	function searchStudent(){
+		result = studentJsonResponse.filter(student => student.studentNo === 'S00001');
+		console.log(result);			
+	}
+	
+	function loadStudents(){
+		var divs = '';
+		var x = 0;
+		
+		studentJsonResponse.forEach(function(item, index, array) {
+		  console.log(item, index);
+		  
+		  			  
+		  divs +="<div class='media flex-column flex-sm-row mt-0 mb-3'>";
+		  divs +="<div class='mr-sm-3 mb-2 mb-sm-0'>";
+		  divs +="<div class='card-img-actions'>";
+		  divs +="<a href='#'>";
+		  divs +="<img src='" + item.photo + "' class='img-fluid img-preview rounded-circle' alt=''>";
+		  divs +="</a>";
+		  divs +="</div>";
+		  divs +="</div>";
+		  
+		  divs +="<div class='media-body'>";
+		  divs +="<h6 class='media-title'><a href='dashboard_student.html'>" + item.firstName + " " + item.lastName + "</a></h6>";
+		  divs +="<ul class='list-inline list-inline-dotted text-muted mb-2'>";
+		  divs +="<li class='list-inline-item'><i class='icon-book3 mr-2'></i> " + item.project + "</li>";
+		  divs +="<li class='list-inline-item'><i class='icon-file-spreadsheet2 mr-2'></i> " + item.homework + "</li>";
+		  divs +="<li class='list-inline-item'><i class='icon-file-text3 mr-2'></i> " + item.exam + "</li>";
+		  divs +="</ul>";
+		  divs +="Section: Grade 3 Diligence";
+		  divs +="</div>";
+		  divs +="</div>";
+		  //divs +="<a href='#'>";
+		  
+		  //if()
+		  
+		  
+		  
+		});
+		//console.log(result);			
+	}
+	
+	$(document).ready(function() {
+		//searchStudent();
+		loadStudents();
+		
+	});
+
+</script>
+
+<body>
+
+	<div th:replace="fragments/parent_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<div th:replace="fragments/teacher_navbar::sidebar" >Sidebar goes here</div>
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2"></i> <span th:text="${sectionDisplay}" class="font-weight-semibold">Grade 3 Faith Class List</h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+
+			<!-- Content area -->
+			<div class="content pt-0">
+				
+				<div class="row">
+					<div class="col-xl-12">
+					
+						<!-- student list -->
+						<div class="card">
+							<!-- student list header -->
+							<div class="card-header header-elements-inline">
+								<h6 class="card-title">Class Students List</h6>
+							
+		                	</div>
+
+							<!-- actual student list -->
+							<div class="card-body pb-0">
+								<div class="row">
+									<!-- half of the students on the left column -->
+									<div th:each="student : ${classStudents}" class="col-xl-6" id="leftContainer">
+										<!-- student details -->
+										<div class="media flex-column flex-sm-row mt-0 mb-3">
+				        					<div class="mr-sm-3 mb-2 mb-sm-0">
+												<div class="card-img-actions">
+													<a href="#">
+														<img th:src="${student.photo}" src="studentPhoto.jpg" class="img-fluid img-preview rounded-circle" alt="Photo">
+													</a>
+												</div>
+											</div>
+
+				        					<div class="media-body">
+												<h6 class="media-title"><a th:text="|${student.fullName}|" th:href="@{'/teachers/studentdashboard/' + ${student.studentId} + '/' + ${subjectId}}">Student Name</a></h6>
+					                    		<ul class="list-inline list-inline-dotted text-muted mb-2">
+					                    			<li class="list-inline-item" th:text="'Projects ' + ${student.submittedProjects} + ' out of ' + ${student.totalProjects} + ' Submitted'"><i class="icon-book3 mr-2"></i> Projects 10 out of 15 Submitted</li>
+													<li class="list-inline-item" th:text="'Homeworks ' + ${student.completedHomeworks} + ' out of ' + ${student.totalHomeworks} + ' Completed'"><i class="icon-file-spreadsheet2 mr-2"></i> Homeworks 10 out of 15 Completed</li>
+													<li class="list-inline-item" th:text="'Exams ' + ${student.completedExams} + ' out of ' + ${student.totalExams} + ' Completed'"><i class="icon-file-text3 mr-2"></i> Exams 10 out of 15 Completed</li>
+					                    		</ul>
+												<p th:text="'Section: Grade ' + ${student.sectionName}">Section</p>
+											</div>
+										</div>
+									</div>
+									
+									<!-- half of the students on the right column -->
+<!-- 									<div th:each="student : ${classStudents}" class="col-xl-6" id="rightContainer"> -->
+<!-- 										<div class="media flex-column flex-sm-row mt-0 mb-3"> -->
+<!-- 				        					<div class="mr-sm-3 mb-2 mb-sm-0"> -->
+<!-- 												<div class="card-img-actions"> -->
+<!-- 													<a href="#"> -->
+<!-- 														<img src="/images/student1.jpg" class="img-fluid img-preview rounded-circle" alt="">										 -->
+<!-- 													</a> -->
+<!-- 												</div> -->
+<!-- 											</div> -->
+
+<!-- 				        					<div class="media-body"> -->
+<!-- 												<h6 class="media-title"><a th:text="|${student.firstName} ${student.lastName}|" href="studentdashboard">Student Name</a></h6> -->
+<!-- 					                    		<ul class="list-inline list-inline-dotted text-muted mb-2"> -->
+<!-- 					                    			<li class="list-inline-item" th:text="'Projects ' + ${student.submittedProjects} + ' out of ' + ${student.totalProjects} + ' Submitted'"><i class="icon-book3 mr-2"></i> Projects 14 out of 15 Submitted</li> -->
+<!-- 													<li class="list-inline-item" th:text="'Homeworks ' + ${student.completedHomeworks} + ' out of ' + ${student.totalHomeworks} + ' Completed'"><i class="icon-file-spreadsheet2 mr-2"></i> Homeworks 13 out of 15 Completed</li> -->
+<!-- 													<li class="list-inline-item" th:text="'Exams ' + ${student.completedExams} + ' out of ' + ${student.totalExams} + ' Completed'"><i class="icon-file-text3 mr-2"></i> Exams 12 out of 15 Completed</li> -->
+<!-- 					                    		</ul> -->
+<!-- 												Section: Grade 2 Faith -->
+<!-- 											</div> -->
+<!-- 										</div> -->
+<!-- 									</div> -->
+								</div>
+							</div>
+						</div>
+						<!-- /student list -->
+						
+						
+
+					</div>
+
+					
+				</div>
+				<!-- /dashboard content -->
+
+			</div>
+			<!-- /content area -->
+
+
+			<div th:replace="fragments/common::footer" >Page Footer goes here</div>
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+	
+	<script>
+    
+	    $(document).ready(function() {     
+	        
+	        $(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#dashboardNav").addClass("active");
+	        
+	    });
+	        
+    </script>
+
+</body>
+</html>

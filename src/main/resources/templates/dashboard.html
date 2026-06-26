@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Admin Dashboard</title>
+</head>
+<body>
+	<p>Admin Dashboard</p>
+	<p th:text="${session.actorObj}"></p>
+	<ul>
+	<li><a th:href="@{/admin/create_empolyee}">Create Employee</a>
+	<li><a th:href="@{/admin/create_teacher}">Create Teacher</a>
+	<li><a th:href="@{/admin/create_parent}">Create Parent</a>
+	<li><a th:href="@{/admin/create_student}">Create Student</a>
+	</ul>
+</body>
+</html>

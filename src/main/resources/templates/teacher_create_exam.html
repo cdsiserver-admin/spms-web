@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<div th:replace="fragments/common_navbar::sidebar" >Sidebar goes here</div>
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i onclick="goBack()" class="icon-arrow-left52 mr-2" style="cursor: pointer;"></i> <span class="font-weight-semibold">Create Exam</span></h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+			<div class="content">
+
+				<!-- Inner container -->
+				<div class="d-flex align-items-start flex-column flex-md-row">
+
+					<!-- Left content -->
+					<div class="tab-content w-100 order-2 order-md-1">
+
+						<div class="tab-pane fade active show" id="activity">
+							<!-- Form -->
+							<form method="POST" th:action="@{/teachers/createexam}" th:object="${examDto}" enctype="multipart/form-data" class="flex-fill" id="examForm">								
+								<!-- Subject and Title Area -->
+								<div class="row">			
+									<div class="col-lg-12 offset-lg-0">										
+										<div class="card">		
+											<div class="card-body">			
+												<div class="row">			
+													<input type="hidden" th:field="${examDto.examId}" />			
+													<div class="col-md-6">
+														<label>Subject</label>
+														<div class="form-group form-group-feedback form-group-feedback-right">												
+															<select class="form-control form-control-select2" th:field="*{subjectId}" name="subjectId" id="subjectId">
+																<option value="">Select Subject</option>
+																<option th:each="subject : ${subjectList}"
+																	th:value="${subject.subjectId}"
+																	th:text="${subject.subjectName}"
+																	th:selected="subject.subjectId == subjectId">
+																</option>
+															</select>
+														</div>
+													</div>
+			
+													<div class="col-md-6">
+														<label>Title</label>
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<input type="text" class="form-control" th:field="*{examTitle}" id="examTitle" name="examTitle" required placeholder="Exam Title">															
+														</div>
+													</div>
+												</div>
+			
+												<hr>
+												<div class="row">
+													<div class="col-md-8 text-left text-muted">
+														Note: Adding Questions is optional. If questions is supplied the system will determine the following: (Total Items and Actual Score of Student when the student submits his/her answers) 
+													</div>
+													<div class="col-md-4 text-right">														
+														<button type="button" onclick="goBack()" class="btn btn-primary">Back</button>
+														<button type="button" id="addQuestion" class="btn bg-violet">Add Questions</button>
+														<button type="submit" id="submitExam" class="btn bg-success">Save</button>											
+													</div>
+												</div>					
+											</div>
+										</div>		
+									</div>		
+								</div>
+								<!-- /row -->								
+								<!-- /Subject and Title Area -->
+								
+								<div class="row">			
+													<div class="col-xl-6">
+							
+														<!-- file list -->
+														<div class="card" style="padding-bottom: 20px;">
+															<div class="card-header header-elements-inline">
+																<h6 class="card-title">File Library</h6>
+										                	</div>
+								
+															<div class="card-body pb-0">
+																<table class="table table-bordered table-hover" id="dataTables-filesList" >                            
+									                                <thead>
+									                                    <tr>
+									                                        <th>Filename</th>                                                            
+									                                        <th>Actions</th>                        
+									                                    </tr>
+									                                </thead>
+									                                
+									                                <tbody></tbody>
+									                            </table>
+															</div>
+														</div>
+														<!-- /file list card-->
+													</div>
+													
+				                                    <div class="col-xl-6">
+				                                        <div class="card" style="padding-bottom: 20px;">
+				                                            <div class="card-header header-elements-inline">
+				                                                <h6 class="card-title">Selected Attachments</h6>
+				                                            </div>
+				                
+				                                            <div class="card-body pb-0">
+																<table class="table table-bordered table-hover" id="dataTables-selectedFilesList" >                            
+									                                <thead>
+									                                    <tr>
+									                                        <th>Filename</th>                                                                         
+									                                        <th>Actions</th>                        
+									                                    </tr>
+									                                </thead>
+									                                
+									                                <tbody id="teacherFileDetails">
+									                                	<th:block id="teacherFIleDetailsBlock" th:each="file, i : ${examDto.teacherFileDtoList}">
+																			<tr>
+																				<td>
+																					<input id="teacherfileId" name="teacherfileId" class="teacherfileId" type="hidden" th:field="*{teacherFileDtoList[__${i.index}__].teacherfileId}">
+																					<span class='originalFilename' th:text="*{teacherFileDtoList[__${i.index}__].originalFilename}"></span>
+																				</td>
+																				<td><button type='button' class='btn btn-danger btn-block removebutton'>Delete</button></td>
+																			</tr>
+									                                	</th:block>
+									                                </tbody>
+									                            </table>
+															</div>
+				                                        </div>
+				                                        
+				                                        
+				                                    </div>
+												</div>
+												<!-- /row -->
+								
+								<!-- Container for Question List -->
+								<div id="questionContainer" 	>
+									<div id="questionRow" class="row" th:each="question, i : ${examDto.questionList}">
+										<div class="col-lg-12 offset-lg-0">
+											<div class="card">																			
+												<div class="card-body">
+													<div class="row">
+														<div class="col-lg-12 offset-lg-0">
+															<div class="card">																						
+																<div class="card-body">
+																	<div class="row">
+																		<div class="col-md-12">
+																			<div class="input-group">
+																				<span class="input-group-prepend">
+																					<button id="removeButton" class="btn bg-danger" type="button">Remove</button>
+																				</span>																				
+																				<textarea th:field="*{questionList[__${i.index}__].question}" rows="2" cols="3" class="form-control border-left-0" placeholder="Place your Question Here..."></textarea>
+																				<input type="hidden" th:field="*{questionList[__${i.index}__].questionnaireId}" >
+																			</div>																
+																		</div>															
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+													<div class="row">
+														<div class="col-lg-12 offset-lg-0">
+															<div class="card">			
+																<div class="card-header">
+																	Choices <span class="text-muted">(Note: Select the correct answer.)</span>
+																</div>								
+																<div class="card-body">
+																	<div class="row">
+																		<div class="col-md-6" th:each="choice, j : ${question.choiceList}">
+																			<div class="input-group">
+																				<span class="input-group-prepend">
+																					<span class="input-group-text">
+																						<input th:value="${question.choiceList[__${j.index}__].choiceValue}" type="radio" name="radioOption" id="radioOption" value="A">
+																						<input type="hidden" th:field="*{questionList[__${i.index}__].choiceList[__${j.index}__].checked}" value="no">
+																					</span>
+																				</span>
+																				<span class="input-group-prepend">
+																					<span th:text="${question.choiceList[__${j.index}__].choiceValue}" class="input-group-text">A</span>
+																				</span>
+																				<input th:field="*{questionList[__${i.index}__].choiceList[__${j.index}__].choiceText}" type="text" class="form-control" placeholder="Answer for option A">
+																				<input type="hidden" th:field="*{questionList[__${i.index}__].choiceList[__${j.index}__].choiceValue}"/>
+																				<input type="hidden" th:field="*{questionList[__${i.index}__].choiceList[__${j.index}__].choiceId}"/>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<!-- /Container for Question List -->
+								
+							</form>
+							<!-- /Form -->
+					    </div>			    
+					</div>
+					<!-- /left content -->
+
+
+					
+
+				</div>
+				<!-- /inner container -->
+
+			</div>
+			<!-- /content area -->
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+	
+	<script th:inline="javascript"> 
+        
+		var rowCount = 0;
+	
+// 		const submitRegButton = document.getElementById('submitReg');
+//         submitRegButton.addEventListener('click', submitReg);
+        
+//         let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/ '';
+        
+//         function submitReg(e) {
+//         	e.preventDefault();
+//        	    regForm.action = contextRoot + '/exams/save';
+//        	    regForm.submit();
+//         }
+        
+        function goBack() {
+        	window.history.back();
+        }
+        
+        function removeQuestion(index){
+        	swal({
+				  title: "Question?",
+				  text: "Are you sure you want to remove question#" + i + " ?",
+				  icon: "warning",
+				  buttons: ["Yes", "No"],
+				  dangerMode: false,
+			})
+			.then((willDelete) => {
+				if (willDelete) {
+					//No Response do nothing.  
+				} else {					  
+					//Yes Reponse					
+					swal({
+						title: "Success!",
+						text: "Question Successfully Removed.",
+						icon: "success",
+						buttons: false,
+			            timer: 2000,
+					})
+					.then((value) => {						
+						//add code to remove div
+						console.log("index: " + index);
+						$("#questionRow"+index).remove();
+					});
+				}
+			});
+        }
+        
+        function setClickedRadio(i) {
+        	console.log(i);
+        	var selected = $('input:radio[name=radioOption'+ i +']:checked');
+        	$('input:radio[name=radioOption'+ i +']').next().val("no")
+        	selected.next().val("yes");
+		}
+        
+        function addItem(object){
+        	//alert(object.subjectName);
+        	
+        	var teacherfileId = parseFloat(object.teacherfileId);
+        	var isErrorExist = "N";
+			
+			$('#teacherFileDetails tr').each(function() {
+			    var teacherfileId2 = parseFloat($(this).find(".teacherfileId").val());    
+			    							    
+			    if(teacherfileId === teacherfileId2){
+			    	isErrorExist = "Y";
+			    	swal({
+						title: "Denied",
+			            text: "File already in the list.", 
+			            icon: "warning",
+			            buttons: false,
+			            timer: 2000,
+			        });
+			    	return false;
+			    }
+			    
+			 });
+        	
+			if(isErrorExist === "N"){
+				var index = rowCount - 1;
+				
+				var divs = '';							
+				divs +="<tr>";
+				divs +="<td>";
+				divs +="<input id='teacherfileId' name='teacherFileDtoList[" + index + "].teacherfileId' class='teacherfileId' type='hidden' value='" + object.teacherfileId + "'>";
+				divs +="<span class='originalFilename'>" + object.originalFilename + "</span>";
+				divs +="</td>";
+				divs +="<td><button type='button' class='btn btn-danger btn-block removebutton'>Delete</button></td>";		
+				divs +="</tr>"  	
+		        $('#teacherFileDetails').append(divs);	
+				
+				rowCount++;
+			}
+        	
+        }
+        
+    </script>
+    
+    <script th:inline="javascript">
+    
+    	var a = 0;
+    	var i = 0;
+    	var j = 0;
+    	
+	    $(document).ready(function() {     
+	    	rowCount = $('#dataTables-selectedFilesList tr').length;
+	    	
+	    	$(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	    	$("#examMainSubMenu").addClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#examMgtNavSub1").addClass("active");
+			
+			let msgCode = /*[[${uxmessage.code}]]*/'';
+	        let msgDesc = /*[[${uxmessage.message}]]*/'';
+	        let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/'';
+	        
+	        if(msgCode === "") {   
+	     		//Do nothing
+	     	} else if(msgCode === "SUCCESS"){
+        		swal({
+					title: "Success!",
+					text: "Exam successfully saved.",
+					icon: "success",
+					buttons: false,
+		            timer: 2000,
+				})
+				.then((value) => {
+					window.location.href = contextRoot + "/teachers/exam";						
+				});	
+        		
+        	} else if(msgCode === "ERROR"){
+        		swal({
+					title: "Error!",
+					text: "An Error has occured: " + msgDesc,
+					icon: "warning",
+					buttons: false,
+		            timer: 2000,
+				});	
+        	}
+	        
+	        $(document).on('click','.removebutton', function() {    
+				swal({
+					  title: "Remove File",
+					  text: "Are you sure you want to remove the item?",
+					  icon: "warning",
+					  buttons: ["Yes", "No"],
+					  dangerMode: false,
+					})
+					.then((willDelete) => {
+					  if (willDelete) {
+					      //No Response					  
+					  } else {					  
+						  var itemId = parseFloat($(this).closest('tr').find('.teacherfileId').val());
+							
+							$(this).closest('tr').remove();			
+					  		
+					  		return false;
+					  }
+					});		
+				
+			});
+	        
+	        
+			displayFileListDatatable();
+			
+			function displayFileListDatatable(){
+				
+				var dataTable = $('#dataTables-filesList').DataTable({	    			
+					"ajax" : {
+						url : contextRoot + "/teachers/teacherFileList",
+						dataSrc: "",
+					},	    			
+					"lengthMenu": [5, 10, 25, 50],
+					"ordering": false,
+		            "columnDefs": [
+					    { "width": "35%", "targets": 1 }
+					],
+					"columns": [
+						{ data: "originalFilename" },
+						{
+	        				data: 'teacherfileId',
+	        				render: function(data, type, row, meta) {
+	        					return (`	        						   
+									<button type='button' class='btn btn-success btn-block' onclick='addItem(${row.jsonObj})'>Add</button>	        						
+	        					`);
+	        				}
+	        			}
+					]
+				});  		
+			} //end displayFileListDatatable()
+			
+			
+			
+			$('[id="questionRow"]').each(function() {
+				var rowNumbered = "questionRow"+i;
+				$(this).attr("id", rowNumbered);
+				
+				$(this).find('[id="radioOption"]').each(function() {
+					var radioOptionNumbered = "radioOption"+i;
+					var clickedRadioCall = "setClickedRadio("+i+")";
+					$(this).attr("id", radioOptionNumbered);
+					$(this).attr("name", radioOptionNumbered);
+					$(this).attr("onclick", clickedRadioCall)
+					
+					if ($(this).next().val() == "yes") {
+						$(this).attr("checked", "checked");
+					}
+				});
+				
+				$(this).find('[id="removeButton"]').each(function() {
+					var removeQuestionCall = "removeQuestion("+i+")";
+					$(this).attr("onclick", removeQuestionCall);
+				});
+				
+				i++;
+			});
+			
+			$("#addQuestion").click(function() {
+	    		
+				var questionWrapper = 
+					$(`<div id="questionRow`+i+`" class="row">
+					   	 <div class="col-lg-12 offset-lg-0">
+							<div class="card">																			
+								<div class="card-body">
+									<!-- Start of Question -->
+									<div class="row">
+										<div class="col-lg-12 offset-lg-0">
+											<div class="card">																						
+												<div class="card-body">
+													<div class="row">
+														<div class="col-md-12">
+															<div class="input-group"> 
+																<span class="input-group-prepend"> 
+																	<button class="btn bg-danger" onclick="removeQuestion(`+i+`)" type="button">Remove</button> 
+																</span>																				 
+																<textarea id="questionList`+ i +`.question" name="questionList[`+ i +`].question" rows="2" cols="3" class="form-control border-left-0" placeholder="Place your Question Here..."></textarea> 
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!-- End of Question -->
+									<!-- Start of Choices -->
+									<div class="row">
+										<div class="col-lg-12 offset-lg-0">
+											<div class="card">			
+												<div class="card-header">
+													<span class="text-muted">'(Note: Select Radio Button for the correct Answer)'</span>
+												</div>								
+												<div class="card-body">
+													<div id="choices` + i + `" class="row">
+														<!-- insert the choices here -->
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!-- End of Choices -->
+								</div>
+							</div>
+						  </div>
+					   </div>
+						`);
+					
+					var choiceWrapper = 
+						$(`<!--Start of choice radio item -->
+							<div class="col-md-6">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<span class="input-group-text">
+											<input type="radio" id="radioOption`+ i +`" name="radioOption`+ i +`" value="A" onclick="setClickedRadio(`+i+`)">
+											<input value="no" type="hidden" id="questionList`+ i +`.choiceList` + (j) + `.checked" name="questionList[`+ i +`].choiceList[` + (j) + `].checked">
+										</span>
+									</span>
+									<span class="input-group-prepend">
+										<span class="input-group-text">A</span>
+									</span>
+									<input id="questionList`+ i +`.choiceList` + j + `.choiceText" name="questionList[` + i + `].choiceList[` + j + `].choiceText" type="text" class="form-control" placeholder="Answer for option A">
+									<input type="hidden" id="questionList`+ i +`.choiceList` + (j) + `.choiceValue" name="questionList[`+ i +`].choiceList[` + (j) + `].choiceValue" value="A">
+								</div>
+							</div>
+							<!--End of choice radio item -->
+							
+							<!--Start of choice radio item -->
+							<div class="col-md-6">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<span class="input-group-text">
+											<input type="radio" id="radioOption`+ i +`" name="radioOption`+ i +`" value="B" onclick="setClickedRadio(`+i+`)">
+											<input type="hidden" value="no" id="questionList`+ i +`.choiceList` + (j+1) + `.checked" name="questionList[`+ i +`].choiceList[` + (j+1) + `].checked">
+										</span>
+									</span>
+									<span class="input-group-prepend">
+										<span class="input-group-text">B</span>
+									</span>
+									<input id="questionList`+ i +`.choiceList` + (j+1) + `.choiceText" name="questionList[`+ i +`].choiceList[` + (j+1) + `].choiceText" type="text" class="form-control" placeholder="Answer for option B">
+									<input type="hidden" id="questionList`+ i +`.choiceList` + (j+1) + `.choiceValue" name="questionList[`+ i +`].choiceList[` + (j+1) + `].choiceValue" value="B">
+								</div>
+							</div>
+							<!--End of choice radio item -->
+							
+							<!--Start of choice radio item -->
+							<div class="col-md-6">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<span class="input-group-text">
+											<input type="radio" id="radioOption`+ i +`" name="radioOption`+ i +`" value="C" onclick="setClickedRadio(`+i+`)">
+											<input type="hidden" value="no" id="questionList`+ i +`.choiceList` + (j+2) + `.checked" name="questionList[`+ i +`].choiceList[` + (j+2) + `].checked">
+										</span>
+									</span>
+									<span class="input-group-prepend">
+										<span class="input-group-text">C</span>
+									</span>
+									<input id="questionList`+ i +`.choiceList` + (j+2) + `.choiceText" name="questionList[` + i + `].choiceList[` + (j+2) + `].choiceText" type="text"type="text" class="form-control" placeholder="Answer for option C">
+									<input type="hidden" id="questionList`+ i +`.choiceList` + (j+2) + `.choiceValue" name="questionList[`+ i +`].choiceList[` + (j+2) + `].choiceValue" value="C">
+								</div>
+							</div>
+							<!--End of choice radio item -->
+							
+							<!--Start of choice radio item -->
+							<div class="col-md-6">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<span class="input-group-text">
+											<input type="radio" id="radioOption`+ i +`" name="radioOption`+ i +`" value="D" onclick="setClickedRadio(`+i+`)">
+											<input type="hidden" value="no" id="questionList`+ i +`.choiceList` + (j+3) + `.checked" name="questionList[`+ i +`].choiceList[` + (j+3) + `].checked">
+										</span>
+									</span>
+									<span class="input-group-prepend">
+										<span class="input-group-text">D</span>
+									</span>
+									<input id="questionList`+ i +`.choiceList` + (j+3) + `.choiceText" name="questionList[`+ i +`].choiceList[` + (j+3) + `].choiceText" type="text" class="form-control" placeholder="Answer for option D">
+									<input type="hidden" id="questionList`+ i +`.choiceList` + (j+3) + `.choiceValue" name="questionList[`+ i +`].choiceList[` + (j+3) + `].choiceValue" value="D">
+								</div>
+							</div>
+							<!--End of choice radio item -->
+						`)
+				
+		        $("#questionContainer").append(questionWrapper);
+		        $("#question"+i+"label").html("Question #"+(i+1));
+				$("#choices" + i).append(choiceWrapper);
+				i++;
+	    	});
+	    });
+	    
+    </script>
+</body>
+</html>

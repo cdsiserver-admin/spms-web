@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<title>SPMS - Student Performance Management System</title>
+
+	<!-- Global stylesheets -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
+	<link href="global_assets/css/icons/icomoon/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/bootstrap_limitless.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/layout.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/components.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/colors.min.css" rel="stylesheet" type="text/css">
+	<!-- /global stylesheets -->
+
+	<!-- Core JS files -->
+	<script src="global_assets/js/main/jquery.min.js"></script>
+	<script src="global_assets/js/main/bootstrap.bundle.min.js"></script>
+	<script src="global_assets/js/plugins/loaders/blockui.min.js"></script>
+	<!-- /core JS files -->
+
+	<!-- Theme JS files -->
+	<script src="global_assets/js/plugins/visualization/d3/d3.min.js"></script>
+	<script src="global_assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
+	<script src="global_assets/js/plugins/forms/styling/switchery.min.js"></script>
+	<script src="global_assets/js/plugins/ui/moment/moment.min.js"></script>
+	<script src="global_assets/js/plugins/pickers/daterangepicker.js"></script>
+
+	<script src="assets/js/app.js"></script>
+	<script src="global_assets/js/demo_pages/dashboard.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/streamgraph.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/sparklines.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/lines.js"></script>	
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/areas.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/donuts.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/bars.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/progress.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/heatmaps.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
+	<!-- /theme JS files -->
+	
+	<script>	
+		function click_the_button(){
+			//btn.click();
+			//alert('test');
+			document.getElementById("file2").click();
+		}
+	</script>
+	
+	<style>
+		.inputfile {
+			width: 0.1px;
+			height: 0.1px;
+			opacity: 0;
+			overflow: hidden;
+			position: absolute;
+			z-index: -1;
+		}
+	</style>
+
+</head>
+
+<body>
+
+	<!-- Main navbar -->
+	<div class="navbar navbar-expand-md navbar-light">
+
+		<!-- Header with logos -->
+		<div class="navbar-header navbar-dark d-none d-md-flex align-items-md-center">
+			<div class="navbar-brand navbar-brand-md">
+				<a href="index.html" class="d-inline-block">
+					<img src="global_assets/images/logo_light.png" alt="">
+				</a>
+			</div>
+			
+			<div class="navbar-brand navbar-brand-xs">
+				<a href="index.html" class="d-inline-block">
+					<img src="global_assets/images/logo_icon_light.png" alt="">
+				</a>
+			</div>
+		</div>
+		<!-- /header with logos -->
+	
+
+		<!-- Mobile controls -->
+		<div class="d-flex flex-1 d-md-none">
+			<div class="navbar-brand mr-auto">
+				<a href="index.html" class="d-inline-block">
+					<img src="global_assets/images/logo_dark.png" alt="">
+				</a>
+			</div>	
+
+			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-mobile">
+				<i class="icon-tree5"></i>
+			</button>
+
+			<button class="navbar-toggler sidebar-mobile-main-toggle" type="button">
+				<i class="icon-paragraph-justify3"></i>
+			</button>
+		</div>
+		<!-- /mobile controls -->
+
+
+		<!-- Navbar content -->
+		<div class="collapse navbar-collapse" id="navbar-mobile">
+			<ul class="navbar-nav">
+				<li class="nav-item">
+					<a href="#" class="navbar-nav-link sidebar-control sidebar-main-toggle d-none d-md-block">
+						<i class="icon-paragraph-justify3"></i>
+					</a>
+				</li>				
+			</ul>
+
+			
+			<span class="ml-md-3 mr-md-auto">&nbsp;</span>
+			
+			 
+			
+		</div>
+		<!-- /navbar content -->
+		
+	</div>
+	<!-- /main navbar -->
+
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<!-- Main sidebar -->
+		<div class="sidebar sidebar-dark sidebar-main sidebar-expand-md">
+
+			<!-- Sidebar mobile toggler -->
+			<div class="sidebar-mobile-toggler text-center">
+				<a href="#" class="sidebar-mobile-main-toggle">
+					<i class="icon-arrow-left8"></i>
+				</a>
+				Navigation
+				<a href="#" class="sidebar-mobile-expand">
+					<i class="icon-screen-full"></i>
+					<i class="icon-screen-normal"></i>
+				</a>
+			</div>
+			<!-- /sidebar mobile toggler -->
+
+
+			<!-- Sidebar content -->
+			<div class="sidebar-content">
+				
+				<!-- User menu -->
+				<div class="sidebar-user">
+					<div class="card-body">
+						<div class="media">
+							<div class="mr-3">
+								<a href="#"><img src="images/admin1.jpg" width="38" height="38" class="rounded-circle" alt=""></a>
+							</div>
+
+							<div class="media-body">
+								<div class="media-title font-weight-semibold">Alma Orozco</div>
+								<div class="font-size-xs opacity-50">
+									<i class="icon-shutter font-size-sm"></i> &nbsp;Admin
+								</div>
+							</div>
+
+							<div class="ml-3 align-self-center">
+								<a href="#" class="text-white"><i class="icon-cog3"></i></a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- /user menu -->
+
+				
+				<!-- Main navigation -->
+				<div class="card card-sidebar-mobile">
+					<ul class="nav nav-sidebar" data-nav-type="accordion">
+
+						<!-- Main -->						
+						<li class="nav-item">
+							<a href="admin_dashboard.html" class="nav-link">
+								<i class="icon-home4"></i>
+								<span>
+									Dashboard									
+								</span>
+							</a>
+						</li>
+						
+						<li class="nav-item">
+							<a href="admin_employee_management.html" class="nav-link active">
+								<i class="icon-profile"></i>
+								<span>
+									Employee Management									
+								</span>
+							</a>
+						</li>
+						
+						<li class="nav-item">
+							<a href="admin_student_management.html" class="nav-link">
+								<i class="icon-graduation2"></i>
+								<span>
+									Student Management									
+								</span>
+							</a>
+						</li>
+						
+						<li class="nav-item">
+							<a href="admin_parent_management.html" class="nav-link">
+								<i class="icon-user-tie"></i>
+								<span>
+									Parent Management									
+								</span>
+							</a>
+						</li>
+						
+						<li class="nav-item">
+							<a href="admin_section_management.html" class="nav-link">
+								<i class="icon-align-left"></i>
+								<span>
+									Section Management									
+								</span>
+							</a>
+						</li>
+						
+						<li class="nav-item">
+							<a href="admin_subject_management.html" class="nav-link">
+								<i class="icon-cabinet"></i>
+								<span>
+									Subject Management									
+								</span>
+							</a>
+						</li>
+						
+						<li class="nav-item">
+							<a href="admin_schoolyr_management.html" class="nav-link">
+								<i class="icon-calendar22"></i>
+								<span>
+									School Year Management									
+								</span>
+							</a>
+						</li>
+						
+						<li class="nav-item">
+							<a href="admin_event_management.html" class="nav-link">
+								<i class="icon-windows2"></i>
+								<span>
+									Event Management									
+								</span>
+							</a>
+						</li>
+						
+						<li class="nav-item">
+							<a href="admin_change_password.html" class="nav-link">
+								<i class="icon-user-lock"></i>
+								<span>
+									Change Password									
+								</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-link">
+								<i class="icon-exit"></i>
+								<span>
+									Logout									
+								</span>
+							</a>
+						</li>				
+						
+						
+						<!-- /layout -->
+							
+					</ul>
+				</div>
+				<!-- /main navigation -->
+
+			</div>
+			<!-- /sidebar content -->
+			
+		</div>
+		<!-- /main sidebar -->
+
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2"></i> <span class="font-weight-semibold">[Name of the Employee] Profile</h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+			<div class="content">
+
+				<!-- Inner container -->
+				<div class="d-flex align-items-start flex-column flex-md-row">
+
+					<!-- Left content -->
+					<div class="tab-content w-100 order-2 order-md-1">
+
+						<div class="tab-pane fade active show" id="activity">
+							<!-- Profile form -->
+							<form action="index.html" class="flex-fill">								
+								<div class="row">			
+									<div class="col-lg-12 offset-lg-0">
+			
+										<!-- Profile Information-->
+										<div class="card">		
+											<div class="card-body">			
+												<div class="row">			
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<input type="text" class="form-control" id="firstName" name="firstName" placeholder="First Name">
+															<div class="form-control-feedback">
+																<i class="icon-user-check text-muted" id="packagecodeIcon"></i>
+															</div>
+														</div>
+													</div>
+			
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<input type="text" class="form-control" id="lastName" name="lastName" placeholder="Last Name">
+															<div class="form-control-feedback">
+																<i class="icon-user-check text-muted"></i>
+															</div>
+														</div>
+													</div>		
+													
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<input type="text" class="form-control" id="employeeIdNo" name="employeeIdNo" placeholder="Employee No.">
+															<div class="form-control-feedback">
+																<i class="icon-user-check text-muted"></i>
+															</div>
+														</div>
+													</div>						
+													
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<input type="text" class="form-control" id="username" name="username" placeholder="Username">
+															<div class="form-control-feedback">
+																<i class="icon-user-check text-muted"></i>
+															</div>
+														</div>
+													</div>				
+													
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<input type="password" class="form-control" id="password" name="password" placeholder="Password">
+															<div class="form-control-feedback">
+																<i class="icon-user-check text-muted"></i>
+															</div>
+														</div>
+													</div>
+													
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">												
+															<select class="form-control form-control-select2" name="Gender" id="Gender">
+																<option value="">Select Gender</option>
+																<option value="Male">Male</option>
+																<option value="Female">Female</option>
+															</select>
+														</div>
+													</div>	
+			
+													<div class="col-md-12">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<input type="text" class="form-control" id="address" name="address" placeholder="Address">
+															<div class="form-control-feedback">
+																<i class="icon-pin-alt text-muted"></i>
+															</div>
+														</div>
+													</div>
+			
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<input type="text" class="form-control" id="mobile" name="mobile" placeholder="Mobile">
+															<div class="form-control-feedback">
+																<i class="icon-mobile text-muted"></i>
+															</div>
+														</div>
+													</div>
+			
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<input type="text" class="form-control" id="landline" name="landline" placeholder="Landline">
+															<div class="form-control-feedback">
+																<i class="icon-phone text-muted"></i>
+															</div>
+														</div>
+													</div>
+			
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<input type="text" class="form-control" id="email" name="email" placeholder="Email">
+															<div class="form-control-feedback">
+																<i class="icon-mention text-muted" id="password2Icon"></i>
+															</div>
+														</div>
+													</div>
+			
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">												
+															<select class="form-control form-control-select2" name="employeeType" id="employeeType">	
+																<option value="Active">Select Employee Type</option>															
+																<option value="Active">Teacher</option>
+																<option value="InActive">Admin</option>
+															</select>
+														</div>
+													</div>	
+													
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<input type="date" id="birthDate" name="birthDate" class="form-control" placeholder="Birthday">
+															<div class="form-control-feedback">
+																<i class="icon-calendar2 text-muted"></i>
+															</div>
+														</div>
+													</div>
+			
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<input type="date" id="hireDate" name="hireDate" class="form-control" placeholder="Hire Date">
+															<div class="form-control-feedback">
+																<i class="icon-calendar2 text-muted" id="password2Icon"></i>
+															</div>
+														</div>
+													</div>								
+			
+												</div>
+			
+												<hr>
+			
+												<!-- Place Re-Ca-->
+			
+												<!-- -->
+			
+												<div class="text-right">
+													<button type="button" onclick="submitReg();" class="btn btn-primary">Submit form <i class="icon-paperplane ml-2"></i></button>
+												</div>
+			
+											</div>
+										</div>
+										<!-- /Profile Information -->
+			
+									</div>		
+								</div>
+								<!-- /row -->
+							</form>
+							<!-- /Profile form -->
+					    </div>			    
+					</div>
+					<!-- /left content -->
+
+
+					<!-- Right component Profile Pic -->
+					<div class="sidebar sidebar-light bg-transparent sidebar-component sidebar-component-right wmin-300 border-0 shadow-0 order-1 order-md-2 sidebar-expand-md">
+
+						<!-- Sidebar content -->
+						<div class="sidebar-content">
+							<input type="file" name="file" id="file2" class="inputfile" />
+							<!-- User card -->
+							<div class="card">
+								<div class="card-body text-center">
+									<div class="card-img-actions d-inline-block mb-3 ">
+										
+										<img class="img-fluid rounded-circle" src="images/avatar.png" width="170" height="170" alt="">
+										<div class="card-img-actions-overlay card-img rounded-circle">
+											<a href="#" onclick="click_the_button();" class="btn btn-outline bg-white text-white border-white border-2 btn-icon rounded-round">
+												<i class="icon-camera"></i>
+											</a>											
+										</div>
+										
+									</div>
+
+						    		<h6 class="font-weight-semibold mb-0">Upload Image</h6>
+					    			
+						    	</div>
+					    	</div>
+					    	<!-- /user card -->
+						</div>
+						<!-- /sidebar content -->
+					</div>
+					<!-- /right sidebar component -->
+
+				</div>
+				<!-- /inner container -->
+
+			</div>
+			<!-- /content area -->
+
+
+			<!-- Footer -->
+			<div class="navbar navbar-expand-lg navbar-light">
+				<div class="text-center d-lg-none w-100">
+					<button type="button" class="navbar-toggler dropdown-toggle" data-toggle="collapse" data-target="#navbar-footer">
+						<i class="icon-unfold mr-2"></i>
+						Footer
+					</button>
+				</div>
+
+				<div class="navbar-collapse collapse" id="navbar-footer">
+					<span class="navbar-text">
+						&copy; 2020 <a href="#">Student Performance Management System</a> by <a href="http://cdsi.ph" target="_blank">Complete Digital Solutions Inc.</a>
+					</span>
+
+					<ul class="navbar-nav ml-lg-auto">
+						<li class="nav-item"><a href="https://kopyov.ticksy.com/" class="navbar-nav-link" target="_blank"><i class="icon-lifebuoy mr-2"></i> Support</a></li>
+						<li class="nav-item"><a href="http://demo.interface.club/limitless/docs/" class="navbar-nav-link" target="_blank"><i class="icon-file-text2 mr-2"></i> Docs</a></li>
+					</ul>
+				</div>
+			</div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+
+</body>
+</html>

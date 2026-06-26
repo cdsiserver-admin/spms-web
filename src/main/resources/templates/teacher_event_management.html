@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body>
+
+<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+
+<!-- Page content -->
+<div class="page-content">
+
+    <!-- Main sidebar -->
+    <div th:replace="fragments/common_navbar :: sidebar"></div>
+    <!-- /main sidebar -->
+
+    <!-- Main content -->
+    <div class="content-wrapper">
+
+        <!-- Page header -->
+        <div class="page-header">
+            <div class="page-header-content header-elements-md-inline">
+                <div class="page-title d-flex">
+                    <h4><i class="icon-arrow-left52 mr-2"></i> <span class="font-weight-semibold">Event List</span></h4>
+                    <a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+                </div>
+            </div>
+        </div>
+        <!-- /page header -->
+
+
+        <!-- Content area -->
+        <div class="content pt-0">
+
+
+
+
+            <!-- Event List content -->
+            <div class="row">
+                <div class="col-xl-12" id="app" th:data-schoolid="${session.actorObj.schoolId}">
+                    <div class="card">
+                        <div class="card-header header-elements-inline">
+                            <h5 class="card-title">Event List</h5>
+                            <div class="header-elements">
+                                <div class="list-icons">
+                                    <a th:href="@{/teachers/create_event}" class="list-icons-item">
+                                        <button type="button" class="btn bg-primary-400 btn-labeled">Add Event</button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <table class="table table-bordered table-hover" id="dataTables-dataList">
+                            <thead>
+                            <tr>
+                                <th>Grade & Section</th>
+                                <th>Event Title</th>
+                                <th>Event Description</th>
+                                <th>Event Date</th>
+                                <th class="text-center">Action</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- /event list content -->
+
+        </div>
+        <!-- /content area -->
+
+        <!-- Footer -->
+        <div th:replace="fragments/common :: footer"></div>
+        <!-- /footer -->
+
+    </div>
+    <!-- /main content -->
+
+</div>
+<!-- /page content -->
+
+	<script th:inline="javascript">
+		function deleteRow(eventId){
+		    //alert("a:" + a + " b:" + b + " c:" + c + " d:" + d);
+		    swal({
+		          title: "Question?",
+		          text: "Are you sure you want to delete the selected event?",
+		          icon: "warning",
+		          buttons: ["Yes", "No"],
+		          dangerMode: false,
+		    })
+		    .then(willDelete => {
+		        if (!willDelete) {
+		            // Yes Reponse
+		            let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/ '';
+		            let oAjaxCall = $.ajax({
+		                type : "POST",
+		                url : contextRoot + "/teachers/deleteschoolevent/" + eventId,
+		                cache : false,
+		                async : false,
+		                dataType : "json",
+		                success : function(data) {                          
+		                    if(data.code === "SUCCESS") {
+		                        swal({
+		                            title: "SUCCESS",
+		                            text: "Event successfully deleted.",                              
+		                            icon: "success",
+		                            buttons: false,
+		                            timer: 1000,
+		                        })
+		                        .then(() => {
+		                            window.location.href = contextRoot + "/teachers/event_management";
+		                        });
+		                    } else {
+		                        swal({
+		                            title: "ERROR",
+		                            text: data.message,                              
+		                            icon: "error",
+		                            buttons: false,
+		                            timer: 3000,
+		                        });
+		                    }               
+		                },
+		                error : function(data) {
+		                    alert('error: ' + data.Error);
+		                    isSuccessful = false;
+		                }
+		            });
+		        }
+		    }); 
+		    
+		}
+	</script>
+
+	<script th:inline="javascript">
+
+        $(document).ready(function() {
+
+        	$(".nav-link").removeClass("active");
+			$("#eventMgtNav").addClass("active");
+
+			displayDatatable();
+
+			function displayDatatable(){
+	    		let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/'';
+	    		var dataTable = $('#dataTables-dataList').DataTable({
+	    			"ajax" : {
+	    				url : contextRoot + "/teachers/event_sectionwide/findAll",
+	    				contentType: "application/json",
+	    				dataType: "json",
+	    				dataSrc: ""
+	    			},
+	    			"ordering": false,
+	    			"columnDefs": [
+	    				{ "width": "15%", "targets": 0 },
+	    				{ "width": "25%", "targets": 1 },
+	    			    { "width": "30%", "targets": 2 },
+	    			    { "width": "25%", "targets": 3 },
+	    			    { "width": "5%", "targets": 4 }
+	    			],
+	    			"columns": [
+
+	    				{ data: "sectionName" },
+	    				{ data: "eventName" },
+	    				{ data: "eventDescription" },
+
+	    				{
+	    					data: "eventDateTo",
+	    					render: function(data, type, row, meta) {
+	    				  		return "From <b style='color:blue;'>" + moment(row.eventDateFrom).format('YYYY-MM-DD') +
+	    				  		"</b> To <b style='color:blue;'>" + moment(data).format('YYYY-MM-DD') + "</b>";
+	    				  	}
+	    				},
+	    				{
+							data: "eventId",
+							render: function(data, type, row, meta) {
+								return "<a href='" + contextRoot + "/teachers/update_event/"+data+"' class='list-icons-item' style='text-align: center;'><i class='icon-pencil7'></i></a>";
+							}
+						},
+						{
+                            data: "eventId",
+                            render: function(data, type, row, meta) {   
+                                    return (`
+                                        <div class="mr-3" style="cursor:pointer">                                      
+                                    		<div onclick="deleteRow(${row.eventId})" class="list-icons-item" >
+                                    		    <i class="icon-trash"></i>
+                                    		</div>
+                                        </div>
+                                    `);
+                            }
+                        }
+	    			]
+	    		});
+	    	} //end displayDatatable()
+
+        });
+
+    </script>
+
+
+
+</body>
+</html>

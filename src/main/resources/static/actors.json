@@ -1,0 +1,39 @@
+{
+  "results": [
+    {
+      "actorId":"T1",
+      "actorName": "Joy Belmonte",
+      "actorType": "Teacher"
+    },
+    {
+      "actorId":"S1",
+      "actorName": "Stephanie Zubiri",
+      "actorType": "Student"
+    },
+    {
+      "actorId":"S2",
+      "actorName": "Natalia Gerona",
+      "actorType": "Student"
+    },
+    {
+      "actorId":"S3",
+      "actorName": "Emeril Laggasee",
+      "actorType": "Student"
+    },
+    {
+      "actorId":"P1",
+      "actorName": "Angela Uy",
+      "actorType": "Parent"
+    },
+    {
+      "actorId":"A1",
+      "actorName": "James Yap",
+      "actorType": "Admin"
+    },
+    {
+      "actorId":"T2",
+      "actorName": "Joel Binamira",
+      "actorType": "Teacher"
+    }
+  ]
+}

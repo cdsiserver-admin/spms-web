@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="fragments/common::header('__#{title.generic}__')"></th:block>
+
+    
+    <!-- /theme JS files -->
+
+</head>
+
+<body th:with="httpStatus=${T(org.springframework.http.HttpStatus).valueOf(#response.status)}">
+
+    <!-- Page content -->
+	<div class="page-content">
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Content area -->
+			<div class="content d-flex justify-content-center align-items-center">
+
+				<!-- Container -->
+				<div class="flex-fill">
+
+					<!-- Error title -->
+					<div class="text-center mb-3">
+						<h1 class="error-title" th:if="|${httpStatus} == '404 NOT_FOUND'}|">400</h1>
+						<h5 th:if="|${httpStatus} == '404 NOT_FOUND'}|">Oops, an error has occurred. Page not found!</h5>
+					</div>
+					<!-- /error title -->
+
+
+					<!-- Error content -->
+					<div class="row">
+						<div class="col-xl-4 offset-xl-4 col-md-8 offset-md-2">							<!-- Buttons -->
+							<div class="row">
+								<div class="col-sm-12">
+									<a th:href="@{/dashboard}" class="btn btn-primary btn-block"><i class="icon-arrow-left52 mr-2"></i> Back</a>
+								</div>								
+							</div>
+							<!-- /buttons -->
+
+						</div>
+					</div>
+					<!-- /error wrapper -->
+
+				</div>
+				<!-- /container -->
+
+			</div>
+			<!-- /content area -->
+
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+
+</body>
+
+</html>

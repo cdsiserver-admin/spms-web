@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Save Message</title>
+</head>
+<body>
+    <p>Save Message</p>
+    <div id="app"></div>
+    <script th:inline="javascript">
+        let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/'';
+        let data = {
+            messageId: 0,
+            messageThreadId: 9,
+            content: "Hello, there. Reply.",
+            actorId: "P1"
+        };
+        
+        fetch(contextRoot + '/parents/savemessage', {
+        	method: 'POST',
+        	headers: {
+        	    'Content-Type': 'application/json',
+        	    'Accept': 'application/json'
+        	},
+        	body: JSON.stringify(data)
+        })
+        .then(res => res.json())
+        .then(data => {
+        	console.log(data);
+        	document.getElementById('app').innerText = JSON.stringify(data);
+        })
+        .catch(err => console.log(err));
+    </script>
+</body>
+</html>

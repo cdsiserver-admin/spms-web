@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+
+	<!-- Page content -->
+	<div class="page-content">
+
+		<div th:replace="fragments/common_navbar::sidebar" >Sidebar goes here</div>
+
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2"></i> <span class="font-weight-semibold">Messages and Notifications</h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+
+			<!-- Content area -->
+			<div class="content pt-0">
+				<div class="row">
+					<div class="col-xl-12">
+						<!-- Basic layout -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Message Details</h5>
+								<div class="header-elements">
+									<div class="list-icons">
+										<a class="list-icons-item" data-action="collapse"></a>
+										<a class="list-icons-item" data-action="reload"></a>
+										<a class="list-icons-item" data-action="remove"></a>
+									</div>
+								</div>
+							</div>
+
+							<div class="card-body">
+								<div class="row">			
+									<input type="hidden" id="messageThreadId" th:field="*{result.messageThreadId}">						
+									<div class="col-md-6">
+										<div class="form-group form-group-feedback form-group-feedback-right">
+											<label>Sender</label>
+											<input th:field="${result.senderStr}" type="text" class="form-control" id="sender" name="sender" placeholder="Sender" disabled="disabled">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group form-group-feedback form-group-feedback-right">
+											<label>Receiver</label>
+											<input th:field="${result.receiverStr}" type="text" class="form-control" id="receiver" name="receiver" placeholder="Receiver" disabled="disabled">
+										</div>
+									</div>								
+								</div>
+								<div class="row">									
+									<div class="col-md-12">
+										<div class="form-group form-group-feedback form-group-feedback-right">
+											<label>Subject</label>
+											<input th:field="${result.subject}" type="text" class="form-control" id="subject" name="subject" placeholder="Subject" disabled="disabled">
+										</div>
+									</div>
+								</div>
+								<div class="row">									
+									<div class="col-md-12">
+										<div class="form-group form-group-feedback form-group-feedback-right">
+											<label>Message</label>
+											<textarea name="message" id="message" class="form-control mb-3" rows="3" cols="1" placeholder="Enter your message..."></textarea>
+										</div>
+									</div>
+								</div>		
+
+								<div class="d-flex align-items-center">
+									<button type="button" class="btn bg-teal-400 btn-labeled btn-labeled-right ml-auto" onclick="saveNewMessage();"><b><i class="icon-paperplane"></i></b> Send</button>
+								</div>
+							</div>
+						</div>
+					
+						<!-- Message Trail -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Message History</h5>
+								<div class="header-elements">
+									<div class="list-icons">
+										<a class="list-icons-item" data-action="collapse"></a>
+										<a class="list-icons-item" data-action="reload"></a>
+										<a class="list-icons-item" data-action="remove"></a>
+									</div>
+								</div>
+							</div>
+
+							<div class="card-body">
+								<ul class="media-list media-chat media-chat-scrollable mb-3" th:each="message: ${result.messages}" th:switch="${message.actorId}">
+									<li class="media" th:case="${loginUser}">
+										<div class="mr-3">											
+											<img th:src="${message.imgURL}" class="rounded-circle" width="40" height="40" alt="">											
+										</div>
+	
+										<div class="media-body">
+											<div class="media-chat-item" th:text="${message.content}">Content Goes Here...</div>
+											<div class="font-size-sm text-muted mt-2" th:text="${message.msgDateTime + ' - ' + message.actorId}">Date and Name Goes Here</div>
+										</div>							
+									</li>	
+									
+									<li class="media media-chat-item-reverse" th:case="*">
+										<div class="media-body">
+											<div class="media-chat-item" th:text="${message.content}">Content Goes Here...</div>
+											<div class="font-size-sm text-muted mt-2" th:text="${message.msgDateTime + ' - ' + message.actorId}">Date and Name Goes Here</div>
+										</div>
+
+										<div class="ml-3">											
+											<img th:src="${message.imgURL}" class="rounded-circle" width="40" height="40" alt="">											
+										</div>
+									</li>			
+								</ul>								
+							</div>
+						</div>
+						<!-- /Message Trail -->
+						
+					
+					</div>
+				</div>
+				
+				
+				<!-- /dashboard content -->
+
+			</div>
+			<!-- /content area -->
+
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+	
+	<script>
+    
+	    $(document).ready(function() {     
+	        
+	        $(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#dashboardNav").addClass("active");
+			$('#message').focus();
+			
+	    });
+	
+	</script>
+	
+	<script th:inline="javascript">
+		function saveNewMessage() {
+	
+	        let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/'';
+	        let data = {
+	            messageId: 0,
+	            messageThreadId: $("#messageThreadId").val(),
+	            content: $("#message").val(),
+	            actorId: ""
+	        };
+	        
+	        fetch(contextRoot + '/parents/savemessage', {
+	        	method: 'POST',
+	        	headers: {
+	        	    'Content-Type': 'application/json',
+	        	    'Accept': 'application/json'
+	        	},
+	        	body: JSON.stringify(data)
+	        })
+	        .then(res => res.json())
+	        .then(data => {
+	        	console.log(data);
+	        	if(data.code === "SUCCESS"){
+	        		swal({
+						title: "Success!",
+						text: "Message Successfully sent.",
+						icon: "success",
+						buttons: false,
+			            timer: 2000,
+					})
+					.then((value) => {
+						window.location.href = contextRoot + "/parents/displayconversation/" + $("#messageThreadId").val();						
+					});	
+	        		
+	        	} else {
+	        		swal({
+						title: "Error!",
+						text: "An Error has occured. " + data.errorMessage,
+						icon: "warning",
+						buttons: false,
+			            timer: 2000,
+					})
+					.then((value) => {
+						$('#message').focus();
+					});	
+	        	}
+	        	document.getElementById('app').innerText = JSON.stringify(data);
+	        })
+	        .catch(err => console.log(err));
+        
+		}
+    </script>
+
+</body>
+</html>

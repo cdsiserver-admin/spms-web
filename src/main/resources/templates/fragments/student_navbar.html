@@ -1,0 +1,182 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+	
+	<!-- Main navbar -->
+	<div th:fragment="topbar" class="navbar navbar-expand-md navbar-light">
+
+		<!-- Header with logos -->
+		<div class="navbar-header navbar-dark d-none d-md-flex align-items-md-center">
+			<div class="navbar-brand navbar-brand-md">
+				<a th:href="@{index.html}" class="d-inline-block">
+					<img th:src="@{/global_assets/images/logo_light.png}" alt="">
+				</a>
+			</div>
+			
+			<div class="navbar-brand navbar-brand-xs">
+				<a th:href="@{index.html}" class="d-inline-block">
+					<img th:src="@{/global_assets/images/logo_icon_light.png}" alt="">
+				</a>
+			</div>
+		</div>
+		<!-- /header with logos -->
+	
+
+		<!-- Mobile controls -->
+		<div class="d-flex flex-1 d-md-none">
+			<div class="navbar-brand mr-auto">
+				<a th:href="@{index.html}" class="d-inline-block">
+					<img th:src="@{/global_assets/images/logo_dark.png}" alt="">
+				</a>
+			</div>	
+
+			<button class="navbar-toggler sidebar-mobile-main-toggle" type="button">
+				<i class="icon-paragraph-justify3"></i>
+			</button>
+		</div>
+		<!-- /mobile controls -->
+
+
+		<!-- Navbar content -->
+		<div class="collapse navbar-collapse" id="navbar-mobile">
+			<ul class="navbar-nav">
+				<li class="nav-item">
+					<a href="#" class="navbar-nav-link sidebar-control sidebar-main-toggle d-none d-md-block">
+						<i class="icon-paragraph-justify3"></i>
+					</a>
+				</li>				
+			</ul>
+
+			<span class="ml-md-3 mr-md-auto">&nbsp;</span>
+			
+		</div>
+		<!-- /navbar content -->
+		
+	</div>
+	<!-- /main navbar -->
+	
+	
+	
+	<!-- Main sidebar -->
+	<div th:fragment="sidebar" th:object="${session.actorObj}" class="sidebar sidebar-dark sidebar-main sidebar-expand-md">
+	
+	
+		<!-- Sidebar mobile toggler -->
+		<div class="sidebar-mobile-toggler text-center">
+			<a href="#" class="sidebar-mobile-main-toggle">
+				<i class="icon-arrow-left8"></i>
+			</a>
+			Navigation
+			<a href="#" class="sidebar-mobile-expand">
+				<i class="icon-screen-full"></i>
+				<i class="icon-screen-normal"></i>
+			</a>
+		</div>
+		<!-- /sidebar mobile toggler -->
+
+
+		<!-- Sidebar content -->
+		<div class="sidebar-content">
+		
+				<!-- User menu -->
+				<div class="sidebar-user">
+					<div class="card-body">
+						<div class="media">
+							<div class="mr-3">
+								<a href="#"><img th:src="@{/files/{schoolId}/{actorType}/{actorId}(schoolId=${session.actorObj.schoolId},actorType=${session.actorObj.actorRole},actorId=${session.actorObj.actorId})}" width="38" height="38" class="rounded-circle" alt=""></a>
+							</div>
+			
+							<div class="media-body">
+								<div class="media-title font-weight-semibold" th:text="*{actorName}"></div>
+								<div class="font-size-xs opacity-50">
+									<i class="icon-shutter font-size-sm"></i> &nbsp; <th:block th:text="*{actorRole}"></th:block>
+								</div>
+							</div>
+			
+							<div class="ml-3 align-self-center">
+								<a href="#" class="text-white"><i class="icon-cog3"></i></a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- /user menu -->
+				
+					
+				<!-- Main navigation -->
+				<div class="card card-sidebar-mobile">
+					<ul class="nav nav-sidebar" data-nav-type="accordion">
+		
+						<!-- Dashboard -->						
+						<li class="nav-item" id="dashboard">
+							<a id="dashboardNav" th:href="@{/students/dashboard}" class="nav-link">
+								<i class="icon-home4"></i>
+								<span>
+									Dashboard									
+								</span>
+							</a>
+						</li>
+						<!-- /dashboard -->
+						
+						
+						<!-- Profile -->			
+						<li class="nav-item">
+							<a id="profileNav" th:href="@{/students/profile}" class="nav-link">
+								<i class="icon-profile"></i>
+								<span>
+									Profile									
+								</span>
+							</a>
+						</li>
+						<!-- /profile -->
+						
+						
+						<!-- Calendar -->
+						<li class="nav-item">
+							<a href="#" id="myCalendarNav" th:href="@{/students/calendar}" class="nav-link">
+								<i class="icon-calendar2"></i>
+								<span>
+									My Calendar									
+								</span>
+							</a>
+						</li>
+						<!-- /calendar -->
+						
+											
+						<!-- Change Password -->
+						<li class="nav-item">
+							<a id="changePasswordNav" th:href="@{/students/changePassword}" class="nav-link">
+								<i class="icon-user-lock"></i>
+								<span>
+									Change Password									
+								</span>
+							</a>
+						</li>
+						<!-- /change password -->
+						
+						
+						<!-- Logout -->
+						<li class="nav-item">
+							<a id="logoutNav" href="javascript: logoutForm.submit();" class="nav-link">
+			                   <i class="icon-exit"></i> <span> Logout </span>
+			                </a>
+			                <form name="logoutForm" th:hidden="true" method="post" th:action="@{/logout}">
+			                    <input type="submit" value="Logout" />
+			                </form>
+						</li>
+						<!-- /logout -->
+							
+					</ul>
+				</div>
+				<!-- /main navigation -->
+			
+			</th:block>
+		
+		</div>
+	
+	</div>
+	<!-- /main sidebar -->
+
+
+</body>
+
+</html>

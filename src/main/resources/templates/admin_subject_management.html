@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<!-- Main sidebar -->
+		<div th:replace="fragments/common_navbar :: sidebar"></div>
+        <!-- /main sidebar -->
+
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2"></i> <span class="font-weight-semibold">Subject Management</span></h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+
+			<!-- Content area -->
+			<div class="content pt-0">								
+				<div class="row">
+					<div class="col-xl-12" id="app" th:data-schoolid="${session.actorObj.schoolId}">
+						<!-- datatable List -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Subject List</h5>
+								<div class="header-elements">
+									<div class="list-icons">
+										<a th:href="@{/admin/create_subject}" class="list-icons-item">
+											<button type="button" class="btn bg-primary-400 btn-labeled">Add Subject</button>											
+										</a>																				
+									</div>
+								</div>
+							</div>
+							
+							<table class="table table-bordered table-hover" id="dataTables-dataList">							
+								<thead>
+									<tr>
+										<th>Subject Name</th>									
+										<th class="text-center">Actions</th>						
+									</tr>
+								</thead>
+								<tbody>
+									
+								</tbody>
+							</table>				
+						</div>
+						<!-- /datatable List -->										
+					</div>
+				</div>
+			</div>
+			<!-- /content area -->
+
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+            <!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+    
+    <script th:inline="javascript">
+    
+        $(document).ready(function() {            
+            
+        	$(".nav-link").removeClass("active");
+			$("#subjectMgtNav").addClass("active");
+			
+			displayDatatable();
+			
+			
+			function displayDatatable(){
+	    		let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/'';
+	    		var dataTable = $('#dataTables-dataList').DataTable({	    			
+	    			"ajax" : {
+	    				url : contextRoot + "/api/subjects/search/findAllBySchoolId?schoolId="+/*[[${session.actorObj.schoolId}]]*/,
+	    				dataSrc: "_embedded.subjects",
+	    			},	 
+	    			"ordering": false,
+	                "columnDefs": [
+	    			    { "width": "5%", "targets": 1 }
+	    			],	    			
+	    			"columns": [	    				
+	    				{ data: "subjectName" },	    				
+	    				{
+							data: "subjectId",
+							render: function(data, type, row, meta) {								
+								return "<a href='" + contextRoot + "/admin/update_subject/"+data+"' class='list-icons-item' style='text-align: center;'><i class='icon-pencil7'></i></a>";															
+							}
+						}
+	    			]
+	    		});  		
+	    	} //end displayDatatable()
+            
+        });
+    
+    </script>
+    
+</body>
+</html>

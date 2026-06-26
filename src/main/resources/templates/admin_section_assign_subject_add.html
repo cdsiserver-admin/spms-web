@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<!-- Main sidebar -->
+		<div th:replace="fragments/common_navbar :: sidebar"></div>
+        <!-- /main sidebar -->
+
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2" onclick="goBack()" style="cursor: pointer;"></i> 
+						<span class="font-weight-semibold">Assign Subject/Teachers to Section: <th:block th:text="${sectionDto.sectionName}"></th:block></span></h4>						
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+			<div class="content">
+
+				<!-- Inner container -->
+				<div class="d-flex align-items-start flex-column flex-md-row">
+
+					<!-- Left content -->
+					<div class="tab-content w-100 order-2 order-md-1">
+
+						<div class="tab-pane fade active show" id="activity">
+							<!-- Assign subject form -->
+							<form th:action="@{/admin/section_assign_subject/{sectionId}(sectionId=${sectionDto.sectionId})}" 
+							        method="post" class="flex-fill">								
+								<div class="row">			
+									<div class="col-lg-12 offset-lg-0">
+			
+										<!-- subject list -->
+										<div class="card">
+											<div class="card-header header-elements-inline">
+												<h6 class="card-title">Subject List and Subject Teacher</h6>
+												<div class="header-elements">
+													<div class="list-icons">
+														<!-- <a class="list-icons-item">
+															<button type="button" id="addSubjectRow" class="btn bg-danger-400">Add Subject</button>											
+														</a> -->
+														<!-- 
+								                		<a class="list-icons-item" data-action="collapse"></a>
+								                		<a class="list-icons-item" data-action="reload"></a>
+								                		<a class="list-icons-item" data-action="remove"></a>
+								                		 -->
+								                	</div>
+							                	</div>
+						                	</div>
+				
+											<div class="card-body">			
+												<div class="row" >         
+                                                    <div class="col-md-6">
+                                                        <input type="hidden" name="teacherSubjectId" th:value="${teacherSubjectDto == null ? 0 : teacherSubjectDto.teacherSubjectId}"/>
+                                                        <input type="hidden" name="sectionId" th:value="${sectionDto.sectionId}"/>
+                                                        <input type="hidden" name="status" value="A"/>
+                                                        <div class="form-group">
+                                                            <select class="form-control" id="subjectId" name="subjectId">
+                                                              <option value="">- Select Subject -</option>
+                                                              <option th:each="subject : ${schoolSubjects}" 
+                                                                 th:value="${subject.subjectId}" 
+                                                                 th:text="${subject.subjectName}"
+                                                                 th:selected="${subject.subjectId == teacherSubjectDto.subjectId}">
+                                                            </select>
+                                                        </div>
+                                                    </div>                                              
+                                                    <div class="col-md-6">
+                                                        <div class="form-group form-group-feedback form-group-feedback-right">
+                                                            <select class="form-control" id="teacherId" name="teacherId">
+                                                              <option value="">- Select Teacher -</option>
+                                                              <option th:each="teacher : ${schoolTeachers}" 
+                                                                 th:value="${teacher.teacherId}" 
+                                                                 th:text="${teacher.fullName}"
+                                                                 th:selected="${teacher.teacherId == teacherSubjectDto.teacherId}">
+                                                            </select>
+                                                        </div>
+                                                    </div>      
+                                                </div>                                                
+                                                
+												<hr>
+												<div class="text-right">
+													<button type="button" onclick="goBack()" class="btn btn-primary">Back</button>
+													<button type="submit" id="addSubjectSubmit" class="btn btn-primary">Submit form <i class="icon-paperplane ml-2"></i></button>
+												</div>
+			
+											</div>
+										</div>
+										<!-- /subject list -->
+									</div>		
+								</div>
+								<!-- /row -->
+							</form>
+							<!-- /Assign subject form -->
+					    </div>			    
+					</div>
+					<!-- /left content -->
+				</div>
+				<!-- /inner container -->
+
+			</div>
+			<!-- /content area -->
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+
+	<script th:inline="javascript">
+		let adviserListEmpty = /*[[${#lists.isEmpty(schoolSubjects)}]]*/false;
+	    
+	    if (adviserListEmpty) {
+	        swal({
+	            title: "Warning!",
+	            text: "All subjects have been assigned to this section.",
+	            icon: "warning",
+	            buttons: false,
+	            timer: 5000,
+	        }); 
+	    }
+	    
+		$(document).ready(function() {     
+	        
+	        $(".nav-link").removeClass("active");
+			$("#sectionMgtNav").addClass("active");
+	        
+	    });
+	    
+	    function goBack() {
+        	window.history.back();
+        }
+    
+    </script>
+	
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html> 
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<!-- Main sidebar -->
+		<div th:replace="fragments/common_navbar :: sidebar"></div>
+        <!-- /main sidebar -->
+
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2"></i>
+						    <span class="font-weight-semibold" th:text="'[ ' + ${sectionDto.sectionName} + ' ] Assign Students'"></span></h4>						
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+			<div class="content">
+
+				<!-- Inner container -->
+				<div class="d-flex align-items-start flex-column flex-md-row">
+
+					<!-- Left content -->
+					<div class="tab-content w-100 order-2 order-md-1">
+
+						<div class="tab-pane fade active show" id="activity">
+							<!-- Profile form -->
+							<form action="index.html" class="flex-fill">								
+								<div class="row">			
+									<div class="col-xl-6">
+			
+										<!-- student list -->
+										<div class="card">
+											<div class="card-header header-elements-inline">
+												<h6 class="card-title">Students List</h6>
+						                	</div>
+				
+											<div class="card-body pb-0">
+												<table class="table table-bordered table-hover" id="dataTables-studentList">                            
+					                                <thead>
+					                                    <tr>
+					                                        <th>Name</th>                                                               
+					                                        <th>Actions</th>                        
+					                                    </tr>
+					                                </thead>
+					                                
+					                                <tbody></tbody>
+					                            </table>
+											</div>
+										</div>
+										<!-- /student list card-->
+									</div>
+									
+                                    <div class="col-xl-6">
+                                        <div class="card">
+                                            <div class="card-header header-elements-inline">
+                                                <h6 class="card-title" th:text="'Adviser of ' + ${sectionDto.sectionName}"></h6>
+                                            </div>
+                
+                                            <div class="card-body pb-0">
+                                                <div class="media flex-column flex-sm-row mt-0 mb-3">
+		                                            <div class="mr-sm-3 mb-2 mb-sm-0">
+		                                                <div class="card-img-actions">
+		                                                    <a th:href="@{/admin/update_teacher/}+${adviser.teacherId}">
+		                                                        <img class="img-fluid img-preview rounded-circle" alt="" 
+		                                                            th:src="@{/files/{schoolId}/Teacher/{actorId}(schoolId=${session.actorObj.schoolId},actorId=${adviser.teacherId})}"
+		                                                        >
+		                                                    </a>
+		                                                </div>
+		                                            </div>
+		                                            <div class="media-body">
+		                                                <h4 class="media-title">
+		                                                    <a th:href="@{/admin/update_teacher/}+${adviser.teacherId}" th:text="${adviser.fullName}"></a>
+		                                                </h4>
+		                                                <h6 th:text="'Teacher ID: ' + ${adviser.employeeIdNo}"></h6>
+		                                                <h6 th:text="'Username: ' + ${adviser.username}"></h6>
+		                                            </div>
+		                                        </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="card">
+                                            <div class="card-header header-elements-inline">
+                                                <h6 class="card-title" th:text="'Students List of ' + ${sectionDto.sectionName}"></h6>
+                                            </div>
+                
+                                            <div class="card-body pb-0">
+                                                <div class="row">
+			                                        <div th:each="stsn : ${studentSections}" class="media flex-column flex-sm-row mt-0 mb-3">
+			                                            <div class="mr-sm-3 mb-2 mb-sm-0">
+			                                                <div class="card-img-actions">
+			                                                    <a th:href="@{/admin/update_student/}+${stsn.studentId}">
+			                                                        <img class="img-fluid img-preview rounded-circle" alt=""
+			                                                            th:src="@{/files/{schoolId}/student/{actorId}(schoolId=${session.actorObj.schoolId},actorId=${stsn.studentId})}"
+			                                                        >                                        
+			                                                    </a>
+			                                                </div>
+			                                            </div>
+			                
+			                                            <div class="media-body">
+			                                               <h4 class="media-title">
+			                                                   <a th:href="@{/admin/update_student/}+${stsn.studentId}" th:text="${stsn.student.fullName}"></a>
+			                                               </h4> 
+			                                               <h6 th:text="'Section: Grade ' + ${stsn.section.sectionName}"></h6>
+			                                               <span><a th:href="@{|/admin/section_delete_student/${stsn.sectionId}/${stsn.studentSectionId}|}"><i class="fa fa-trash-alt"></i></a></span> 
+			                                            </div>
+			                                        </div>
+				                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+								</div>
+								<!-- /row -->
+							</form>
+							<!-- /Profile form -->
+					    </div>			    
+					</div>
+					<!-- /left content -->
+
+				</div>
+				<!-- /inner container -->
+
+			</div>
+			<!-- /content area -->
+
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+            <!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+
+    <script th:inline="javascript">
+        $(function(){
+        	let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/ '';
+        	let sectionId = /*[[${sectionDto.sectionId}]]*/'';
+            
+        	$('#dataTables-studentList').DataTable({
+        		ajax: {
+        			url: (contextRoot + '/api/students/search/findAllBySchoolIdAndNotIn?schoolId='+/*[[${session.actorObj.schoolId}]]*/''),
+        			dataSrc: '_embedded.students'
+        		},
+        		"columnDefs": [
+    			    { "width": "5%", "targets": 1 }
+    			],
+        		columns: [
+        			{  
+        				data: 'lastName',
+        				render: function(data, type, row, meta) {
+        					return row.firstName + " " + data;
+        				}	
+        			},                    
+        			{
+        				data: 'studentId',
+        				render: function(data, type, row, meta) {
+        					return (`
+        						<form method="post" action="${contextRoot}/admin/section_assign_student/${sectionId}/${data}">
+        						    <button type="submit" class="btn bg-teal">Assign</button>
+        						</form>
+        					`);
+        				}
+        			}
+        		],
+        	});
+        	
+        	$(".nav-link").removeClass("active");
+            $("#sectionMgtNav").addClass("active");
+        });
+    </script>
+</body>
+</html>

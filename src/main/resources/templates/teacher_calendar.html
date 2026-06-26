@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+	<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+	<!-- Additional js goes here -->
+	<script th:src="@{/global_assets/js/plugins/ui/fullcalendar/core/main.min.js}"></script>
+	<script th:src="@{/global_assets/js/plugins/ui/fullcalendar/daygrid/main.min.js}"></script>
+	<script th:src="@{/global_assets/js/plugins/ui/fullcalendar/timegrid/main.min.js}"></script>
+	<script th:src="@{/global_assets/js/plugins/ui/fullcalendar/interaction/main.min.js}"></script>
+
+	<link th:href="@{/assets/css/event_calendar.css}" rel="stylesheet" type="text/css">
+	<script th:src="@{/assets/js/event_calendar.js}"></script>>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/teacher_navbar::topbar">Topbar goes here</div>
+	
+	<!-- Page content -->
+	<div class="page-content">
+
+		<div th:replace="fragments/teacher_navbar::sidebar" >Sidebar goes here</div>
+		
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2"></i> <span class="font-weight-semibold">My Calendar</span></h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+
+			<!-- Content area -->
+			<div class="content">
+
+				<!-- Event colors -->
+				<div class="card">
+					<div class="card-header header-elements-inline">
+						<h5 class="card-title">Legend</h5>
+						<div class="header-elements">
+							<div class="list-icons">
+		                		<a class="list-icons-item" data-action="collapse"></a>
+		                		<a class="list-icons-item" data-action="reload"></a>
+		                		<a class="list-icons-item" data-action="remove"></a>
+		                	</div>
+	                	</div>
+					</div>
+					
+					<div class="card-body">
+						<p class="mb-3">This calendar shows all of your events, announcements, homework, projects and exams. Please legend below for color assignment.</p>
+
+						<div th:replace="fragments/calendar::color-head" >Calendar color head goes here</div>
+						
+						<div class="fullcalendar-event-colors" style="margin-top: 30px;"></div>
+					</div>
+				</div>
+				<!-- /event colors -->		
+
+			</div>
+			<!-- /content area -->
+
+
+			<div th:replace="fragments/common::footer" >Page Footer goes here</div>
+
+		</div>
+		<!-- /main content -->
+		
+	</div>
+	<!-- /page content -->
+
+	<script>
+    
+	    $(document).ready(function() {     
+	        
+	    	$(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#myCalendarNav").addClass("active");
+	        
+	    });
+    
+    </script>
+
+</body>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<div th:replace="fragments/common_navbar::sidebar" >Sidebar goes here</div>
+
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2"></i> <span class="font-weight-semibold">Assigned Homeworks</span></h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+			<!-- Content area -->
+			<div class="content pt-0">								
+				<div class="row">
+					<div class="col-xl-12">			
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Homework Assignment List</h5>								
+							</div>
+
+							<table class="table table-bordered table-hover" id="dataTables-homeworkAssignmentList">
+								<thead>
+									<tr>
+										<th>Homework Title</th>										
+										<th>Subject</th>
+										<th>Deadline</th>																				
+										<th>Assignment Type</th>
+										<th>Assigned To</th>																			
+										<th class="text-center">Action</th>
+										<th class="text-center">Action</th>
+									</tr>
+								</thead>
+								<tbody>
+								
+								</tbody>
+							</table>
+						</div>							
+					</div>
+				</div>
+			</div>
+			<!-- /content area -->
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+	
+	<script th:inline="javascript">
+		let contextRoot2 = /*[[${#httpServletRequest.getContextPath()}]]*/ '';
+		
+		function deleteRow(sectionId, homeworkId, assignmentType, schoolYearId, studentId){
+			//alert("a:" + a + " b:" + b + " c:" + c + " d:" + d);
+			swal({
+				  title: "Question?",				  
+				  text: "Are you sure you want to delete the selected assigned Homework? This action will delete all associated homework files.",
+				  icon: "warning",
+				  buttons: ["Yes", "No"],
+				  dangerMode: false,
+			})
+			.then((willDelete) => {
+				if (willDelete) {
+					//No Response do nothing.  
+				} else {					  
+					//Yes Reponse					
+					var oAjaxCall = $.ajax({
+						type : "POST",
+						url : contextRoot2 + "/teachers/deletehomeworkassignment/" + sectionId + "/" + homeworkId + "/" + assignmentType + "/" + schoolYearId + "/" + studentId,
+						cache : false,
+						async : false,
+						dataType : "json",
+						success : function(data) {							
+							if(data.code === "SUCCESS") {
+								swal({
+						            title: "SUCCESS",
+						            text: "Assigned Homework successfully deleted.",					             
+						            icon: "success",
+						            buttons: false,
+						            timer: 1000,
+						        })
+								.then(() => {
+									window.location.href = contextRoot2 + "/teachers/homework/assignment";
+								});
+							} else {
+								swal({
+						            title: "ERROR",
+						            text: data.message,					             
+						            icon: "error",
+						            buttons: false,
+						            timer: 3000,
+						        });
+							}				
+						},
+						error : function(data) {
+							alert('error: ' + data.Error);
+							isSuccessful = false;
+						}
+					});
+					
+					
+					
+				}
+			});	
+			
+		}
+	</script>
+	
+	<script th:inline="javascript">
+    
+	    $(document).ready(function() {     
+	        
+	    	$(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	    	$("#homeworkMainSubMenu").addClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#homeworkMgtNavSub2").addClass("active");
+			
+			
+	        
+			displayHomeworkAssignmentListDatatable();
+			
+			function displayHomeworkAssignmentListDatatable(){
+				let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/ '';
+				
+	    		var dataTable = $('#dataTables-homeworkAssignmentList').DataTable({	    			
+	    			"ajax" : {
+	    				url : contextRoot + "/teachers/homeworkAssignmentDto",
+	    				dataSrc: "homeworkAssignmentList",
+	    			},	    			
+	    			"lengthMenu": [10, 25, 50],	    			
+	    			"columns": [
+	    				{ data: "homeworkTitle" },
+	    				{ 
+	    					data: "subjectName",
+	    					render : function(data, type, row, meta) {	    						
+	    						return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-teal-400 rounded-round btn-icon btn-sm'><span class='letter-icon'>"+ data.substring(0,1) + "</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>" + data + "</a></div></div>";		    						
+	    					}
+	    				},
+	    				{ data: "submissionDate" },	    				
+	    				{
+							data: "assignmentTypeName",
+							render: function(data, type, row, meta) {	
+								if(row.assignmentType === 'I'){
+									return (`
+										<div class="d-flex align-items-center">
+											<div class="mr-3">												
+												<a class="btn bg-primary-400 rounded-round btn-icon btn-sm">
+													<span class="letter-icon">I</span>
+												</a>												
+											</div>
+											<div>
+												<a class="text-default font-weight-semibold letter-icon-title">Individual</a>											
+											</div>
+										</div>
+									`);
+								} else {
+									return (`
+											<div class="d-flex align-items-center">
+											<div class="mr-3">												
+												<a class="btn bg-violet-400 rounded-round btn-icon btn-sm">
+													<span class="letter-icon">S</span>
+												</a>												
+											</div>
+											<div>
+												<a class="text-default font-weight-semibold letter-icon-title">Section</a>											
+											</div>
+										</div>
+									`);
+								}								
+							}
+						},
+	    				{ data: "assignedTo" },
+	    				{
+							data: "studentHomeworkId",
+							render: function(data, type, row, meta) {	
+								if(row.assignmentType === 'I'){
+									return (`
+										<div class="mr-3">										
+											<a href="${contextRoot}/teachers/homeworkindividualdetails/${data}"class="list-icons-item" >
+												<i class="icon-pencil7"></i>
+											</a>
+										</div>
+									`);
+								} else {
+									return (`
+										<div class="mr-3">										
+											<a href="${contextRoot}/teachers/homeworksectiondetails/${data}"class="list-icons-item" >
+												<i class="icon-pencil7"></i>
+											</a>
+										</div>
+									`);
+								}								
+							}
+						},
+	    				{
+							data: "studentHomeworkId",
+							render: function(data, type, row, meta) {	
+								return (`
+										<div class="mr-3" style="cursor:pointer">										
+											<div onclick="deleteRow(${row.sectionId}, ${row.homeworkId}, '${row.assignmentType}', ${row.schoolYearId}, ${row.studentId})" class="list-icons-item" >
+												<i class="icon-trash"></i>
+											</div>
+										</div>
+									`);							
+							}
+						}
+	    			]
+	    		});  		
+	    	} //end displayHomeworkAssignmentListDatatable()
+	    	
+	    	
+	    });
+	    
+	    
+	    
+	    
+	   
+    
+    </script>
+
+</body>
+</html>

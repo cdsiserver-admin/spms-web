@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="fragments/common::header('__#{title.generic}__')"></th:block>
+
+    <script type="text/javascript" th:inline="javascript">
+        function login(){
+            
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+            var userType = document.getElementById("userType").value;
+            
+            var errorExist = "N";           
+            
+            if (username == '') {               
+                swal({
+                    title: "Please Check!",
+                    text: "Username is a required field.",
+                    icon: "warning",
+                    buttons: false,
+                    timer: 2000,
+                })
+                .then((value) => {
+                    $('#username').focus();
+                });             
+                
+                errorExist = "Y";               
+                return 1;
+            }
+            
+            if (password == '') {
+                swal({
+                    title: "Please Check!",
+                    text: "Password is a required field.",
+                    icon: "warning",
+                    buttons: false,
+                    timer: 2000,
+                })
+                .then((value) => {
+                    $('#password').focus();
+                });             
+                
+                errorExist = "Y";               
+                return 1;
+            }
+            
+            if (userType == '') {
+                swal({
+                    title: "Please Check!",
+                    text: "User Type is a required field.",
+                    icon: "warning",
+                    buttons: false,
+                    timer: 2000,
+                })
+                .then((value) => {
+                    $('#userType').focus();
+                });             
+                
+                errorExist = "Y";               
+                return 1;
+            }
+            
+            if(errorExist === "N" ){
+                $('#loginForm').submit();
+                // let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/ '';
+                /*fetch(contextRoot+'/login', {
+                    method: 'POST',
+                    body: new FormData(document.getElementById('loginForm')),
+                })
+                .then(res => res.json())
+                .then(data => {
+                    console.log(data);
+                    alert(data.errorMessage);
+                });*/
+            }
+            
+        }
+        
+        $(document).ready(function () {
+            $('#username').focus();
+            $('#login').on('click', login);
+            
+            let loginErr = /*[[${loginError}]]*/ '';
+            
+            if(loginErr){
+                swal({
+                    title: "Login Failure!",
+                    text: "Invalid Username or Password.",
+                    icon: "warning",
+                    buttons: false,
+                    timer: 2500,
+                })
+                .then((value) => {
+                    $('#username').focus();
+                }); 
+            }
+            
+            
+            $(document).on('keypress',function(e) {
+                if(e.which == 13) {
+                    login();
+                }
+            });
+        });
+    </script>
+    <!-- /theme JS files -->
+
+</head>
+
+<body class="bg-slate-800">
+
+    <!-- Page content -->
+    <div class="page-content">
+
+        <!-- Main content -->
+        <div class="content-wrapper">
+
+            <!-- Content area -->
+            <div class="content d-flex justify-content-center align-items-center">
+
+                <!-- Login card -->
+                <form method="POST" class="login-form" th:action="@{/login}" id="loginForm" th:object="${loginForm}">
+                    <input type="hidden" th:field="*{schoolId}" />
+                    <div class="card mb-0">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+								<img th:src="@{|/images/${school.logo}|}" alt="" width="100">
+                                <h5 class="mb-0">Login to your account</h5>
+                                <span class="d-block text-muted">Your credentials</span>
+                            </div>
+
+                            <div class="form-group form-group-feedback form-group-feedback-left">
+                                <input type="text" class="form-control" name="username" id="username" placeholder="Username">
+                                <div class="form-control-feedback">
+                                    <i class="icon-user text-muted"></i>
+                                </div>
+                            </div>
+
+                            <div class="form-group form-group-feedback form-group-feedback-left">
+                                <input type="password" class="form-control" name="password" id="password" placeholder="Password">
+                                <div class="form-control-feedback">
+                                    <i class="icon-lock2 text-muted"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <!-- 
+                                <span style="user-select: none;">Select User Type</span>
+                                 -->
+                                <select name="userType" id="userType" class="form-control form-control-uniform">
+                                  <option value="">Select User Type</option>
+                                  <option value="S">Student</option>
+                                  <option value="P">Parent</option>
+                                  <option value="T">Teacher</option>
+                                  <option value="A">Admin</option>
+                                </select>                               
+                            </div>
+                            
+                            <!-- 
+                            <div style="text-align: center; padding-bottom: 20px;">
+                                <a href="login_password_recover.html" class="ml-auto">Forgot password?</a>
+                            </div>
+                             -->
+
+                            <div class="form-group">
+                            	
+                                <button th:if="${school.colorTheme == 'Blue'}" type="button" class="btn btn-primary btn-block" id="login">LOGIN</button>
+                                <button th:if="${school.colorTheme == 'Green'}" type="button" class="btn btn-success btn-block" id="login">LOGIN</button>
+                                <button th:if="${school.colorTheme == 'Red'}" type="button" class="btn btn-danger btn-block" id="login">LOGIN</button>
+                                
+                            </div>
+                            
+
+                            <span class="form-text text-center text-muted">By continuing, you're confirming that you've read our <a href="#">Terms &amp; Conditions</a> and <a href="#">Cookie Policy</a></span>
+                        </div>
+                    </div>
+                </form>
+                <!-- /login card -->
+
+            </div>
+            <!-- /content area -->
+
+        </div>
+        <!-- /main content -->
+
+    </div>
+    <!-- /page content -->
+
+</body>
+
+<!-- 
+<body>
+    <h1>Login</h1>
+    <div th:if="${error}">Unable to login. Check your username and password.</div>
+    <p>New here? Click <a th:href="@{/register}">here</a> to register.</p>
+    
+    <form method="POST" th:action="@{/login}" id="loginForm" th:object="${loginForm}">
+        <input type="hidden" th:field="*{schoolId}" />
+        <label for="username">Username: </label>
+        <input type="text" name="username" id="username" />
+        <br />
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="password" />
+        <br />
+        <fieldset>
+        <legend>Type</legend>
+        <input type="radio" id="s" name="userType" value="S">
+        <label for="s">Student</label>
+        <input type="radio" id="p" name="userType" value="P">
+        <label for="p">Parent</label>
+        <input type="radio" id="t" name="userType" value="T">
+        <label for="t">Teacher</label>
+        <input type="radio" id="a" name="userType" value="A">
+        <label for="a">Admin</label>
+        </fieldset>
+        <input type="submit" value="Login" />
+    </form>
+</body>
+ -->
+ 
+</html>

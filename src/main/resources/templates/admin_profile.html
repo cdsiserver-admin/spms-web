@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<div th:replace="fragments/common_navbar::sidebar" >Sidebar goes here</div>
+
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2"></i> <span class="font-weight-semibold">Profile</span></h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+			<div class="content">
+
+				<!-- Inner container -->
+				<div class="d-flex align-items-start flex-column flex-md-row">
+
+					<!-- Left content -->
+					<div class="tab-content w-100 order-2 order-md-1">
+
+						<div class="tab-pane fade active show" id="activity">
+							<!-- Profile form -->
+							<form method="POST" th:action="@{/admin/profile}" th:object="${adminProfileDto}" enctype="multipart/form-data" class="flex-fill" id="profileForm">
+							    <input type="hidden" th:field="*{adminUserId}" />
+                                <input type="hidden" th:field="*{schoolId}" />
+                                <input type="hidden" th:field="*{firstName}" />
+                                <input type="hidden" th:field="*{lastName}" />
+                                <input type="hidden" th:field="*{employeeIdNo}" />
+                                <input type="hidden" th:field="*{username}" />
+                                <div class="row">			
+									<div class="col-lg-12 offset-lg-0">
+			
+										<!-- Profile Information-->
+										<div class="card">		
+											<div class="card-body">			
+												<div class="row">			
+													<div class="col-md-12">
+														<label>Address</label>
+														<div class="form-group form-group-feedback form-group-feedback-right">                                                            
+                                                            <input type="text" class="form-control" id="address" th:field="*{address}" placeholder="Address">  
+                                                            <div class="form-control-feedback">
+																<i class="icon-location4 text-muted"></i>
+															</div>                                                      	
+														</div>
+													</div>
+			
+													<div class="col-md-6">
+														<span class="validationError" th:if="${#fields.hasErrors('mobile')}" th:errors="*{mobile}"></span>
+														<label>Mobile</label>														
+                                                        <div class="form-group form-group-feedback form-group-feedback-right">                                                        	
+                                                            <input type="text" class="form-control" id="mobile" th:field="*{mobile}" placeholder="Mobile">
+                                                        	<div class="form-control-feedback">
+																<i class="icon-mobile text-muted"></i>
+															</div>
+														</div>
+													</div>
+			
+													<div class="col-md-6">
+														<span class="validationError" th:if="${#fields.hasErrors('landline')}" th:errors="*{landline}"></span>
+														<label>Landline</label>														
+                                                        <div class="form-group form-group-feedback form-group-feedback-right">                                                        	
+                                                            <input type="text" class="form-control" id="landline" th:field="*{landline}" placeholder="Landline">
+                                                        	<div class="form-control-feedback">
+																<i class="icon-phone text-muted"></i>
+															</div>
+														</div>
+													</div>
+			
+													<div class="col-md-6">
+														<span class="validationError" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+														<label>Email</label>
+                                                        <div class="form-group form-group-feedback form-group-feedback-right">                                                        	
+                                                            <input type="text" class="form-control" id="email" th:field="*{email}" placeholder="Email">
+                                                        	<div class="form-control-feedback">
+																<i class="icon-mention text-muted" id="password2Icon"></i>
+															</div>
+														</div>
+													</div>
+			
+													<div class="col-md-6">
+														<span class="validationError" th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}"></span>
+														<label>Gender</label>														
+                                                        <div class="form-group form-group-feedback form-group-feedback-right">                                                       	                  
+                                                            <select class="form-control form-control-select2" th:field="*{gender}" id="gender">
+                                                        		<option value="">Select Gender</option>
+																<option value="M" th:value="'M'">Male</option>
+																<option value="F" th:value="'F'">Female</option>
+															</select>
+														</div>
+													</div>	
+													
+													<div class="col-md-6">
+														<span class="validationError" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}"></span>
+														<label>Birthday</label>
+                                                        <div class="form-group form-group-feedback form-group-feedback-right">                                                        	
+                                                            <input type="date" id="birthDate" th:field="*{birthDate}" class="form-control" placeholder="Birthday">                                                        	
+														</div>
+													</div>							
+			
+												</div>
+			
+												<hr>
+			
+												<!-- Place Re-Ca-->
+			
+												<!-- -->
+			
+												<div class="text-right">
+													<button type="submit" id="submitProfile" class="btn btn-primary">Submit form <i class="icon-paperplane ml-2"></i></button>
+												</div>
+			
+											</div>
+										</div>
+										<!-- /Profile Information -->
+			
+									</div>		
+								</div>
+								<!-- /row -->
+							</form>
+							<!-- /Profile form -->
+					    </div>			    
+					</div>
+					<!-- /left content -->
+
+
+					<!-- Right component Profile Pic -->
+					<div class="sidebar sidebar-light bg-transparent sidebar-component sidebar-component-right wmin-100 border-0 shadow-0 order-1 order-md-2 sidebar-expand-md">
+
+						<!-- Sidebar content -->
+						<div class="sidebar-content">
+							<input type="file" name="profilePhoto" id="profilePhoto" accept="image/*" class="inputfile" />
+							<!-- User card -->
+							<div class="card">
+								<div class="card-body text-center">
+									<div class="card-img-actions d-inline-block mb-3 ">
+
+										<img id="photoPreview" class="img-fluid rounded-circle" 
+											th:src="@{/files/{schoolId}/{actorType}/{actorId}(schoolId=${session.actorObj.schoolId},actorType=${session.actorObj.actorRole},actorId=${session.actorObj.actorId})}"
+											width="170" height="170" alt="Profile Photo">
+
+										<div class="card-img-actions-overlay card-img rounded-circle">
+											<button id="fileSelect" class="btn btn-outline bg-white text-white border-white border-2 btn-icon rounded-round">
+												<i class="icon-camera"></i>
+											</button>
+										</div>
+									</div>
+									
+									<div class="card-img-actions d-inline-block mb-3 ">
+									    <div style="text-align: center; border: 0px solid black;">
+									    	<h6 th:text="${adminProfileDto.firstName + ' ' + adminProfileDto.lastName}" class="font-weight-semibold mb-0"></h6>	
+									    	<span th:text="${'Employee ID: ' + adminProfileDto.employeeIdNo}" class="d-block text-muted"></span>
+						    				<span th:text="${'Username: ' + adminProfileDto.username}" class="d-block text-muted"></span>							    		
+								    		<span class="alert-message" style="display: none"></span>
+							    			<button type="button" id="savePhoto" class="btn btn-primary" style="margin-top: 10px;">Update Profile Picture</button>
+									    </div>
+									</div>    		
+					    			
+						    	</div>
+					    	</div>
+					    	<!-- /user card -->
+						</div>
+						<!-- /sidebar content -->
+					</div>
+					<!-- /right sidebar component -->
+
+				</div>
+				<!-- /inner container -->
+
+			</div>
+			<!-- /content area -->
+
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+	
+	<!-- Start of Javascript -->
+	<script th:inline="javascript">
+        const submitProfileButton = document.getElementById('submitProfile');
+        const fileSelect = document.getElementById('fileSelect');
+	    const profilePhoto = document.getElementById('profilePhoto');
+	    const photoPreview = document.getElementById('photoPreview');
+	    const savePhoto = document.getElementById('savePhoto');
+	    const alertMsg = document.querySelector('.alert-message');
+	    
+        submitProfileButton.addEventListener('click', submitProfile);
+        
+        function submitProfile(e) {
+        	e.preventDefault();
+       	    //profileForm.action = '/teachers/save';
+       	    
+       	    swal({
+					title: "Success!",
+					text: "Admin Profile Successfully saved.",
+					icon: "success",
+					buttons: false,
+					timer: 2000,
+				});	
+       	 	profileForm.submit();
+        }
+        
+        function previewImage(input, img, button, msg) {
+        	console.log(input, img);
+        	if (input.files && input.files[0]) {
+        		var reader = new FileReader();
+        		reader.onload = function(e) {
+        			img.src = e.target.result;
+        		}
+        		reader.readAsDataURL(input.files[0]);
+        		//button.style.display = 'block';
+        		msg.style.display = 'none';
+        	}
+        }
+        
+        function handleFiles(e) {
+            console.log(e);
+            previewImage(profilePhoto, photoPreview, savePhoto, alertMsg);
+        }
+        
+        function uploadPhoto() {
+        	let formData = new FormData();
+        	formData.append('profilePhoto', profilePhoto.files[0]);
+        	formData.append('schoolId', /*[[${session.actorObj.schoolId}]]*/ '');
+        	formData.append('actorType', 'admin');
+        	formData.append('actorId', /*[[${session.actorObj.actorId}]]*/ '');
+        	let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/ '';
+        	fetch(contextRoot + '/files/upload', {
+        	    method: 'POST',
+        	    body: formData
+        	  })
+        	  .then(response => response.json())
+        	  .then(data => {
+        	    console.log(data)
+        	    savePhoto.style.display = 'none';
+        	    //let alert_msg = document.querySelector('.alert-message');
+        	    //alert_msg.innerText = data.errorMessage;
+        	    //alert_msg.style.display = 'block';
+        	    swal({
+					title: "Success!",
+					text: "Profile Image Successfully saved.",
+					icon: "success",
+					buttons: false,
+					timer: 2000,
+				})
+				.then((value) => {
+					window.location.href = contextRoot + "/admin/profile";						
+				});
+        	    
+        	  })
+        	  .catch(error => {
+        	    console.error(error)
+        	  });
+        }
+        
+        fileSelect.addEventListener('click', function(e) {
+        	if (profilePhoto) {
+        		profilePhoto.click();
+        	}
+        }, false);
+        
+        profilePhoto.addEventListener('change', handleFiles, false);
+        savePhoto.addEventListener('click', uploadPhoto, false);
+    </script>
+    
+    <script>
+    
+	    $(document).ready(function() {     
+	        
+	    	$(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#profileNav").addClass("active");
+	        
+	    });
+    
+    </script>
+</body>
+</html>

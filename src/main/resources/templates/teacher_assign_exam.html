@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body>
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<div th:replace="fragments/common_navbar::sidebar" >Sidebar goes here</div>
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i onclick="goBack()" class="icon-arrow-left52 mr-2" style="cursor: pointer;"></i> <span class="font-weight-semibold">Assign Exam</h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+			<div class="content">
+
+				<!-- Inner container -->
+				<div class="d-flex align-items-start flex-column flex-md-row">
+
+					<!-- Left content -->
+					<div class="tab-content w-100 order-2 order-md-1">
+
+						<div class="tab-pane fade active show" id="activity">
+							<!-- Profile form -->
+							<form method="POST" th:object="${assignExamForm}" class="flex-fill" id="examForm">								
+								<div class="row">			
+									<div class="col-lg-12 offset-lg-0">
+			
+										<!-- Profile Information-->
+										<div class="card">		
+											<div class="card-header header-elements-inline">
+												<h6 class="card-title">Exam Assignment Details</h6>
+												<div class="header-elements">
+													<div class="list-icons">
+								                		<a class="list-icons-item" data-action="collapse"></a>
+								                		<a class="list-icons-item" data-action="reload"></a>
+								                		<a class="list-icons-item" data-action="remove"></a>
+								                	</div>
+							                	</div>
+											</div>
+											<div class="card-body">			
+												<div class="row">			
+													<input type="hidden" th:field="*{examId}" />					
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<label class="control-label alpaca-control-label" for="subjectName">Subject</label>
+															<input th:field="${exam.subjectName}" type="text" class="form-control" id="subjectName" name="subjectName" value="Math" disabled="disabled">															
+														</div>
+													</div>
+			
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<label class="control-label alpaca-control-label" for="examTitle">Title</label>
+															<input th:field="${exam.examTitle}" type="text" class="form-control" id="examTitle" name="examTitle" value="Multiplication Table by 3" disabled="disabled">															
+														</div>
+													</div>										
+													
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<label class="control-label alpaca-control-label" for="examDate">Exam Date</label>
+															<input th:field="*{examDate}" type="datetime-local" class="form-control" id="examDate" name="examDate">															
+														</div>
+													</div>
+			
+													<div class="col-md-3">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<label class="control-label alpaca-control-label" for="passingScore">Passing Score</label>
+															<input th:field="*{passingScore}" type="text" class="form-control" id="passingScore" name="passingScore">															
+														</div>
+													</div>
+													
+													<div class="col-md-3">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<label class="control-label alpaca-control-label" for="highestScore">Total Items</label>
+															<input th:field="*{highestScore}" type="text" class="form-control" id="highestScore" name="highestScore">															
+														</div>
+													</div>
+													
+													<!-- start Assign by Section -->
+													<div class="col-md-6">
+														<div class="card">
+															<div class="card-header header-elements-inline">
+																<h6 class="card-title">Assign by Section</h6>																
+															</div>
+														
+															<div class="card-body">
+																<p class="mb-3">Use this if you want to assign the exam by section.</p>								
+																<table class="table table-bordered table-hover" id="sectionListTable">
+																	<thead>
+									                                    <tr>
+									                                    	<th>Select</th>
+									                                        <th>Section</th>    
+									                                    </tr>
+									                                </thead>
+									                                
+									                                <tbody th:each="section, i : ${assignExamForm.sectionList}">
+									                                	<tr>
+									                                		<td>
+									                                			<input type="hidden" th:field="*{sectionList[__${i.index}__].sectionId}">
+									                                			<input th:field="*{sectionList[__${i.index}__].checked}" type="checkbox" class="checkbox">
+									                                		</td>
+									                                		<td>
+									                                			<span th:text="*{sectionList[__${i.index}__].sectionName}">Grade 1 Faith</span>
+									                                		</td>
+									                                	</tr>
+									                                </tbody>
+																</table>
+																								
+								    						</div>
+								    					</div>
+														<!-- end card -->																
+													</div>
+													<!-- end Assign by Section -->
+													
+													<!-- start Assign by Student -->
+													<div class="col-md-6">
+														<div class="card">
+															<div class="card-header header-elements-inline">
+																<h6 class="card-title">Assign by Student</h6>																
+															</div>
+															
+															<div class="card-body">
+																<p class="mb-3">Use this if you want to assign the exam individually per student.</p>
+																<div class="card-body pb-0">
+																	<table class="table table-bordered table-hover" id="studentListTable">                            
+										                                <thead>
+										                                    <tr>
+										                                    	<th>Select</th>
+										                                        <th>Student Name</th>
+										                                        <th>Student Number</th>    
+										                                    </tr>
+										                                </thead>
+										                                
+										                                <tbody th:each="student, i : ${assignExamForm.studentList}">
+										                                	<tr>
+										                                    	<td>
+										                                    		<input type="hidden" th:field="*{studentList[__${i.index}__].studentId}">
+																					<input class="checkBoxes" type="checkbox" th:field="*{studentList[__${i.index}__].checked}" id="checkBoxes" name="checkBoxes">
+																				</td>
+										                                        <td>
+																					<span th:text="*{studentList[__${i.index}__].fullName}">Student Name</span>
+																				</td>
+																				<td>
+																					<span th:text="*{studentList[__${i.index}__].studentNo}">Student No.</span>
+																				</td>     
+										                                    </tr>
+										                                </tbody>
+										                            </table>
+																</div>
+															</div>															
+								    					</div>
+														<!-- end card -->																
+													</div>
+													<!-- end Assign by Student -->	
+			
+												</div>
+			
+												<hr>											
+			
+												<div class="text-right">
+													<button type="button" onclick="goBack()" class="btn btn-primary">Back</button>
+													<button type="submit" id="submitAssign" class="btn btn-primary">Submit</button>
+												</div>
+			
+											</div>
+										</div>
+										<!-- /Profile Information -->
+										
+										
+			
+									</div>		
+								</div>
+								<!-- /row -->
+								
+							</form>
+							<!-- /Profile form -->
+					    </div>			    
+					</div>
+					<!-- /left content -->
+
+
+					
+
+				</div>
+				<!-- /inner container -->
+
+			</div>
+			<!-- /content area -->
+
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+	
+	<!-- Start of Javascript -->
+	<script th:inline="javascript">
+		const submitAssignButton = document.getElementById('submitAssign');
+		submitAssignButton.addEventListener('click', submitAssign);
+	
+		let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/ '';
+		
+		function submitAssign(e) {
+	    	e.preventDefault();
+	    	
+	    	var hasNoErrors = true;       	
+	    	var digitsOnlyGreaterThan0 = new RegExp(/^[1-9]\d*$/);
+	    	
+	    	if($("#examDate").val() === ''){
+	    		hasNoErrors = false;
+				swal({
+					title: "Please Check!",
+					text: "Exam Date must not be blank.",
+					icon: "warning",
+					buttons: false,
+		            timer: 2000,
+				})
+				.then((value) => {
+					$("#examDate").focus();	
+				});
+	    	}
+	    	
+	    	if(digitsOnlyGreaterThan0.test($("#passingScore").val())){
+	    		
+			} else {
+				hasNoErrors = false;
+				swal({
+					title: "Please Check!",
+					text: "Passing Score must be numeric and greater than 0.",
+					icon: "warning",
+					buttons: false,
+		            timer: 2000,
+				})
+				.then((value) => {
+					$("#passingScore").focus();	
+				});					
+			}
+	    	
+			if(digitsOnlyGreaterThan0.test($("#highestScore").val())){
+				
+			} else {
+				hasNoErrors = false;
+				swal({
+					title: "Please Check!",
+					text: "Total Items must be numeric and greater than 0.",
+					icon: "warning",
+					buttons: false,
+		            timer: 2000,
+				})
+				.then((value) => {
+					$("#highestScore").focus();	
+				});					
+			}
+	    	
+	    	if(hasNoErrors){
+	    		//Daya Revisit this        	
+	        	swal({
+					title: "Success!",
+					text: "Exam successfully assigned.",
+					icon: "success",
+					buttons: false,
+		            timer: 2000,
+				})
+				.then((value) => {
+					examForm.action = contextRoot + '/studentexams/assign';
+					examForm.submit();	   		
+				});
+	    		
+	    		
+	    	}       	
+	    	    	
+	    	
+	    }
+	    
+	    function goBack() {
+        	window.history.back();
+        }
+	
+	</script>
+	
+	<script th:inline="javascript">
+    
+	    $(document).ready(function() {     
+	        
+	    	$(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	    	$("#examMainSubMenu").addClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#examMgtNavSub1").addClass("active");
+	        
+			if ($("#highestScore").val() != 0) {
+				$("#highestScore").prop("readonly", true)
+			}
+			
+			
+	    });
+    
+    </script>
+</body>
+</html>

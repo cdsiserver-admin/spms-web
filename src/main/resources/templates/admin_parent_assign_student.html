@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	
+	<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+	
+	<!-- additional js goes here -->
+	<script th:src="@{/admin_js/admin_parent_assign_student.js}"></script>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<!-- Main sidebar -->
+		<div th:replace="fragments/common_navbar :: sidebar"></div>
+		<!-- /main sidebar -->
+
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2"></i> <span class="font-weight-semibold">Assign Students to Parent Module</span></h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+			<div class="content">
+				<div class="row">
+					<div class="col-xl-6">						
+						<!-- Student List -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Student List</h5>								
+							</div>
+							
+							<table class="table table-bordered table-responsive" id="dataTables-studentList">							
+								<thead>
+									<tr>
+										<th>Name</th>
+										<th>Action</th>
+									</tr>
+								</thead>
+								<tbody></tbody>
+							</table>					
+						</div>
+						<!-- /Student List -->
+					</div>
+					
+					<div class="col-xl-6">
+					
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h6 class="card-title">Parent Details</h6>												
+							</div>
+							<div class="card-body pb-0">
+								<div class="row">
+									<div class="col-xl-6" id="leftContainer">
+										<div class="media flex-column flex-sm-row mt-0 mb-3">
+											<div class="mr-sm-3 mb-2 mb-sm-0">
+												<div class="card-img-actions">
+													<a href="#">														
+														<img th:src="@{|/files/${parentDto.schoolId}/Parent/${parentDto.parentId}|}" class="img-fluid img-preview rounded-circle" alt="">										
+													</a>
+												</div>
+											</div>
+				        					<div class="media-body">
+												<h6 class="media-title"><a href="#"><th:block th:text="${parentName}">Parent Name</th:block></a></h6>				
+											</div>
+										</div>														
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h6 class="card-title">Children</h6>												
+						    </div>
+				
+							<div class="card-body pb-0">						
+								<div class="row" id="parent-children-section">
+								
+									<th:block th:each="parent : ${parentStudentList}">
+										<div class="col-xl-12" id="childrenList">
+											<div class="media flex-column flex-sm-row mt-0 mb-3">
+					        					<div class="mr-sm-3 mb-2 mb-sm-0">
+													<div class="card-img-actions student-image">
+														<a href="#">
+															<img th:src="@{|/files/${parent.schoolId}/Student/${parent.studentId}|}" class="img-fluid img-preview rounded-circle" alt="">										
+														</a>
+													</div>
+												</div>
+	
+					        					<div class="media-body">
+					        						<h6 class="media-title">
+														<a href="#"><th:block th:text="${parent.studentFirstName + ' ' + parent.studentLastName}">Student Name</th:block></a>
+													</h6> 
+													<th:block th:text="|Section: ${parent.studentSection}|">Grade and Section</th:block>
+												</div>
+											</div>
+										</div>
+									</th:block>
+									
+								</div>
+							</div>
+						</div>
+					</div>				
+				</div>
+
+				
+
+			</div>
+			<!-- /content area -->
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->			
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+	
+	<script>
+    
+        $(document).ready(function() {
+            
+            $(".nav-link").removeClass("active");
+			$("#parentMgtNav").addClass("active");
+			renderDataTable();
+			
+        });
+    
+    </script>
+
+</body>
+</html>

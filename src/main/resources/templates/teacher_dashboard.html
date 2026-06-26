@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+<style>
+#dataTables-messagesList tr:nth-child(even) {background-color: #f2f2f2;}
+#dataTables-messagesList tr:nth-child(odd) {background-color: #f2f2f2;}
+#dataTables-messagesList th {background-color: #ffffff;}
+.unreadClass {
+	background-color: #ffffff !important;
+}
+</style>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<div th:replace="fragments/common_navbar::sidebar" >Sidebar goes here</div>
+
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2"></i> <span class="font-weight-semibold">Dashboard</span></h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+
+			<!-- Content area -->
+			<div class="content pt-0">
+				<div class="row">
+					<div class="col-xl-12">
+					
+						<!-- Class List -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Class List</h5>								
+							</div>
+							
+							<table class="table table-bordered table-hover" id="dataTables-classList">							
+								<thead>
+									<tr>
+										<th>Subject Name</th>
+										<th>Section Name</th>
+										<th>No. of Students</th>
+										<th>Actions</th>
+										<th>Class Room URL</th>						
+									</tr>
+								</thead>
+								<tbody>
+									
+								</tbody>
+							</table>							
+						</div>
+						<!-- /Class List -->
+						
+						<!-- Items That Need Attention List -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Items That Need Attention</h5>								
+							</div>
+							
+							<table class="table table-bordered table-hover" id="dataTables-needAttentionList">							
+								<thead>
+									<tr>
+										<th>Student Name</th>
+										<th>Subject Name</th>
+										<th>Section Name</th>
+										<th>Item</th>
+										<th>Date</th>
+										<th>Status</th>
+										<th>Actions</th>						
+									</tr>
+								</thead>
+								<tbody>
+									
+								</tbody>
+							</table>							
+						</div>
+						<!-- /Items That Need Attention List -->						
+						
+						<!-- Message List -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Messages List</h5>
+								<div class="header-elements">
+									<div class="list-icons">
+										<a th:href="@{/teachers/chatblank_dashboard/g/0}" class="list-icons-item">
+											<button type="button" class="btn bg-primary-400 btn-labeled">New Inquiry</button>											
+										</a>																				
+									</div>
+								</div>
+							</div>
+							
+							<table class="table table-bordered table-hover" id="dataTables-messagesList">							
+								<thead>
+									<tr>
+										<th>Date</th>
+										<th>Subject</th>
+										<th>Message Type</th>
+										<th>Actions</th>						
+									</tr>
+								</thead>
+								<tbody>
+									
+								</tbody>
+							</table>					
+							
+							
+						</div>
+						<!-- /Message List -->
+						
+						
+					
+					</div>
+				</div>
+				
+				
+				<!-- /dashboard content -->
+
+			</div>
+			<!-- /content area -->
+
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+	<script th:inline="javascript">
+		function redirect(url){
+			if(url === '' || url === 'null'){
+				swal({
+					title: "Notification!",
+					text: "No Online Classroom Link provided. Please contact your System Administrator.",
+					icon: "info",
+					buttons: false,
+					timer: 2500,
+				});
+			} else {
+				window.open(url);	
+			}		
+		}
+	</script>
+	
+	<script th:inline="javascript">
+    
+	    $(document).ready(function() {
+	    	
+	    	$(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#dashboardNav").addClass("active");
+			
+			displayMessagesDatatable();
+			displayClassListDatatable();
+			displayNeedsAttentionListDatatable();			
+			
+			
+			
+			function displayClassListDatatable(){
+				let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/'';
+	    		var dataTable = $('#dataTables-classList').DataTable({	    			
+	    			"ajax" : {
+	    				url : contextRoot + "/teachers/dashboardDto",
+	    				dataSrc: "classList",
+	    			},	    			
+	    			"lengthMenu": [10, 25, 50],
+	    			"ordering": false,
+	                "columnDefs": [
+	    			    { "width": "35%", "targets": 1 }
+	    			],
+	    			"columns": [
+	    				{ 
+	    					data: "subjectName",
+	    					render : function(data, type, row, meta) {	    						
+	    						return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-teal-400 rounded-round btn-icon btn-sm'><span class='letter-icon'>"+ row.subjectIconLabel + "</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>" + data + "</a></div></div>";		    						
+	    					}
+	    				},
+	    				{ 
+	    					data: "sectionName",
+	    					render : function(data, type, row, meta) {	    						
+	    						return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-warning-400 rounded-round btn-icon btn-sm'><span class='letter-icon'>"+ row.sectionIconLabel + "</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>" + data + "</a></div></div>";		    						
+	    					}
+	    				},
+	    				{ data: "numOfStudents" },	    				
+	    				{
+							data: "sectionId",
+							render: function(data, type, row, meta) {								
+								return (`
+                                    <a href="${contextRoot}/teachers/classdashboard/${data}/${row.subjectId}" class="btn btn-primary">View Students
+                                      
+                                    </a>
+                                `);
+							}
+						},
+	    				{
+							data: "sectionClassUrl",
+							render: function(data, type, row, meta) {								
+								return (`
+                                    <div onclick="redirect('${data}')" class="btn btn-primary" style="cursor: pointer;">
+                                      Open Classroom
+                                    </div>
+                                `);
+							}
+						}
+	    			]
+	    		});  		
+	    	} //end displayClassListDatatable()
+	    	
+			function displayNeedsAttentionListDatatable(){
+				let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/'';
+	    		var dataTable = $('#dataTables-needAttentionList').DataTable({	    			
+	    			"ajax" : {
+	    				url : contextRoot + "/teachers/dashboardDto",
+	    				dataSrc: "needsAttentionList",
+	    			},	    			
+	    			"lengthMenu": [5, 10, 25, 50],
+	    			"ordering": false,
+	                "columnDefs": [
+	    			    { "width": "5%", "targets": 6 }
+	    			],
+	    			"columns": [
+	    				{ 
+	    					data: "studentName",
+	    					render : function(data, type, row, meta) {	    						
+	    						return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-success-400 rounded-round btn-icon btn-sm'><span class='letter-icon'>"+ row.studentIconLabel + "</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>" + data + "</a></div></div>";		    						
+	    					}
+	    				},
+	    				{ 
+	    					data: "subjectName",
+	    					render : function(data, type, row, meta) {	    						
+	    						return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-teal-400 rounded-round btn-icon btn-sm'><span class='letter-icon'>"+ row.subjectIconLabel + "</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>" + data + "</a></div></div>";		    						
+	    					}
+	    				},
+	    				{ 
+	    					data: "sectionName",
+	    					render : function(data, type, row, meta) {	    						
+	    						return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-warning-400 rounded-round btn-icon btn-sm'><span class='letter-icon'>"+ row.sectionIconLabel + "</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>" + "Grade " + data + "</a></div></div>";		    						
+	    					}
+	    				},
+	    				{ data: "itemType" },
+	    				{ data: "itemDate" },
+	    				{ 
+	    					data: "itemStatus",
+	    					render : function(data, type, row, meta) {	    						
+	    						return "<span class='badge bg-danger-400'>"+data+"</span>";		    						
+	    					}
+	    				},
+	    				{
+							data: "itemType",							
+							render: function(data, type, row, meta) {
+								return (`
+									<div class="list-icons">
+										<div class="dropdown">
+										  <a href="#" class="list-icons-item" data-toggle="dropdown">
+										    <i class='icon-menu9'></i>
+										  </a>
+										  <div class="dropdown-menu dropdown-menu-right">
+										    <a href="${contextRoot}/teachers/chatblank_dashboard/${data.substring(0, 1)}/${row.itemId}" class="dropdown-item">
+										      <i class="icon-bubble-dots3"></i>Send Inquiry
+										    </a>
+										      <a href="${contextRoot}/teachers/${data.toLowerCase()}/viewdetails/${row.itemId}" class="dropdown-item">
+										        <i class="icon-search4"></i>View Details
+										      </a>
+										  </div>
+										</div>
+									</div>
+								`);
+							}
+						}
+	    			]
+	    		});  		
+	    	} //end displayNeedsAttentionListDatatable()
+			
+			
+			function displayMessagesDatatable(){
+	    		let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/'';
+	    		var dataTable = $('#dataTables-messagesList').DataTable({	    			
+	    			"ajax" : {
+	    				url : contextRoot + "/teachers/messages",
+	    				dataSrc: "",
+	    			},
+	    			"createdRow": function( row, data, dataIndex){	    				
+	    				if(!data.readStatus){
+	    					$('td', row).addClass('unreadClass');
+	    				}	    				
+	                },
+	                "lengthMenu": [5, 10, 25, 50],
+	                "ordering": false,
+	                "columnDefs": [
+	    			    { "width": "5%", "targets": 3 }
+	    			],
+	    			"columns": [
+	    				{ data: "lastUpdated" },
+	    				{ data: "subject" },
+	    				{ 
+	    					data: "category",
+	    					render : function(data, type, row, meta) {	    						
+	    						if(row.category === "General Inquiry"){
+	    							return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-primary rounded-round btn-icon btn-sm'><span class='letter-icon'>"+data.substring(0, 1)+"</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>"+data+"</a></div></div>";	
+	    						} else if(row.category === "Exam Inquiry"){
+	    							return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-teal rounded-round btn-icon btn-sm'><span class='letter-icon'>"+data.substring(0, 1)+"</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>"+data+"</a></div></div>";
+	    						} else if(row.category === "Project Inquiry"){
+	    							return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-pink rounded-round btn-icon btn-sm'><span class='letter-icon'>"+data.substring(0, 1)+"</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>"+data+"</a></div></div>";
+	    						} else {
+	    							return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-warning rounded-round btn-icon btn-sm'><span class='letter-icon'>"+data.substring(0, 1)+"</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>"+data+"</a></div></div>";
+	    						}	    						
+	    					}
+	    				},
+	    				{
+							data: "messageThreadId",
+							render: function(data, type, row, meta) {								
+								return (`
+								    <a href="${contextRoot}/teachers/displayconversation/${data}" class="list-icons-item">
+								      <i class="icon-bubble-dots3"></i>
+								    </a>
+							    `);
+							}
+						}
+	    			]
+	    		});  		
+	    	} //end displayMessagesDatatable()
+	        
+	    });
+    
+    </script>
+
+</body>
+</html>

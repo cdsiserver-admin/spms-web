@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<title>SPMS - Student Performance Management System</title>
+
+	<!-- Global stylesheets -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
+	<link href="global_assets/css/icons/icomoon/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/bootstrap_limitless.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/layout.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/components.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/colors.min.css" rel="stylesheet" type="text/css">
+	<!-- /global stylesheets -->
+
+	<!-- Core JS files -->
+	<script src="global_assets/js/main/jquery.min.js"></script>
+	<script src="global_assets/js/main/bootstrap.bundle.min.js"></script>
+	<script src="global_assets/js/plugins/loaders/blockui.min.js"></script>
+	<!-- /core JS files -->
+
+	<!-- Theme JS files -->
+	<script src="global_assets/js/plugins/visualization/d3/d3.min.js"></script>
+	<script src="global_assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
+	<script src="global_assets/js/plugins/forms/styling/switchery.min.js"></script>
+	<script src="global_assets/js/plugins/ui/moment/moment.min.js"></script>
+	<script src="global_assets/js/plugins/pickers/daterangepicker.js"></script>
+
+	<script src="assets/js/app.js"></script>
+	<script src="global_assets/js/demo_pages/dashboard.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/streamgraph.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/sparklines.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/lines.js"></script>	
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/areas.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/donuts.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/bars.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/progress.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/heatmaps.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
+	<!-- /theme JS files -->
+	
+	<script>
+	
+	var studentJsonResponse = 
+		  [
+			{
+			  "studentId" : 1,
+			  "schoolId" : 1,
+			  "studentNo": "S00001",
+			  "username": "sian",
+			  "firstName": "Tom",
+			  "middleName": "D",
+			  "lastName": "Cruise",
+			  "mobile": "09154270248",
+			  "address": "Syracuse, NY",
+			  "birthDate": "July 3, 1962",
+			  "photo": "images/student1.jpg",
+			  "project": "Projects 10 out of 15 Submitted",
+			  "homework": "Homework 10 out of 15 Completed",
+			  "exam": "Exams 10 out of 15 Completed"
+			},
+			{
+			  "studentId" : 1,
+			  "schoolId" : 1,
+			  "studentNo": "S00002",
+			  "username": "sjames",
+			  "firstName": "Robert",
+			  "middleName": "",
+			  "lastName": "Downey-Jr",
+			  "mobile": "09154270248",
+			  "Born At": "New York City, NY",
+			  "Birthdate": "April 4, 1965",
+			  "photo": "images/student2.jpg",
+			  "project": "Projects 10 out of 15 Submitted",
+			  "homework": "Homework 10 out of 15 Completed",
+			  "exam": "Exams 10 out of 15 Completed"
+			},
+			{
+			  "studentId" : 1,
+			  "schoolId" : 1,
+			  "studentNo": "S0000",
+			  "username": "sjames",
+			  "firstName": "Dianne",
+			  "middleName": "",
+			  "lastName": "Downey-Jr",
+			  "mobile": "09154270248",
+			  "Born At": "New York City, NY",
+			  "Birthdate": "April 4, 1965",
+			  "photo": "images/student3.jpg",
+			  "project": "Projects 10 out of 15 Submitted",
+			  "homework": "Homework 10 out of 15 Completed",
+			  "exam": "Exams 10 out of 15 Completed"
+			}
+		  ]
+		;
+		
+		function searchStudent(){
+			result = studentJsonResponse.filter(student => student.studentNo === 'S00001');
+			console.log(result);			
+		}
+		
+		function loadStudents(){
+			var divs = '';
+			var x = 0;
+			
+			studentJsonResponse.forEach(function(item, index, array) {
+			  console.log(item, index);
+			  
+			  			  
+			  divs +="<div class='media flex-column flex-sm-row mt-0 mb-3'>";
+			  divs +="<div class='mr-sm-3 mb-2 mb-sm-0'>";
+			  divs +="<div class='card-img-actions'>";
+			  divs +="<a href='#'>";
+			  divs +="<img src='" + item.photo + "' class='img-fluid img-preview rounded-circle' alt=''>";
+			  divs +="</a>";
+			  divs +="</div>";
+			  divs +="</div>";
+			  
+			  divs +="<div class='media-body'>";
+			  divs +="<h6 class='media-title'><a href='dashboard_student.html'>" + item.firstName + " " + item.lastName + "</a></h6>";
+			  divs +="<ul class='list-inline list-inline-dotted text-muted mb-2'>";
+			  divs +="<li class='list-inline-item'><i class='icon-book3 mr-2'></i> " + item.project + "</li>";
+			  divs +="<li class='list-inline-item'><i class='icon-file-spreadsheet2 mr-2'></i> " + item.homework + "</li>";
+			  divs +="<li class='list-inline-item'><i class='icon-file-text3 mr-2'></i> " + item.exam + "</li>";
+			  divs +="</ul>";
+			  divs +="Section: Grade 3 Diligence";
+			  divs +="</div>";
+			  divs +="</div>";
+			  //divs +="<a href='#'>";
+			  
+			  //if()
+			  
+			  
+			  
+			});
+			//console.log(result);			
+		}
+		
+		$(document).ready(function() {
+			//searchStudent();
+			loadStudents();
+			
+		});
+	
+	</script>
+	
+	
+
+</head>
+
+<body>
+
+	<!-- Main navbar -->
+	<div class="navbar navbar-expand-md navbar-light">
+
+		<!-- Header with logos -->
+		<div class="navbar-header navbar-dark d-none d-md-flex align-items-md-center">
+			<div class="navbar-brand navbar-brand-md">
+				<a href="index.html" class="d-inline-block">
+					<img src="global_assets/images/logo_light.png" alt="">
+				</a>
+			</div>
+			
+			<div class="navbar-brand navbar-brand-xs">
+				<a href="index.html" class="d-inline-block">
+					<img src="global_assets/images/logo_icon_light.png" alt="">
+				</a>
+			</div>
+		</div>
+		<!-- /header with logos -->
+	
+
+		<!-- Mobile controls -->
+		<div class="d-flex flex-1 d-md-none">
+			<div class="navbar-brand mr-auto">
+				<a href="index.html" class="d-inline-block">
+					<img src="global_assets/images/logo_dark.png" alt="">
+				</a>
+			</div>	
+
+			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-mobile">
+				<i class="icon-tree5"></i>
+			</button>
+
+			<button class="navbar-toggler sidebar-mobile-main-toggle" type="button">
+				<i class="icon-paragraph-justify3"></i>
+			</button>
+		</div>
+		<!-- /mobile controls -->
+
+
+		<!-- Navbar content -->
+		<div class="collapse navbar-collapse" id="navbar-mobile">
+			<ul class="navbar-nav">
+				<li class="nav-item">
+					<a href="#" class="navbar-nav-link sidebar-control sidebar-main-toggle d-none d-md-block">
+						<i class="icon-paragraph-justify3"></i>
+					</a>
+				</li>				
+			</ul>			
+			<span class="ml-md-3 mr-md-auto">&nbsp;</span>	
+		</div>
+		<!-- /navbar content -->
+		
+	</div>
+	<!-- /main navbar -->
+
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<!-- Main sidebar -->
+		<div class="sidebar sidebar-dark sidebar-main sidebar-expand-md">
+
+			<!-- Sidebar mobile toggler -->
+			<div class="sidebar-mobile-toggler text-center">
+				<a href="#" class="sidebar-mobile-main-toggle">
+					<i class="icon-arrow-left8"></i>
+				</a>
+				Navigation
+				<a href="#" class="sidebar-mobile-expand">
+					<i class="icon-screen-full"></i>
+					<i class="icon-screen-normal"></i>
+				</a>
+			</div>
+			<!-- /sidebar mobile toggler -->
+
+
+			<!-- Sidebar content -->
+			<div class="sidebar-content">
+				
+				<!-- User menu -->
+				<div class="sidebar-user">
+					<div class="card-body">
+						<div class="media">
+							<div class="mr-3">
+								<a href="#"><img src="images/parent1.jpg" width="38" height="38" class="rounded-circle" alt=""></a>
+							</div>
+
+							<div class="media-body">
+								<div class="media-title font-weight-semibold">Mark Peralta</div>
+								<div class="font-size-xs opacity-50">
+									<i class="icon-shutter font-size-sm"></i> &nbsp;Parent
+								</div>
+							</div>
+
+							<div class="ml-3 align-self-center">
+								<a href="#" class="text-white"><i class="icon-cog3"></i></a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- /user menu -->
+
+				
+				<!-- Main navigation -->
+				<div class="card card-sidebar-mobile">
+					<ul class="nav nav-sidebar" data-nav-type="accordion">
+
+						<!-- Main -->						
+						<li class="nav-item">
+							<a href="parent_dashboard.html" class="nav-link active">
+								<i class="icon-home4"></i>
+								<span>
+									Dashboard									
+								</span>
+							</a>
+						</li>
+						<li class="nav-item nav-item-submenu">
+							<a href="#" class="nav-link"><i class="icon-lan2"></i> <span>Children</span></a>
+							<ul class="nav nav-group-sub" data-submenu-title="Responsive tables">
+								<li class="nav-item"><a href="parent_student_dashboard.html" class="nav-link">Dianne Peralta</a></li>
+								<li class="nav-item"><a href="parent_student_dashboard.html" class="nav-link">Lucas Peralta</a></li>
+								<li class="nav-item"><a href="parent_student_dashboard.html" class="nav-link">James Peralta</a></li>
+							</ul>
+						</li>
+						<li class="nav-item">
+							<a href="parent_profile.html" class="nav-link">
+								<i class="icon-profile"></i>
+								<span>
+									Profile									
+								</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a href="parent_change_password.html" class="nav-link">
+								<i class="icon-user-lock"></i>
+								<span>
+									Change Password									
+								</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a href="parent_calendar.html" class="nav-link">
+								<i class="icon-calendar2"></i>
+								<span>
+									My Calendar									
+								</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-link">
+								<i class="icon-exit"></i>
+								<span>
+									Logout									
+								</span>
+							</a>
+						</li>					
+						<!-- /layout -->
+							
+					</ul>
+				</div>
+				<!-- /main navigation -->
+
+			</div>
+			<!-- /sidebar content -->
+			
+		</div>
+		<!-- /main sidebar -->
+
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2"></i> <span class="font-weight-semibold">Dashboard</h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+
+			<!-- Content area -->
+			<div class="content pt-0">
+
+				
+
+
+				
+				
+				<div class="row">
+					<div class="col-xl-12">
+					
+						<!-- student list -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h6 class="card-title">Students List</h6>
+								<div class="header-elements">
+									<div class="list-icons">
+										<a class="list-icons-item">
+											<div class="form-group form-group-feedback form-group-feedback-right">
+													<input type="text" class="form-control" id="mobile" placeholder="Search">
+													<div class="form-control-feedback">
+														<i class="icon-search4 text-muted" id="mobileIcon"></i>
+													</div>
+											</div>
+										</a>
+				                		<a class="list-icons-item" data-action="collapse"></a>
+				                		<a class="list-icons-item" data-action="reload"></a>
+				                		<a class="list-icons-item" data-action="remove"></a>
+				                	</div>
+			                	</div>
+		                	</div>
+
+							<div class="card-body pb-0">
+								<div class="row">
+									<div class="col-xl-6" id="leftContainer">
+										<div class="media flex-column flex-sm-row mt-0 mb-3">
+				        					<div class="mr-sm-3 mb-2 mb-sm-0">
+												<div class="card-img-actions">
+													<a href="#">
+														<img src="images/student2.jpg" class="img-fluid img-preview rounded-circle" alt="">										
+													</a>
+												</div>
+											</div>
+
+				        					<div class="media-body">
+												<h6 class="media-title"><a href="parent_student_dashboard.html">Dianne Peralta</a></h6>
+					                    		<ul class="list-inline list-inline-dotted text-muted mb-2">
+					                    			<li class="list-inline-item"><i class="icon-book3 mr-2"></i> Projects 10 out of 15 Submitted</li>
+													<li class="list-inline-item"><i class="icon-file-spreadsheet2 mr-2"></i> Homework 10 out of 15 Completed</li>
+													<li class="list-inline-item"><i class="icon-file-text3 mr-2"></i> Exams 10 out of 15 Completed</li>
+													
+					                    		</ul>
+												Section: Grade 3 Diligence
+											</div>
+										</div>
+
+										<div class="media flex-column flex-sm-row mt-0 mb-3">
+				        					<div class="mr-sm-3 mb-2 mb-sm-0">
+												<div class="card-img-actions">
+													<a href="#">
+														<img src="images/student3.jpg" class="img-fluid img-preview rounded-circle" alt="">										
+													</a>
+												</div>
+											</div>
+
+				        					<div class="media-body">
+												<h6 class="media-title"><a href="parent_student_dashboard.html">James Peralta</a></h6>
+					                    		<ul class="list-inline list-inline-dotted text-muted mb-2">
+					                    			<li class="list-inline-item"><i class="icon-book3 mr-2"></i> Projects 10 out of 15 Submitted</li>
+													<li class="list-inline-item"><i class="icon-file-spreadsheet2 mr-2"></i> Homework 10 out of 15 Completed</li>
+													<li class="list-inline-item"><i class="icon-file-text3 mr-2"></i> Exams 10 out of 15 Completed</li>
+													
+					                    		</ul>
+												Section: Grade 7 Courage
+											</div>
+										</div>
+										
+										
+										
+									</div>
+
+									<div class="col-xl-6" id="rightContainer">
+										<div class="media flex-column flex-sm-row mt-0 mb-3">
+				        					<div class="mr-sm-3 mb-2 mb-sm-0">
+												<div class="card-img-actions">
+													<a href="#">
+														<img src="images/student1.jpg" class="img-fluid img-preview rounded-circle" alt="">										
+													</a>
+												</div>
+											</div>
+
+				        					<div class="media-body">
+												<h6 class="media-title"><a href="parent_student_dashboard.html">Lucas Peralta</a></h6>
+					                    		<ul class="list-inline list-inline-dotted text-muted mb-2">
+					                    			<li class="list-inline-item"><i class="icon-book3 mr-2"></i> Projects 10 out of 15 Submitted</li>
+													<li class="list-inline-item"><i class="icon-file-spreadsheet2 mr-2"></i> Homework 10 out of 15 Completed</li>
+													<li class="list-inline-item"><i class="icon-file-text3 mr-2"></i> Exams 10 out of 15 Completed</li>
+													
+					                    		</ul>
+												Section: Grade 2 Faith
+											</div>
+										</div>
+
+										
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- /student list -->
+						
+						<!-- Message List -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Messages and Notifications List</h5>
+								<div class="header-elements">
+									<div class="list-icons">
+										<a class="list-icons-item" data-action="collapse"></a>
+										<a class="list-icons-item" data-action="reload"></a>
+										<a class="list-icons-item" data-action="remove"></a>										
+									</div>
+								</div>
+							</div>
+					
+
+							<table class="table datatable-basic">
+								<thead>
+									<tr>
+										<th>Date</th>
+										<th>Student Name</th>
+										<th>Address To</th>
+										<th>Inquiry Type</th>		
+										<th>Subject</th>																		
+										<th class="text-center">Actions</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>June 27 2019</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-teal-400 rounded-round btn-icon btn-sm">
+														<span class="letter-icon"></span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">James Peralta</a>											
+												</div>
+											</div>
+										</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-blue rounded-round btn-icon btn-sm">
+														<span class="letter-icon">R</span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">Robert Hauber</a>										
+												</div>
+											</div>
+										</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-warning rounded-round btn-icon btn-sm">
+														<span class="letter-icon">E</span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">Exam Inquiry</a>										
+												</div>
+											</div>
+										</td>														
+										<td>Subject 1</td>
+										<td class="text-center">
+											<div class="list-icons">
+												<div class="dropdown">
+													<a href="#" class="list-icons-item" data-toggle="dropdown">
+														<i class="icon-menu9"></i>
+													</a>
+
+													<div class="dropdown-menu dropdown-menu-right">
+														
+														<a href="parent_chat_dashboard.html" class="dropdown-item"><i class="icon-file-excel"></i> View Conversation History</a>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+									
+									<tr style="background-color: #D3D3D3;">
+										<td>June 22 2019</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-teal-400 rounded-round btn-icon btn-sm">
+														<span class="letter-icon"></span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">Dianne Peralta</a>											
+												</div>
+											</div>
+										</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-blue rounded-round btn-icon btn-sm">
+														<span class="letter-icon">I</span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">Ian Orozco</a>										
+												</div>
+											</div>
+										</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-warning rounded-round btn-icon btn-sm">
+														<span class="letter-icon">G</span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">General Inquiry</a>										
+												</div>
+											</div>
+										</td>						
+										<td>Subject 2</td>
+										<td class="text-center">
+											<div class="list-icons">
+												<div class="dropdown">
+													<a href="#" class="list-icons-item" data-toggle="dropdown">
+														<i class="icon-menu9"></i>
+													</a>
+
+													<div class="dropdown-menu dropdown-menu-right">
+														
+														<a href="#" class="dropdown-item"><i class="icon-file-excel"></i> View Conversation History</a>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+									<tr style="background-color: #D3D3D3;">
+										<td>June 20 2019</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-teal-400 rounded-round btn-icon btn-sm">
+														<span class="letter-icon"></span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">Dianne Peralta</a>											
+												</div>
+											</div>
+										</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-blue rounded-round btn-icon btn-sm">
+														<span class="letter-icon">I</span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">Ian Orozco</a>										
+												</div>
+											</div>
+										</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-warning rounded-round btn-icon btn-sm">
+														<span class="letter-icon">G</span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">General Inquiry</a>										
+												</div>
+											</div>
+										</td>						
+										<td>Subject 3</td>
+										<td class="text-center">
+											<div class="list-icons">
+												<div class="dropdown">
+													<a href="#" class="list-icons-item" data-toggle="dropdown">
+														<i class="icon-menu9"></i>
+													</a>
+
+													<div class="dropdown-menu dropdown-menu-right">
+														
+														<a href="#" class="dropdown-item"><i class="icon-file-excel"></i> View Conversation History</a>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+									<tr style="background-color: #D3D3D3;">
+										<td>June 6 2019</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-teal-400 rounded-round btn-icon btn-sm">
+														<span class="letter-icon"></span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">Dianne Peralta</a>											
+												</div>
+											</div>
+										</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-blue rounded-round btn-icon btn-sm">
+														<span class="letter-icon">I</span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">Ian Orozco</a>										
+												</div>
+											</div>
+										</td>										
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-warning rounded-round btn-icon btn-sm">
+														<span class="letter-icon">G</span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">General Inquiry</a>										
+												</div>
+											</div>
+										</td>						
+										<td>Subject 4</td>
+										<td class="text-center">
+											<div class="list-icons">
+												<div class="dropdown">
+													<a href="#" class="list-icons-item" data-toggle="dropdown">
+														<i class="icon-menu9"></i>
+													</a>
+
+													<div class="dropdown-menu dropdown-menu-right">
+														
+														<a href="#" class="dropdown-item"><i class="icon-file-excel"></i> View Conversation History</a>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<!-- /Message List -->	
+
+					</div>
+
+					
+				</div>
+				<!-- /dashboard content -->
+
+			</div>
+			<!-- /content area -->
+
+
+			<!-- Footer -->
+			<div class="navbar navbar-expand-lg navbar-light">
+				<div class="text-center d-lg-none w-100">
+					<button type="button" class="navbar-toggler dropdown-toggle" data-toggle="collapse" data-target="#navbar-footer">
+						<i class="icon-unfold mr-2"></i>
+						Footer
+					</button>
+				</div>
+
+				<div class="navbar-collapse collapse" id="navbar-footer">
+					<span class="navbar-text">
+						&copy; 2020 <a href="#">Student Performance Management System</a> by <a href="http://cdsi.ph" target="_blank">Complete Digital Solutions Inc.</a>
+					</span>
+
+					<ul class="navbar-nav ml-lg-auto">
+						<li class="nav-item"><a href="https://kopyov.ticksy.com/" class="navbar-nav-link" target="_blank"><i class="icon-lifebuoy mr-2"></i> Support</a></li>
+						<li class="nav-item"><a href="http://demo.interface.club/limitless/docs/" class="navbar-nav-link" target="_blank"><i class="icon-file-text2 mr-2"></i> Docs</a></li>
+					</ul>
+				</div>
+			</div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+
+</body>
+</html>

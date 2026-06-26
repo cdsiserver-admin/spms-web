@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<div th:replace="fragments/common_navbar::sidebar" >Sidebar goes here</div>
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i onclick="goBack()" class="icon-arrow-left52 mr-2" style="cursor: pointer;"></i> <span class="font-weight-semibold">Project</h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+			<div class="content">
+
+				<!-- Inner container -->
+				<div class="d-flex align-items-start flex-column flex-md-row">
+
+					<!-- Left content -->
+					<div class="tab-content w-100 order-2 order-md-1">
+
+						<div class="tab-pane fade active show" id="activity">
+							<!-- Profile form -->
+								<div class="row">			
+									<div class="col-lg-12 offset-lg-0">
+										<form method="POST" th:object="${studentProjectForm}" enctype="multipart/form-data" class="flex-fill" id="projectForm">
+											<!-- Profile Information-->
+											<div class="card">		
+												<div class="card-header header-elements-inline">
+													<h6 class="card-title">Project Details</h6>
+													<div class="header-elements">
+														<div class="list-icons">
+									                		<a class="list-icons-item" data-action="collapse"></a>
+									                		<a class="list-icons-item" data-action="reload"></a>
+									                		<a class="list-icons-item" data-action="remove"></a>
+									                	</div>
+								                	</div>
+												</div>
+												<div class="card-body">			
+													<div class="row">			
+																	
+														<div class="col-md-6">
+															<div class="form-group form-group-feedback form-group-feedback-right">
+																<label class="control-label alpaca-control-label" for="subjectName">Subject</label>
+																<input type="text" th:field="${studentSectionProject.subjectName}" class="form-control" id="subjectName" name="subjectName" value="Math" disabled="disabled">															
+															</div>
+														</div>
+				
+														<div class="col-md-6">
+															<div class="form-group form-group-feedback form-group-feedback-right">
+																<label class="control-label alpaca-control-label" for="projectTitle">Title</label>
+																<input type="text" th:field="${project.projectTitle}" class="form-control" id="projectTitle" name="projectTitle" value="Multiplication Table by 3" disabled="disabled">															
+															</div>
+														</div>
+				
+														<div class="col-md-12">
+															<div class="form-group form-group-feedback form-group-feedback-right">
+																<label class="control-label alpaca-control-label" for="projectDescription">Description</label>
+																<textarea th:field="${project.projectDescription}" class="form-control" id="projectDescription" name="projectDescription" rows="3" disabled="disabled">Answer Math Text book pages 23 t0 27.</textarea>															
+															</div>
+														</div>
+																				
+														
+														<div class="col-md-3">
+															<div class="form-group form-group-feedback form-group-feedback-right">
+																<label class="control-label alpaca-control-label" for="submissionDate">Submission Date</label>
+																<input type="date" th:field="${studentProjectForm.submissionDate}" class="form-control" value="2020-05-25" id="submissionDate" name="submissionDate">															
+															</div>
+														</div>													
+				
+														<div class="col-md-3">
+															<div class="form-group form-group-feedback form-group-feedback-right">
+																<label class="control-label alpaca-control-label" for="passingScore">Passing Score</label>
+																<input type="text" th:field="${studentSectionProject.passingScore}" class="form-control" id="passingScore" name="passingScore" value="30" disabled="disabled">															
+															</div>
+														</div>
+														
+														<div class="col-md-3">
+															<div class="form-group form-group-feedback form-group-feedback-right">
+																<label class="control-label alpaca-control-label" for="highestScore">Total Items</label>
+																<input type="text" th:field="${studentSectionProject.highestScore}" class="form-control" id="highestScore" name="highestScore" value="50" disabled="disabled">															
+															</div>
+														</div>
+														
+														<div class="col-md-3">
+															<div class="form-group form-group-feedback form-group-feedback-right">
+																<label class="control-label alpaca-control-label" for="sectionName">Section Name</label>
+																<input type="text" th:field="${studentSectionProject.sectionName}" class="form-control" id="sectionName" name="sectionName" value="3 Courage" disabled="disabled">															
+															</div>
+														</div>
+														
+														<div class="col-lg-12">
+															<span>Teacher Attachments</span>														
+														</div>	
+														<div class="col-lg-12">
+															<input type="file" class="file-input-preview-teacher" name="projectFile" multiple="multiple" data-fouc>														
+														</div>
+														
+														<!-- start Grade by Section -->
+														<div class="col-md-12">
+																<input type="hidden" id="studentProjectId" th:field="*{studentProjectId}">
+																<div class="card">
+																	<div class="card-header header-elements-inline">
+																		<h5 class="card-title">Grade by Section</h5>
+																		<div class="header-elements">
+																			<div class="list-icons">
+																				<a class="list-icons-item">
+																					<div class="form-group form-group-feedback form-group-feedback-right">
+																						<input th:field="*{scoreToApply}"type="number" min="0" class="form-control" id="scoreToApply" placeholder="Apply Bulk Score">
+																						<input type="hidden" th:field="*{scoreToApply}" />																			
+																					</div>
+																				</a>
+																				<a class="list-icons-item">
+																					<button type="button" id="applyScore" class="btn btn-primary">Apply Score</button>											
+																				</a>
+	<!-- 																			<a class="list-icons-item"> -->
+	<!-- 																				<div class="form-group form-group-feedback form-group-feedback-right"> -->
+	<!-- 																						<input type="text" class="form-control" id="mobile" placeholder="Search"> -->
+	<!-- 																						<div class="form-control-feedback"> -->
+	<!-- 																							<i class="icon-search4 text-muted" id="mobileIcon"></i> -->
+	<!-- 																						</div> -->
+	<!-- 																				</div> -->
+	<!-- 																			</a> -->
+	<!-- 																			<a class="list-icons-item" data-action="collapse"></a> -->
+	<!-- 																			<a class="list-icons-item" data-action="reload"></a> -->
+	<!-- 																			<a class="list-icons-item" data-action="remove"></a> -->
+																			</div>
+																		</div>
+																	</div>
+															
+										
+																	<table id="studentGradeTable" class="table datatable-basic">
+																		<thead>
+																			<tr>
+																				<th><input type="checkbox" id="checkboxSelectAll" name="checkboxSelectAll" value="test"></th>										
+																				<th>Student Name</th>
+																				<th>Actual Score</th>
+																				<th>Total Items</th>		
+																				<th>Status</th>		
+																				<th>Action</th>																			
+																			</tr>
+																		</thead>
+																		<tbody id="studentGradeRow" th:each="studentProject, i : ${studentProjectForm.studentProjectList}">
+																			<tr>
+																				<td>
+																					<input type="hidden" th:field="*{studentProjectList[__${i.index}__].studentProjectId}" />
+																					<input type="hidden" th:field="*{studentProjectList[__${i.index}__].projectId}" />
+																					<input type="hidden" th:field="*{studentProjectList[__${i.index}__].schoolYearId}" />
+																					<input type="hidden" th:field="*{studentProjectList[__${i.index}__].sectionId}" />
+																					<input type="hidden" th:field="*{studentProjectList[__${i.index}__].studentId}" />
+																					<input type="hidden" th:field="*{studentProjectList[__${i.index}__].assignmentType}" />
+																					<input type="hidden" th:field="*{studentProjectList[__${i.index}__].highestScore}" />
+																					<input type="hidden" th:field="*{studentProjectList[__${i.index}__].passingScore}" />
+																					<input type="hidden" th:field="*{studentProjectList[__${i.index}__].assignedTo}" />
+																					<input type="hidden" th:field="*{studentProjectList[__${i.index}__].submissionDate}" />
+																					<input type="hidden" th:field="*{studentProjectList[__${i.index}__].messageThreadId}" />
+																					<input class="checkBoxes" type="checkbox" th:field="*{studentProjectList[__${i.index}__].checked}" id="checkBoxes" name="checkBoxes">
+																				</td>
+																				<td th:text="${studentProject.assignedTo}">
+																					Adams, Bryan
+																				</td>
+																				<td>
+																					<input th:field="*{studentProjectList[__${i.index}__].score}" class="form-control" onchange="updateStatus(getRowIndex(this))" type="number" min="0" id="actualScore" name="actualScore">	
+																				</td>			
+																				<td th:text="${studentProject.highestScore}">50</td>
+																				<td>
+																					<div class="d-flex align-items-center">
+																						<div class="mr-3" th:switch="${studentProjectList[__${i.index}__].scoreStatus}">
+																							<span th:case="'Passed'" th:text="${studentProjectList[__${i.index}__].scoreStatus}" class="badge bg-success-400">Passed</span>
+																							<span th:case="'Failed'" th:text="${studentProjectList[__${i.index}__].scoreStatus}" class="badge bg-danger-400">Failed</span>
+																							<span th:case="'Not Submitted'" th:text="${studentProjectList[__${i.index}__].scoreStatus}" class="badge bg-primary-400">Not Submitted</span>
+																							<span th:case="'Submitted'" th:text="${studentProjectList[__${i.index}__].scoreStatus}" class="badge bg-violet-400">Submitted</span>
+																							<input type="hidden" th:field="*{studentProjectList[__${i.index}__].scoreStatus}" />
+																							<input type="hidden" th:field="*{studentProjectList[__${i.index}__].status}" />											
+																						</div>
+																					</div>
+																				</td>	
+																				<td>
+																					<!-- Place code here to redirect to projectindividualdetails -->																				
+																					<a class="list-icons-item" th:href="@{/teachers/projectindividualdetails/}+${studentProject.studentProjectId}">
+																						<button type="button" id="applyScore" class="btn btn-primary">View Details</button>										
+																					</a>																	
+																				</td>														
+																			</tr>
+																		</tbody>
+																	</table>
+																</div>
+														</div>
+														<!-- end card -->
+														<!-- end Grade by Section -->
+				
+													</div>
+				
+													<hr>											
+				
+													<div class="text-right">
+														<button type="button" onclick="goBack()" class="btn btn-primary">Back</button>
+														<button type="submit" id="submitScore" class="btn btn-primary">Submit</button>
+													</div>
+				
+												</div>
+											</div>
+										</form>
+										<!-- /Profile Information -->
+										
+										
+			
+									</div>		
+								</div>
+								<!-- /row -->
+							<!-- /Profile form -->
+					    </div>			    
+					</div>
+					<!-- /left content -->
+
+
+					
+
+				</div>
+				<!-- /inner container -->
+
+			</div>
+			<!-- /content area -->
+
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+	
+	<script>
+    
+	    $(document).ready(function() {     
+	        
+	    	$(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	    	$("#projectMainSubMenu").addClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#projectMgtNavSub2").addClass("active");
+	        
+	    });
+    
+    </script>
+
+	<!-- Start of Javascript -->
+	<script th:inline="javascript">
+		const submitScoreButton = document.getElementById('submitScore');
+	    submitScoreButton.addEventListener('click', submitScore);
+	    
+	    const applyScoreButton = document.getElementById('applyScore');
+	    applyScoreButton.addEventListener('click', applyScore);
+	    
+	    let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/ '';
+	    
+	    function submitScore(e) {
+	    	e.preventDefault();
+	    	projectForm.action = contextRoot + '/studentprojects/saveAll';
+	    	projectForm.submit();
+	    }
+	    
+	    function applyScore(e) {
+	    	e.preventDefault();
+			var scoreToApply = parseInt($('#scoreToApply').val(), 10);
+			var passingScore = parseInt($('#passingScore').val(), 10);
+			var rowCount = $('#studentGradeTable').children('#studentGradeRow').length;
+			
+			for (var a = 0; a < rowCount; a++) {
+				var isChecked = $('input[name="studentProjectList['+a+'].checked"]').is(':checked');
+				
+				if (isChecked) {
+					$('input[name="studentProjectList['+a+'].score"]').val(scoreToApply);
+					
+					if (scoreToApply >= passingScore) {
+						$('input[name="studentProjectList['+a+'].scoreStatus"]').val("Passed");	
+						$('input[name="studentProjectList['+a+'].scoreStatus"]').prev().html("Passed").attr("class","badge bg-success-400");
+					} else {
+						$('input[name="studentProjectList['+a+'].scoreStatus"]').val("Failed");	
+						$('input[name="studentProjectList['+a+'].scoreStatus"]').prev().html("Failed").attr("class","badge bg-danger-400");
+					}
+					
+					if (scoreToApply != 0) {
+						$('input[name="studentProjectList['+a+'].status"]').val("Submitted");	
+					} else {
+						$('input[name="studentProjectList['+a+'].scoreStatus"]').val("Not Submitted");
+						$('input[name="studentProjectList['+a+'].status"]').val("Not Submitted");
+						$('input[name="studentProjectList['+a+'].scoreStatus"]').prev().html("Not Submitted").attr("class","badge bg-primary-400");
+					}
+				}
+			}
+	    }
+	    
+	    function updateStatus(rowIndex) {
+        	var index = rowIndex-1;
+        	
+        	var passingScore = parseInt($('#passingScore').val(), 10);
+        	var actualScore = parseInt($('input[name="studentProjectList['+index+'].score"]').val(), 10);
+        	
+        	if (actualScore >= passingScore) {
+				$('input[name="studentProjectList['+index+'].scoreStatus"]').val("Passed");	
+				$('input[name="studentProjectList['+index+'].scoreStatus"]').prev().html("Passed").attr("class","badge bg-success-400");
+			} else {
+				$('input[name="studentProjectList['+index+'].scoreStatus"]').val("Failed");	
+				$('input[name="studentProjectList['+index+'].scoreStatus"]').prev().html("Failed").attr("class","badge bg-danger-400");
+			}
+        	
+        	if (actualScore != 0) {
+				$('input[name="studentProjectList['+index+'].status"]').val("Submitted");	
+			} else {
+				$('input[name="studentProjectList['+index+'].scoreStatus"]').val("Not Submitted");
+				$('input[name="studentProjectList['+index+'].status"]').val("Not Submitted");
+				$('input[name="studentProjectList['+index+'].scoreStatus"]').prev().html("Not Submitted").attr("class","badge bg-primary-400");
+			}
+        	
+        }
+        
+        function goBack() {
+        	window.history.back();
+        }
+        
+        const checkboxSelectAll = document.getElementById('checkboxSelectAll');
+        checkboxSelectAll.addEventListener('click', checkUncheckAll);
+        
+        function checkUncheckAll() {
+
+			var checkboxes = $('.checkBoxes');
+
+			if (this.checked) {
+				for (var i = 0; i < checkboxes.length; i++) {
+					checkboxes[i].checked = true;
+				}
+			} else {
+				for (var i = 0; i < checkboxes.length; i++) {
+					checkboxes[i].checked = false;
+				}
+			}
+
+		}
+		
+		$('.checkBoxes').click(function(){
+			var checkboxes = $('.checkBoxes');
+			$('#checkboxSelectAll').prop('checked', true);
+			for (var i = 0; i < checkboxes.length; i++) {
+				if (checkboxes[i].checked == false) {
+					$('#checkboxSelectAll').prop('checked', false);
+				}
+			}
+		})
+		
+		function getRowIndex( el ) {
+		    while( (el = el.parentNode) && el.nodeName.toLowerCase() !== 'tr' );
+		
+		    if( el ) 
+		        return el.rowIndex;
+		}
+    </script>
+    
+    <script th:inline="javascript">
+    	    	
+    
+   		var FileUpload = function() {
+
+       // Bootstrap file upload
+		var _componentFileUpload = function() {
+           if (!$().fileinput) {
+               console.warn('Warning - fileinput.min.js is not loaded.');
+               return;
+           }
+
+           //
+           // Define variables
+           //
+
+           // Modal template
+           var modalTemplate = '<div class="modal-dialog modal-lg" role="document">\n' +
+               '  <div class="modal-content">\n' +
+               '    <div class="modal-header align-items-center">\n' +
+               '      <h6 class="modal-title">{heading} <small><span class="kv-zoom-title"></span></small></h6>\n' +
+               '      <div class="kv-zoom-actions btn-group">{toggleheader}{fullscreen}{borderless}{close}</div>\n' +
+               '    </div>\n' +
+               '    <div class="modal-body">\n' +
+               '      <div class="floating-buttons btn-group"></div>\n' +
+               '      <div class="kv-zoom-body file-zoom-content"></div>\n' + '{prev} {next}\n' +
+               '    </div>\n' +
+               '  </div>\n' +
+               '</div>\n';
+
+           // Buttons inside zoom modal
+           var previewZoomButtonClasses = {
+               toggleheader: 'btn btn-light btn-icon btn-header-toggle btn-sm',
+               fullscreen: 'btn btn-light btn-icon btn-sm',
+               borderless: 'btn btn-light btn-icon btn-sm',
+               close: 'btn btn-light btn-icon btn-sm'
+           };
+
+           // Icons inside zoom modal classes
+           var previewZoomButtonIcons = {
+               prev: '<i class="icon-arrow-left32"></i>',
+               next: '<i class="icon-arrow-right32"></i>',
+               toggleheader: '<i class="icon-menu-open"></i>',
+               fullscreen: '<i class="icon-screen-full"></i>',
+               borderless: '<i class="icon-alignment-unalign"></i>',
+               close: '<i class="icon-cross2 font-size-base"></i>'
+           };
+
+           // File actions
+           var fileActionSettings = {
+               zoomClass: '',
+               zoomIcon: '<i class="icon-zoomin3"></i>',
+               dragClass: 'p-2',
+               dragIcon: '<i class="icon-three-bars"></i>',
+               //removeClass: '',
+               removeErrorClass: 'text-danger',
+               //removeIcon: '<i class="icon-bin"></i>',
+               downloadIcon: '<i class="icon-folder-download3"></i>',
+               indicatorNew: '<i class="icon-file-plus text-success"></i>',
+               indicatorSuccess: '<i class="icon-checkmark3 file-icon-large text-success"></i>',
+               indicatorError: '<i class="icon-cross2 text-danger"></i>',
+               indicatorLoading: '<i class="icon-spinner2 spinner text-muted"></i>'
+           };
+                      
+           let initialPreviewForTeachersString = /*[[${initialPreviewForTeachers}]]*/'';
+           let initialPreviewConfigForTeachersString = /*[[${initialPreviewConfigForTeachers}]]*/[];
+                      
+           let initialPreviewConfigForTeachersJSON = JSON.parse(initialPreviewConfigForTeachersString);
+                      
+           console.log('initialPreviewForTeachersString: ' + initialPreviewForTeachersString);      
+           console.log('initialPreviewConfigForTeachersJSON: ' + initialPreviewConfigForTeachersJSON);
+                
+           
+           for (let i = 0; i < initialPreviewConfigForTeachersJSON.length; i++) {
+        	   initialPreviewConfigForTeachersJSON[i].key = i;
+        	   console.log(initialPreviewConfigForTeachersJSON);
+           }
+           
+           
+           $('.file-input-preview-teacher').fileinput({
+               //browseLabel: 'Browse',
+               showBrowse: false,
+               dropZoneTitle: "No Teacher Files Uploaded...",
+               browseIcon: '<i class="icon-file-plus mr-2"></i>',
+               uploadIcon: '<i class="icon-file-upload2 mr-2"></i>',
+               //removeIcon: '<i class="icon-cross2 font-size-base mr-2"></i>',     
+               allowedFileExtensions: ['jpg', 'png', 'gif', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt'],
+               layoutTemplates: {
+                   icon: '<i class="icon-file-check"></i>',
+                   modal: modalTemplate
+               },
+               //initialPreview: initialPreviewString,
+               //initialPreviewConfig: initialPreviewConfigJSON,   
+               initialPreview: initialPreviewForTeachersString,
+               initialPreviewConfig: initialPreviewConfigForTeachersJSON,  
+               initialPreviewAsData: true,
+               overwriteInitial: false,
+               maxFileSize: 5000,
+               previewZoomButtonClasses: previewZoomButtonClasses,
+               previewZoomButtonIcons: previewZoomButtonIcons,
+               fileActionSettings: fileActionSettings
+           });
+           
+                      
+       };
+
+
+       //
+       // Return objects assigned to module
+       //
+
+       return {
+           init: function() {
+               _componentFileUpload();
+           }
+       }
+   	}();
+
+
+   // Initialize module
+   // ------------------------------
+
+   document.addEventListener('DOMContentLoaded', function() {
+       FileUpload.init();
+   });
+
+    </script>
+    
+</body>
+</html>

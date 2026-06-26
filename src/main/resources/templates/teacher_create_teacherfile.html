@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<div th:replace="fragments/common_navbar::sidebar" >Sidebar goes here</div>
+
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i onclick="goBack()" class="icon-arrow-left52 mr-2" style="cursor: pointer;"></i> <span class="font-weight-semibold">Upload Files</h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+			<div class="content">
+
+				<!-- Inner container -->
+				<div class="d-flex align-items-start flex-column flex-md-row">
+
+					<!-- Left content -->
+					<div class="tab-content w-100 order-2 order-md-1">
+
+						<div class="tab-pane fade active show" id="activity">
+							<!-- uploadProjectForm --> 
+							<form id="uploadProjectForm" th:object="${teacherFileDto}">
+							
+															
+								<div class="row">			
+									<div class="col-lg-12 offset-lg-0">
+			
+										<!-- Profile Information-->
+										<div class="card">		
+											<div class="card-body">			
+												<div class="row">																	
+													<div class="col-md-12">														
+														<div class="form-group form-group-feedback form-group-feedback-right">												
+															<select class="form-control form-control-select2" th:field="*{subjectId}" name="subjectId" id="subjectId" required>																
+																<option th:each="subject : ${subjectList}"
+																	th:value="${subject.subjectId}"
+																	th:text="${subject.subjectName}"
+																	th:selected="subject.subjectId == subjectId">
+																</option>
+															</select>
+														</div>
+													</div>	
+												</div>
+			
+												<hr>
+			
+												<input type="hidden" name="schoolId" th:value="${session.actorObj.schoolId}">
+												<input type="hidden" name="teacherId" th:value="${session.actorObj.actorId}">
+												<div class="form-group row">												
+													<div class="col-lg-12">
+														<input type="file" class="file-input-preview-ian" name="teacherFile" multiple="multiple" data-fouc>														
+													</div>
+												</div>
+			
+											</div>
+										</div>
+										<!-- /Profile Information -->
+			
+									</div>		
+								</div>
+								<!-- /row -->
+							</form>
+							<!-- /uploadProjectForm -->
+					    </div>			    
+					</div>
+					<!-- /left content -->
+
+
+					
+
+				</div>
+				<!-- /inner container -->
+
+			</div>
+			<!-- /content area -->
+
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+
+	<script th:inline="javascript">
+        function goBack() {
+        	window.history.back();
+        }
+    </script>
+    
+    <script th:inline="javascript">
+    
+	    let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/'';	
+				
+	    
+	    function uploadProject(e) {
+	    	e.preventDefault();
+	    	
+	    	swal({
+				  title: "Question?",
+				  text: "Are you sure you want to upload the selected files?",
+				  icon: "warning",
+				  buttons: ["Yes", "No"],
+				  dangerMode: false,
+			})
+			.then((willDelete) => {
+				if (willDelete) {
+					//No Response do nothing.  
+				} else {					  
+					//Yes Reponse								
+			    	let form = document.querySelector('form#uploadProjectForm');
+			    	console.log(form);
+			    	fetch(contextRoot + '/files/teachers/files/upload', {
+			    		method: 'POST',
+			    		body: new FormData(form)
+			    	})
+			    	.then(res => res.json())
+			    	.then(data => {
+			    		//alert(data.code+ ': ' + data.message);
+			    		swal({
+							title: "Success!",
+							text: "Files successfully uploaded.",
+							icon: "success",
+							buttons: false,
+				            timer: 2000,
+						})
+						.then((value) => {
+							window.location.href = contextRoot + "/teachers/library";						
+						});	
+			    	})
+			    	.catch(err => console.log(err));
+				}
+			});	    	
+	    		    	
+	    } 
+	    // end uploadProject
+    
+	    $(document).ready(function() {     
+	        
+	    	$(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#libraryNav").addClass("active");
+	        
+			$('#uploadProjectForm').on('submit', uploadProject);
+			//$('#uploadProject').hide();
+			$('#uploadProjectButton').on('click', (e) => {
+                $('#uploadProject').show()
+            });
+			
+	    });
+    
+    </script>
+    
+    <script th:inline="javascript">
+    	    	
+    
+   		var FileUpload = function() {
+
+       // Bootstrap file upload
+		var _componentFileUpload = function() {
+           if (!$().fileinput) {
+               console.warn('Warning - fileinput.min.js is not loaded.');
+               return;
+           }
+
+           //
+           // Define variables
+           //
+
+           // Modal template
+           var modalTemplate = '<div class="modal-dialog modal-lg" role="document">\n' +
+               '  <div class="modal-content">\n' +
+               '    <div class="modal-header align-items-center">\n' +
+               '      <h6 class="modal-title">{heading} <small><span class="kv-zoom-title"></span></small></h6>\n' +
+               '      <div class="kv-zoom-actions btn-group">{toggleheader}{fullscreen}{borderless}{close}</div>\n' +
+               '    </div>\n' +
+               '    <div class="modal-body">\n' +
+               '      <div class="floating-buttons btn-group"></div>\n' +
+               '      <div class="kv-zoom-body file-zoom-content"></div>\n' + '{prev} {next}\n' +
+               '    </div>\n' +
+               '  </div>\n' +
+               '</div>\n';
+
+           // Buttons inside zoom modal
+           var previewZoomButtonClasses = {
+               toggleheader: 'btn btn-light btn-icon btn-header-toggle btn-sm',
+               fullscreen: 'btn btn-light btn-icon btn-sm',
+               borderless: 'btn btn-light btn-icon btn-sm',
+               close: 'btn btn-light btn-icon btn-sm'
+           };
+
+           // Icons inside zoom modal classes
+           var previewZoomButtonIcons = {
+               prev: '<i class="icon-arrow-left32"></i>',
+               next: '<i class="icon-arrow-right32"></i>',
+               toggleheader: '<i class="icon-menu-open"></i>',
+               fullscreen: '<i class="icon-screen-full"></i>',
+               borderless: '<i class="icon-alignment-unalign"></i>',
+               close: '<i class="icon-cross2 font-size-base"></i>'
+           };
+
+           // File actions
+           var fileActionSettings = {
+               zoomClass: '',
+               zoomIcon: '<i class="icon-zoomin3"></i>',
+               dragClass: 'p-2',
+               dragIcon: '<i class="icon-three-bars"></i>',
+               removeClass: '',
+               removeErrorClass: 'text-danger',
+               //removeIcon: '<i class="icon-bin"></i>',
+               downloadIcon: '<i class="icon-folder-download3"></i>',
+               indicatorNew: '<i class="icon-file-plus text-success"></i>',
+               indicatorSuccess: '<i class="icon-checkmark3 file-icon-large text-success"></i>',
+               indicatorError: '<i class="icon-cross2 text-danger"></i>',
+               indicatorLoading: '<i class="icon-spinner2 spinner text-muted"></i>'
+           };
+           
+           //let initialPreviewString = /*[[${initialPreview}]]*/'';
+           //console.log(initialPreviewString);
+           //let initialPreviewConfigString = /*[[${initialPreviewConfig}]]*/[];
+           //let initialPreviewConfigJSON = JSON.parse(initialPreviewConfigString);
+           //console.log(initialPreviewConfigJSON);
+           //for (let i = 0; i < initialPreviewConfigJSON.length; i++) {
+           //   initialPreviewConfigJSON[i].key = i;
+           //	   console.log(initialPreviewConfigJSON);
+           //}
+           $('.file-input-preview-ian').fileinput({
+               browseLabel: 'Browse',
+               browseIcon: '<i class="icon-file-plus mr-2"></i>',
+               uploadIcon: '<i class="icon-file-upload2 mr-2"></i>',
+               removeIcon: '<i class="icon-cross2 font-size-base mr-2"></i>',     
+               allowedFileExtensions: ['jpg', 'png', 'gif', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt', 'mp4'],
+               layoutTemplates: {
+                   icon: '<i class="icon-file-check"></i>',
+                   modal: modalTemplate
+               },
+               initialPreview: [],
+               initialPreviewConfig: [],               
+               //initialPreviewAsData: true,
+               overwriteInitial: false,
+               maxFileSize: 5000000,
+               previewZoomButtonClasses: previewZoomButtonClasses,
+               previewZoomButtonIcons: previewZoomButtonIcons,
+               fileActionSettings: fileActionSettings
+           });
+           
+           
+
+
+           // Disable/enable button
+           $('#btn-modify').on('click', function() {
+               $btn = $(this);
+               if ($btn.text() == 'Disable file input') {
+                   $('#file-input-methods').fileinput('disable');
+                   $btn.html('Enable file input');
+                   alert('Hurray! I have disabled the input and hidden the upload button.');
+               }
+               else {
+                   $('#file-input-methods').fileinput('enable');
+                   $btn.html('Disable file input');
+                   alert('Hurray! I have reverted back the input to enabled with the upload button.');
+               }
+           });
+       };
+
+
+       //
+       // Return objects assigned to module
+       //
+
+       return {
+           init: function() {
+               _componentFileUpload();
+           }
+       }
+   	}();
+
+
+   // Initialize module
+   // ------------------------------
+
+   document.addEventListener('DOMContentLoaded', function() {
+       FileUpload.init();
+   });
+
+    </script>
+    
+</body>
+</html>

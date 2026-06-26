@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<!-- Main sidebar -->
+		<div th:replace="fragments/common_navbar :: sidebar"></div>
+        <!-- /main sidebar -->
+
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2" onclick="goBack()" style="cursor: pointer;"></i> 
+						<span class="font-weight-semibold">Assign Subject/Teachers to Section: <th:block th:text="${sectionDto.sectionName}"></th:block></span></h4>						
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+			<div class="content">
+
+				<!-- Inner container -->
+				<div class="d-flex align-items-start flex-column flex-md-row">
+
+					<!-- Left content -->
+					<div class="tab-content w-100 order-2 order-md-1">
+
+						<div class="tab-pane fade active show" id="activity">
+							<div class="row">			
+								<div class="col-lg-12 offset-lg-0">
+		
+									<!-- subject list -->
+									<div class="card">
+										<div class="card-header header-elements-inline">
+											<h6 class="card-title">Subject List and Subject Teacher</h6>
+											<div class="header-elements">
+												<div class="list-icons">
+													<a th:href="@{|/admin/section_assign_subject/${sectionDto.sectionId}/add|}" 
+													    class="list-icons-item">
+														<button type="button" id="addSubjectRow" class="btn bg-danger-400">Add Subject</button>											
+													</a>
+													<!-- 
+							                		<a class="list-icons-item" data-action="collapse"></a>
+							                		<a class="list-icons-item" data-action="reload"></a>
+							                		<a class="list-icons-item" data-action="remove"></a>
+							                		 -->
+							                	</div>
+						                	</div>
+					                	</div>
+			
+										<div class="card-body">
+                                            <table class="table table-bordered table-hover" id="dataTables-teacherSubjectList">                            
+                                                <thead>
+                                                    <tr>
+                                                        <th>Subject</th>
+                                                        <th>Teacher</th>                                                               
+                                                        <th>Actions</th>                        
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr th:each="tsd : ${teacherSubjects}">
+                                                        <td><span id="subjectId" th:text="${tsd.subjectDto.subjectName}" /></span></td>
+                                                        <td><span id="teacherId" th:text="${tsd.teacherDto.fullName}"></span></td>
+                                                        <td>
+                                                            <!-- <form th:action="@{|/admin/section_assign_subject/${sectionId}|}" method="post">
+			                                                    <input type="hidden" th:value="${tsd.teacherSubjectId}" />
+			                                                    <input type="hidden" th:value="${tsd.sectionId}" />
+			                                                    <input type="hidden" th:value="${tsd.teacherId}" />
+			                                                    <input type="hidden" th:value="${tsd.subjectId}" />
+			                                                    <button class="btn btn-primary">UPDATE</button>
+			                                                </form> -->
+			                                                <a th:href="@{|/admin/section_assign_subject/${sectionId}/${tsd.teacherSubjectId}/edit|}" class="btn btn-info">UPDATE</a>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+										</div>
+									</div>
+									<!-- /subject list -->
+								</div>		
+							</div>
+							<!-- /row -->
+					    </div>			    
+					</div>
+					<!-- /left content -->
+				</div>
+				<!-- /inner container -->
+
+			</div>
+			<!-- /content area -->
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+
+	<script th:inline="javascript">	
+		let contextRoot = /*[[${#request.getContextPath()}]]*/'';
+		document.getElementById('addSubjectRow').addEventListener('click', function(e) {
+			console.log('Added one row for subject');
+		});
+		
+		/* document.getElementById('addSubjectSubmit').addEventListener('click', function(e) {
+			e.preventDefault();
+			console.log('Form is submitted.');
+		}); */
+		
+	</script>
+	
+	<script>
+    
+	    $(document).ready(function() {     
+	        
+	        $(".nav-link").removeClass("active");
+			$("#sectionMgtNav").addClass("active");
+	        
+	    });
+	    
+	    function goBack() {
+        	window.history.back();
+        }
+    
+    </script>
+	
+</body>
+</html>

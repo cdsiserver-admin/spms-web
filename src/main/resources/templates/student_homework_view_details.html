@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body><body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+
+					
+	<!-- Page content -->
+	<div class="page-content">
+	
+		<div th:replace="fragments/common_navbar::sidebar" >Sidebar goes here</div>
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i onclick="goBack()" class="icon-arrow-left52 mr-2" style="cursor: pointer;"></i> <span class="font-weight-semibold">Homework Information</span></h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+			<div class="content">
+
+				<!-- Inner container -->
+				<div class="d-flex align-items-start flex-column flex-md-row">
+
+					<!-- Left content -->
+					<div class="tab-content w-100 order-2 order-md-1">
+
+						<div class="tab-pane fade active show" id="activity">
+							<!-- Profile form -->
+								<div class="row">			
+									<div class="col-lg-12 offset-lg-0">
+			
+										<!-- Homework Details -->
+										<div class="card">		
+											<div class="card-header header-elements-inline">
+												<h6 class="card-title">Homework Details</h6>
+												<div class="header-elements">
+													<div class="list-icons">
+								                		<a class="list-icons-item" data-action="collapse"></a>
+								                		<a class="list-icons-item" data-action="reload"></a>
+								                		<a class="list-icons-item" data-action="remove"></a>
+								                	</div>
+							                	</div>
+											</div>
+											<div class="card-body">			
+												<div class="row">			
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<label class="control-label alpaca-control-label" for="subjectName">Subject</label>
+															<input th:field="${studentHomework.subjectName}" type="text" class="form-control" id="subjectName" name="subjectName" value="Math" disabled="disabled">															
+														</div>
+													</div>
+			
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<label class="control-label alpaca-control-label" for="homeworkTitle">Title</label>
+															<input th:field="${homework.homeworkTitle}" type="text" class="form-control" id="homeworkTitle" name="homeworkTitle" value="Multiplication Table by 3" disabled="disabled">															
+														</div>
+													</div>
+			
+													<div class="col-md-12">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<label class="control-label alpaca-control-label" for="assignmentDescription">Description</label>
+															<textarea th:field="${homework.homeworkDescription}" class="form-control" id="assignmentDescription" name="assignmentDescription" rows="3" disabled="disabled">Answer Math Text book pages 23 t0 27.</textarea>															
+														</div>
+													</div>
+													
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<label class="control-label alpaca-control-label" for="assignmentTitle">Student Name</label>
+															<input th:field="${studentHomework.assignedTo}" type="text" class="form-control" id="assignmentTitle" name="assignmentTitle" value="James Cruz" disabled="disabled">															
+														</div>
+													</div>
+													
+													<div class="col-md-6">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<label class="control-label alpaca-control-label" for="sectionName">Section Name</label>
+															<input th:field="${studentHomework.sectionName}" type="text" class="form-control" id="sectionName" name="sectionName" value="2 Faith" disabled="disabled">															
+														</div>
+													</div>
+													
+													<div class="col-md-3">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<label class="control-label alpaca-control-label" for="subjectName">Deadline</label>
+															<input th:field="${studentHomework.submissionDate}" type="date" class="form-control" value="2020-05-25" id="submissionDate" name="submissionDate" disabled="disabled">															
+														</div>
+													</div>													
+			
+													<div class="col-md-3">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<label class="control-label alpaca-control-label" for="passingScore">Passing Score</label>
+															<input th:field="${studentHomework.passingScore}" type="text" class="form-control" id="passingScore" name="passingScore" value="30" disabled="disabled">															
+														</div>
+													</div>
+													
+													<div class="col-md-3">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<label class="control-label alpaca-control-label" for="highestScore">Total Items</label>
+															<input th:field="${studentHomework.highestScore}" type="text" class="form-control" id="highestScore" name="highestScore" value="50" disabled="disabled">
+														</div>
+													</div>
+													
+													<div class="col-md-3">
+														<div class="form-group form-group-feedback form-group-feedback-right">
+															<label class="control-label alpaca-control-label" for="actualScore">Actual Score</label>
+															<input th:field="${studentHomework.score}" type="text" class="form-control" id="actualScore" name="actualScore" disabled="disabled">															
+														</div>
+													</div>
+												</div>
+			
+												<hr>	
+												<form id="uploadHomeworkForm">
+													<input type="hidden" name="homeworkId" th:value="${studentHomework.homeworkId}">
+													<input type="hidden" name="studentHomeworkId" th:value="${studentHomework.studentHomeworkId}">
+													<input type="hidden" name="schoolId" th:value="${session.actorObj.schoolId}">
+													<input type="hidden" name="actorId" th:value="${session.actorObj.actorId}">
+													<div class="form-group row">												
+														<div class="col-lg-12">
+															<input type="file" class="file-input-preview-ian" name="homeworkFile" multiple="multiple" data-fouc>
+															<span class="form-text text-muted">Upload Reminders: All Newly Uploaded Files will override the previous files uploaded.</span>
+														</div>
+													</div>											
+												</form>
+												<!-- 										
+			                                    <div class="text-right">
+                                                    <button type="button" class="btn btn-primary" id="uploadHomeworkButton" th:disabled="${studentHomework.score != 0}">Upload Homework</button>
+                                                	<button type="button" onclick="goBack()" class="btn btn-primary">Back</button>
+												</div>
+												-->
+												
+											</div>
+										</div>
+										<!-- /Homework Details -->
+										
+										<div class="card">
+											<div class="card-header header-elements-inline">
+												<h6 class="card-title">Teacher Attachments</h6>												
+											</div>
+											<div class="card-body">						
+												<div class="form-group row">												
+													<div class="col-lg-12">
+														<input type="file" class="file-input-preview-teacher" name="projectFile" multiple="multiple" data-fouc>														
+													</div>
+												</div>
+											</div>
+										</div>
+										
+										<!-- 
+										<div class="card" id="uploadHomework">
+                                          <div class="card-body">
+                                            <div class="row">
+                                              <div class="col-md-12">
+                                                <form id="uploadHomeworkForm">
+                                                  <input type="file" name="homeworkFile" />
+                                                  <input type="hidden" name="homeworkId" th:value="${studentHomework.homeworkId}">
+                                                  <input type="hidden" name="schoolId" th:value="${session.actorObj.schoolId}">
+                                                  <input type="hidden" name="actorId" th:value="${session.actorObj.actorId}">
+                                                  <button type="submit" class="btn btn-primary">Upload</button>
+                                                </form>
+                                                <div>
+                                                  <img alt=""
+                                                       th:src="@{|/files/${session.actorObj.schoolId}/student/${session.actorObj.actorId}/homework/${studentHomework.homeworkId}|}">
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                        -->
+			
+									</div>		
+								</div>
+								<!-- /row -->
+								
+							<!-- /Profile form -->
+					    </div>			    
+					</div>
+					<!-- /left content -->
+
+				</div>
+				<!-- /inner container -->
+
+			</div>
+			<!-- /content area -->
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+	
+	<!-- Start of Javascript -->
+	<script th:inline="javascript">
+    
+		let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/'';
+		let homeworkId = /*[[${studentHomework.studentHomeworkId}]]*/'';
+		let submissionDate = /*[[${studentHomework.submissionDate}]]*/'';
+		let score = /*[[${studentHomework.score}]]*/'';
+
+		let CurrentDate = new Date();
+		let GivenDate = new Date(submissionDate);
+  
+	    	    
+	    function uploadHomework(e) {
+	    	e.preventDefault();
+	    	if(GivenDate > CurrentDate){
+			    //alert('Given date is greater than the current date.');
+			    
+			    if(score != 0){
+			    	swal({
+						title: "Error!",
+						text: "Homework already graded. Uploading is no longer permitted.",
+						icon: "error",
+						buttons: false,
+			            timer: 4000,
+					});	
+			    } else {			    
+		    		swal({
+						  title: "Question?",
+						  text: "Are you sure you want to upload the files selected? They will overide the old uploaded files.",
+						  icon: "warning",
+						  buttons: ["Yes", "No"],
+						  dangerMode: false,
+					})
+					.then((willDelete) => {
+						if (willDelete) {
+							//No Response do nothing.  
+						} else {					  
+							//Yes Reponse								
+					    	let form = document.querySelector('form#uploadHomeworkForm');
+					    	console.log(form);
+					    	fetch(contextRoot + '/files/students/homework/upload', {
+					    		method: 'POST',
+					    		body: new FormData(form)
+					    	})
+					    	.then(res => res.json())
+					    	.then(data => {
+					    		//alert(data.code+ ': ' + data.message);
+					    		swal({
+									title: "Success!",
+									text: "Files successfully uploaded.",
+									icon: "success",
+									buttons: false,
+						            timer: 2000,
+								})
+								.then((value) => {
+									window.location.href = contextRoot + "/students/homework/viewdetails/"+homeworkId;						
+								});	
+					    	})
+					    	.catch(err => console.log(err));
+						}
+					});		
+			    }
+			}else{
+			    //alert('Given date is not greater than the current date.');
+			    swal({
+					title: "Error!",
+					text: "Submision Date has already passed. You can no longer upload files.",
+					icon: "error",
+					buttons: false,
+		            timer: 4000,
+				});			    
+			}
+	    	    	
+	    } 
+	    // end uploadProject
+	
+	    $(document).ready(function() {     
+	        
+	        $(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#dashboardNav").addClass("active");
+	        
+			$('#uploadHomeworkForm').on('submit', uploadHomework);
+            //$('#uploadHomework').hide();
+            $('#uploadHomeworkButton').on('click', (e) => {
+                $('#uploadHomework').show()
+            });
+	    });
+	    
+	    function goBack() {
+        	window.history.back();
+        }
+    
+    </script>
+    
+    <script th:inline="javascript">
+    	    	
+    
+   		var FileUpload = function() {
+
+       // Bootstrap file upload
+		var _componentFileUpload = function() {
+           if (!$().fileinput) {
+               console.warn('Warning - fileinput.min.js is not loaded.');
+               return;
+           }
+
+           //
+           // Define variables
+           //
+
+           // Modal template
+           var modalTemplate = '<div class="modal-dialog modal-lg" role="document">\n' +
+               '  <div class="modal-content">\n' +
+               '    <div class="modal-header align-items-center">\n' +
+               '      <h6 class="modal-title">{heading} <small><span class="kv-zoom-title"></span></small></h6>\n' +
+               '      <div class="kv-zoom-actions btn-group">{toggleheader}{fullscreen}{borderless}{close}</div>\n' +
+               '    </div>\n' +
+               '    <div class="modal-body">\n' +
+               '      <div class="floating-buttons btn-group"></div>\n' +
+               '      <div class="kv-zoom-body file-zoom-content"></div>\n' + '{prev} {next}\n' +
+               '    </div>\n' +
+               '  </div>\n' +
+               '</div>\n';
+
+           // Buttons inside zoom modal
+           var previewZoomButtonClasses = {
+               toggleheader: 'btn btn-light btn-icon btn-header-toggle btn-sm',
+               fullscreen: 'btn btn-light btn-icon btn-sm',
+               borderless: 'btn btn-light btn-icon btn-sm',
+               close: 'btn btn-light btn-icon btn-sm'
+           };
+
+           // Icons inside zoom modal classes
+           var previewZoomButtonIcons = {
+               prev: '<i class="icon-arrow-left32"></i>',
+               next: '<i class="icon-arrow-right32"></i>',
+               toggleheader: '<i class="icon-menu-open"></i>',
+               fullscreen: '<i class="icon-screen-full"></i>',
+               borderless: '<i class="icon-alignment-unalign"></i>',
+               close: '<i class="icon-cross2 font-size-base"></i>'
+           };
+
+           // File actions
+           var fileActionSettings = {
+               zoomClass: '',
+               zoomIcon: '<i class="icon-zoomin3"></i>',
+               dragClass: 'p-2',
+               dragIcon: '<i class="icon-three-bars"></i>',
+               removeClass: '',
+               removeErrorClass: 'text-danger',
+               //removeIcon: '<i class="icon-bin"></i>',
+               downloadIcon: '<i class="icon-folder-download3"></i>',
+               indicatorNew: '<i class="icon-file-plus text-success"></i>',
+               indicatorSuccess: '<i class="icon-checkmark3 file-icon-large text-success"></i>',
+               indicatorError: '<i class="icon-cross2 text-danger"></i>',
+               indicatorLoading: '<i class="icon-spinner2 spinner text-muted"></i>'
+           };
+           
+           let initialPreviewString = /*[[${initialPreview}]]*/'';
+           let initialPreviewConfigString = /*[[${initialPreviewConfig}]]*/[];
+           let initialPreviewForTeachersString = /*[[${initialPreviewForTeachers}]]*/'';
+           let initialPreviewConfigForTeachersString = /*[[${initialPreviewConfigForTeachers}]]*/[];
+           
+           let initialPreviewConfigJSON = JSON.parse(initialPreviewConfigString);
+           let initialPreviewConfigForTeachersJSON = JSON.parse(initialPreviewConfigForTeachersString);
+           
+           console.log('initialPreviewString: ' + initialPreviewString);      
+           console.log('initialPreviewConfigJSON: ' + initialPreviewConfigJSON);
+           console.log('initialPreviewForTeachersString: ' + initialPreviewForTeachersString);      
+           console.log('initialPreviewConfigForTeachersJSON: ' + initialPreviewConfigForTeachersJSON);
+           
+           
+           
+           for (let i = 0; i < initialPreviewConfigJSON.length; i++) {
+        	   initialPreviewConfigJSON[i].key = i;
+        	   console.log(initialPreviewConfigJSON);
+           }
+           
+           for (let i = 0; i < initialPreviewConfigForTeachersJSON.length; i++) {
+        	   initialPreviewConfigForTeachersJSON[i].key = i;
+        	   console.log(initialPreviewConfigForTeachersJSON);
+           }
+           
+           $('.file-input-preview-ian').fileinput({
+               browseLabel: 'Browse',
+               //showBrowse: false,
+               //dropZoneTitle: "No Uploaded Files...",
+               browseIcon: '<i class="icon-file-plus mr-2"></i>',
+               uploadIcon: '<i class="icon-file-upload2 mr-2"></i>',
+               //removeIcon: '<i class="icon-cross2 font-size-base mr-2"></i>',     
+               allowedFileExtensions: ['jpg', 'png', 'gif', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt'],
+               layoutTemplates: {
+                   icon: '<i class="icon-file-check"></i>',
+                   modal: modalTemplate
+               },
+               initialPreview: initialPreviewString,
+               initialPreviewConfig: initialPreviewConfigJSON,               
+               initialPreviewAsData: true,
+               overwriteInitial: false,
+               maxFileSize: 5000,
+               previewZoomButtonClasses: previewZoomButtonClasses,
+               previewZoomButtonIcons: previewZoomButtonIcons,
+               fileActionSettings: fileActionSettings
+           });
+           
+           $('.file-input-preview-teacher').fileinput({
+               //browseLabel: 'Browse',
+               showBrowse: false,
+               dropZoneTitle: "No Teacher Files Uploaded...",
+               browseIcon: '<i class="icon-file-plus mr-2"></i>',
+               uploadIcon: '<i class="icon-file-upload2 mr-2"></i>',
+               //removeIcon: '<i class="icon-cross2 font-size-base mr-2"></i>',     
+               allowedFileExtensions: ['jpg', 'png', 'gif', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt'],
+               layoutTemplates: {
+                   icon: '<i class="icon-file-check"></i>',
+                   modal: modalTemplate
+               },
+               //initialPreview: initialPreviewString,
+               //initialPreviewConfig: initialPreviewConfigJSON,   
+               initialPreview: initialPreviewForTeachersString,
+               initialPreviewConfig: initialPreviewConfigForTeachersJSON,  
+               initialPreviewAsData: true,
+               overwriteInitial: false,
+               maxFileSize: 5000,
+               previewZoomButtonClasses: previewZoomButtonClasses,
+               previewZoomButtonIcons: previewZoomButtonIcons,
+               fileActionSettings: fileActionSettings
+           });
+           
+           
+
+
+           // Disable/enable button
+           $('#btn-modify').on('click', function() {
+               $btn = $(this);
+               if ($btn.text() == 'Disable file input') {
+                   $('#file-input-methods').fileinput('disable');
+                   $btn.html('Enable file input');
+                   alert('Hurray! I have disabled the input and hidden the upload button.');
+               }
+               else {
+                   $('#file-input-methods').fileinput('enable');
+                   $btn.html('Disable file input');
+                   alert('Hurray! I have reverted back the input to enabled with the upload button.');
+               }
+           });
+       };
+
+
+       //
+       // Return objects assigned to module
+       //
+
+       return {
+           init: function() {
+               _componentFileUpload();
+           }
+       }
+   	}();
+
+
+   // Initialize module
+   // ------------------------------
+
+   document.addEventListener('DOMContentLoaded', function() {
+       FileUpload.init();
+   });
+
+    </script>
+    
+</body>
+</html>

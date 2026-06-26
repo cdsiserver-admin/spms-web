@@ -1,0 +1,81 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+	<!-- Main navbar -->
+	<div th:fragment="topbar" class="navbar navbar-expand-md navbar-light">
+
+		<!-- Header with logos -->
+		<div class="navbar-header navbar-dark d-none d-md-flex align-items-md-center">
+			<div class="navbar-brand navbar-brand-md">
+				<a th:href="@{index.html}" class="d-inline-block">
+					<img th:src="@{/global_assets/images/logo_light.png}" alt="">
+				</a>
+			</div>
+			
+			<div class="navbar-brand navbar-brand-xs">
+				<a th:href="@{index.html}" class="d-inline-block">
+					<img th:src="@{/global_assets/images/logo_icon_light.png}" alt="">
+				</a>
+			</div>
+		</div>
+		<!-- /header with logos -->
+	
+
+		<!-- Mobile controls -->
+		<div class="d-flex flex-1 d-md-none">
+			<div class="navbar-brand mr-auto">
+				<a th:href="@{index.html}" class="d-inline-block">
+					<img th:src="@{/global_assets/images/logo_dark.png}" alt="">
+				</a>
+			</div>	
+
+			<button class="navbar-toggler sidebar-mobile-main-toggle" type="button">
+				<i class="icon-paragraph-justify3"></i>
+			</button>
+		</div>
+		<!-- /mobile controls -->
+
+
+		<!-- Navbar content -->
+		<div class="collapse navbar-collapse" id="navbar-mobile">
+			<ul class="navbar-nav">
+				<li class="nav-item">
+					<a href="#" class="navbar-nav-link sidebar-control sidebar-main-toggle d-none d-md-block">
+						<i class="icon-paragraph-justify3"></i>
+					</a>
+				</li>				
+			</ul>
+
+			<span class="ml-md-3 mr-md-auto">&nbsp;</span>
+			
+		</div>
+		<!-- /navbar content -->
+		
+	</div>
+	<!-- /main navbar -->
+	
+	<th:block th:fragment="sidebar" th:switch="${session.actorObj.actorRole}">
+		<th:block th:case="'Admin'">
+			<th:block th:replace="fragments/admin_navbar::sidebar">Admin navbar goes here</th:block>
+		</th:block>
+		
+		<th:block th:case="'Teacher'">
+			<th:block th:replace="fragments/teacher_navbar::sidebar">Teacher navbar goes here</th:block>
+		</th:block>
+		
+		<th:block th:case="'Student'">
+			<th:block th:replace="fragments/student_navbar::sidebar">Student navbar goes here</th:block>
+		</th:block>
+		
+		<th:block th:case="'Parent'">
+			<th:block th:replace="fragments/parent_navbar::sidebar">Parent navbar goes here</th:block>
+		</th:block>
+	
+	</th:block>
+
+
+</body>
+
+
+</html>

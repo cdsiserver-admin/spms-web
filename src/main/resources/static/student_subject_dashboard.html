@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<title>SPMS - Student Performance Management System</title>
+
+	<!-- Global stylesheets -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
+	<link href="global_assets/css/icons/icomoon/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/bootstrap_limitless.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/layout.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/components.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/colors.min.css" rel="stylesheet" type="text/css">
+	<!-- /global stylesheets -->
+
+	<!-- Core JS files -->
+	<script src="global_assets/js/main/jquery.min.js"></script>
+	<script src="global_assets/js/main/bootstrap.bundle.min.js"></script>
+	<script src="global_assets/js/plugins/loaders/blockui.min.js"></script>
+	<!-- /core JS files -->
+
+	<!-- Theme JS files -->
+	<script src="global_assets/js/plugins/visualization/d3/d3.min.js"></script>
+	<script src="global_assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
+	<script src="global_assets/js/plugins/forms/styling/switchery.min.js"></script>
+	<script src="global_assets/js/plugins/ui/moment/moment.min.js"></script>
+	<script src="global_assets/js/plugins/pickers/daterangepicker.js"></script>
+
+	<script src="assets/js/app.js"></script>
+	<script src="global_assets/js/demo_pages/dashboard.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/streamgraph.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/sparklines.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/lines.js"></script>	
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/areas.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/donuts.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/bars.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/progress.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/heatmaps.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
+	<script src="global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
+	<!-- /theme JS files -->
+
+</head>
+
+<body>
+
+	<!-- Main navbar -->
+	<div class="navbar navbar-expand-md navbar-light">
+
+		<!-- Header with logos -->
+		<div class="navbar-header navbar-dark d-none d-md-flex align-items-md-center">
+			<div class="navbar-brand navbar-brand-md">
+				<a href="index.html" class="d-inline-block">
+					<img src="global_assets/images/logo_light.png" alt="">
+				</a>
+			</div>
+			
+			<div class="navbar-brand navbar-brand-xs">
+				<a href="index.html" class="d-inline-block">
+					<img src="global_assets/images/logo_icon_light.png" alt="">
+				</a>
+			</div>
+		</div>
+		<!-- /header with logos -->
+	
+
+		<!-- Mobile controls -->
+		<div class="d-flex flex-1 d-md-none">
+			<div class="navbar-brand mr-auto">
+				<a href="index.html" class="d-inline-block">
+					<img src="global_assets/images/logo_dark.png" alt="">
+				</a>
+			</div>	
+
+			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-mobile">
+				<i class="icon-tree5"></i>
+			</button>
+
+			<button class="navbar-toggler sidebar-mobile-main-toggle" type="button">
+				<i class="icon-paragraph-justify3"></i>
+			</button>
+		</div>
+		<!-- /mobile controls -->
+
+
+		<!-- Navbar content -->
+		<div class="collapse navbar-collapse" id="navbar-mobile">
+			<ul class="navbar-nav">
+				<li class="nav-item">
+					<a href="#" class="navbar-nav-link sidebar-control sidebar-main-toggle d-none d-md-block">
+						<i class="icon-paragraph-justify3"></i>
+					</a>
+				</li>				
+			</ul>
+
+			
+			<span class="ml-md-3 mr-md-auto">&nbsp;</span>
+			
+			 
+			<ul class="navbar-nav">
+				
+
+				<li class="nav-item dropdown">
+					<a href="#" class="navbar-nav-link dropdown-toggle caret-0" data-toggle="dropdown">
+						<i class="icon-bubbles4"></i>
+						<span class="d-md-none ml-2">Messages and Notifications</span>
+						<span class="badge badge-Lucas border-pink-400 ml-auto ml-md-0"></span>
+					</a>
+					
+					<div class="dropdown-menu dropdown-menu-right dropdown-content wmin-md-350">
+						<div class="dropdown-content-header">
+							<span class="font-weight-semibold">Messages and Notifications</span>
+							<a href="#" class="text-default"><i class="icon-compose"></i></a>
+						</div>
+
+						<div class="dropdown-content-body dropdown-scrollable">
+							<ul class="media-list">
+								<li class="media">
+									<div class="mr-3 position-relative">
+										<img src="images/student1.jpg" width="36" height="36" class="rounded-circle" alt="">
+									</div>
+
+									<div class="media-body">
+										<div class="media-title">
+											<a href="#">
+												<span class="font-weight-semibold">James Alexander</span>
+												<span class="text-muted float-right font-size-sm">04:58</span>
+											</a>
+										</div>
+
+										<span class="text-muted">who knows, maybe that would be the best thing for me...</span>
+									</div>
+								</li>
+
+								<li class="media">
+									<div class="mr-3 position-relative">
+										<img src="images/student1.jpg" width="36" height="36" class="rounded-circle" alt="">
+									</div>
+
+									<div class="media-body">
+										<div class="media-title">
+											<a href="#">
+												<span class="font-weight-semibold">Margo Baker</span>
+												<span class="text-muted float-right font-size-sm">12:16</span>
+											</a>
+										</div>
+
+										<span class="text-muted">That was something he was unable to do because...</span>
+									</div>
+								</li>
+
+								<li class="media">
+									<div class="mr-3">
+										<img src="images/student1.jpg" width="36" height="36" class="rounded-circle" alt="">
+									</div>
+									<div class="media-body">
+										<div class="media-title">
+											<a href="#">
+												<span class="font-weight-semibold">Jeremy Victorino</span>
+												<span class="text-muted float-right font-size-sm">22:48</span>
+											</a>
+										</div>
+
+										<span class="text-muted">But that would be extremely strained and suspicious...</span>
+									</div>
+								</li>
+
+								<li class="media">
+									<div class="mr-3">
+										<img src="images/student1.jpg" width="36" height="36" class="rounded-circle" alt="">
+									</div>
+									<div class="media-body">
+										<div class="media-title">
+											<a href="#">
+												<span class="font-weight-semibold">Beatrix Diaz</span>
+												<span class="text-muted float-right font-size-sm">Tue</span>
+											</a>
+										</div>
+
+										<span class="text-muted">What a strenuous career it is that I've chosen...</span>
+									</div>
+								</li>
+
+								<li class="media">
+									<div class="mr-3">
+										<img src="images/student1.jpg" width="36" height="36" class="rounded-circle" alt="">
+									</div>
+									<div class="media-body">
+										<div class="media-title">
+											<a href="#">
+												<span class="font-weight-semibold">Richard Vango</span>
+												<span class="text-muted float-right font-size-sm">Mon</span>
+											</a>
+										</div>
+										
+										<span class="text-muted">Other travelling salesmen live a life of luxury...</span>
+									</div>
+								</li>
+							</ul>
+						</div>
+
+						<div class="dropdown-content-footer bg-light">
+							<a href="#" class="text-grey mr-auto">All messages</a>
+							<div>
+								<a href="#" class="text-grey" data-popup="tooltip" title="Lucas all as read"><i class="icon-radio-unchecked"></i></a>
+								<a href="#" class="text-grey ml-2" data-popup="tooltip" title="Settings"><i class="icon-cog3"></i></a>
+							</div>
+						</div>
+					</div>
+				</li>
+
+				<li class="nav-item dropdown dropdown-user">
+					<a href="#" class="navbar-nav-link d-flex align-items-center dropdown-toggle" data-toggle="dropdown">
+						<img src="images/student1.jpg" class="rounded-circle mr-2" height="34" alt="">
+						<span>Lucas</span>
+					</a>
+
+					<div class="dropdown-menu dropdown-menu-right">
+						<a href="#" class="dropdown-item"><i class="icon-user-plus"></i> My profile</a>
+						<a href="#" class="dropdown-item"><i class="icon-coins"></i> My balance</a>
+						<a href="#" class="dropdown-item"><i class="icon-comment-discussion"></i> Messages <span class="badge badge-pill bg-indigo-400 ml-auto">58</span></a>
+						<div class="dropdown-divider"></div>
+						<a href="#" class="dropdown-item"><i class="icon-cog5"></i> Account settings</a>
+						<a href="#" class="dropdown-item"><i class="icon-switch2"></i> Logout</a>
+					</div>
+				</li>
+			</ul>
+		</div>
+		<!-- /navbar content -->
+		
+	</div>
+	<!-- /main navbar -->
+
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<!-- Main sidebar -->
+		<div class="sidebar sidebar-dark sidebar-main sidebar-expand-md">
+
+			<!-- Sidebar mobile toggler -->
+			<div class="sidebar-mobile-toggler text-center">
+				<a href="#" class="sidebar-mobile-main-toggle">
+					<i class="icon-arrow-left8"></i>
+				</a>
+				Navigation
+				<a href="#" class="sidebar-mobile-expand">
+					<i class="icon-screen-full"></i>
+					<i class="icon-screen-normal"></i>
+				</a>
+			</div>
+			<!-- /sidebar mobile toggler -->
+
+
+			<!-- Sidebar content -->
+			<div class="sidebar-content">
+				
+				<!-- User menu -->
+				<div class="sidebar-user">
+					<div class="card-body">
+						<div class="media">
+							<div class="mr-3">
+								<a href="#"><img src="images/student1.jpg" width="38" height="38" class="rounded-circle" alt=""></a>
+							</div>
+
+							<div class="media-body">
+								<div class="media-title font-weight-semibold">Lucas Peralta</div>
+								<div class="font-size-xs opacity-50">
+									<i class="icon-shutter font-size-sm"></i> &nbsp;Student
+								</div>
+							</div>
+
+							<div class="ml-3 align-self-center">
+								<a href="#" class="text-white"><i class="icon-cog3"></i></a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- /user menu -->
+
+				
+				<!-- Main navigation -->
+				<div class="card card-sidebar-mobile">
+					<ul class="nav nav-sidebar" data-nav-type="accordion">
+
+						<!-- Main -->						
+						<li class="nav-item">
+							<a href="student_dashboard.html" class="nav-link active">
+								<i class="icon-home4"></i>
+								<span>
+									Dashboard									
+								</span>
+							</a>
+						</li>						
+						<li class="nav-item">
+							<a href="#" class="nav-link">
+								<i class="icon-profile"></i>
+								<span>
+									Profile									
+								</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-link">
+								<i class="icon-user-lock"></i>
+								<span>
+									Change Password									
+								</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a href="student_calendar.html" class="nav-link">
+								<i class="icon-calendar2"></i>
+								<span>
+									My Calendar									
+								</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-link">
+								<i class="icon-exit"></i>
+								<span>
+									Logout									
+								</span>
+							</a>
+						</li>
+						
+						
+						
+						<!-- /layout -->
+							
+					</ul>
+				</div>
+				<!-- /main navigation -->
+
+			</div>
+			<!-- /sidebar content -->
+			
+		</div>
+		<!-- /main sidebar -->
+
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2"></i> <span class="font-weight-semibold">Subject - Science ( Charles Xavier )</h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+
+			<!-- Content area -->
+			<div class="content pt-0">
+
+				
+
+
+				<!-- Dashboard content -->
+				<div class="row">
+					<div class="col-sm-6 col-xl-4">
+						<div class="card card-body">
+							<div class="media mb-3">
+								<div class="media-body">
+									<h1 class="font-weight-semibold mb-0">3</h1>
+									<span class="text-muted">Total Projects</span>
+								</div>
+
+								<div class="ml-3 align-self-center">
+									<i class="icon-cog3 icon-2x text-indigo-400 opacity-75"></i>
+								</div>
+							</div>
+
+							<div class="progress mb-2" style="height: 0.125rem;">
+								<div class="progress-bar bg-indigo-400" style="width: 67%">
+									<span class="sr-only">75% Complete</span>
+								</div>
+							</div>
+
+							<div>
+				                <span class="float-right">75%</span>
+				                Submitted 2 out of 3	
+			                </div>
+						</div>
+					</div>
+
+					<div class="col-sm-6 col-xl-4">
+						<div class="card card-body">
+							<div class="media mb-3">
+								<div class="media-body">
+									<h1 class="font-weight-semibold mb-0">10</h1>
+									<span class="text-muted">Total Exams</span>
+								</div>
+
+								<div class="ml-3 align-self-center">
+									<i class="icon-pulse2 icon-2x text-danger-400 opacity-75"></i>
+								</div>
+							</div>
+
+							<div class="progress mb-2" style="height: 0.125rem;">
+								<div class="progress-bar bg-danger-400" style="width: 100%">
+									<span class="sr-only">100% Complete</span>
+								</div>
+							</div>
+			                
+			                <div>
+			                	<span class="float-right">100%</span>
+			                	Taken 10 out of 10
+			                </div>
+						</div>
+					</div>
+
+					<div class="col-sm-6 col-xl-4">
+						<div class="card card-body">
+							<div class="media mb-3">
+								<div class="mr-3 align-self-center">
+									<i class="icon-cog3 icon-2x text-blue-400 opacity-75"></i>
+								</div>
+
+								<div class="media-body">
+									<h1 class="font-weight-semibold mb-0">16</h1>
+									<span class="text-muted">Total Homeworks</span>
+								</div>
+							</div>
+
+							<div class="progress mb-2" style="height: 0.125rem;">
+								<div class="progress-bar bg-blue" style="width: 50%">
+									<span class="sr-only">50% Complete</span>
+								</div>
+							</div>
+			                
+			                <div>
+			                	<span class="float-right">50%</span>
+			                	Submitted 8 out of 16
+			                </div>
+						</div>
+					</div>
+					
+					
+				</div>	
+
+				<div class="row">
+					<div class="col-xl-12">
+					
+						
+					
+						<!-- Project List -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Projects List</h5>
+								<div class="header-elements">
+									<div class="list-icons">
+										<a class="list-icons-item">
+											<div class="form-group form-group-feedback form-group-feedback-right">
+													<input type="text" class="form-control" id="mobile" placeholder="Search">
+													<div class="form-control-feedback">
+														<i class="icon-search4 text-muted" id="mobileIcon"></i>
+													</div>
+											</div>
+										</a>
+										<a class="list-icons-item" data-action="collapse"></a>
+										<a class="list-icons-item" data-action="reload"></a>
+										<a class="list-icons-item" data-action="remove"></a>
+									</div>
+								</div>
+							</div>
+					
+
+							<table class="table datatable-basic">
+								<thead>
+									<tr>
+										<th>Date</th>
+										<th>Project Title</th>
+										<th>Submitted</th>
+										<th>Score</th>
+										<th>Status</th>
+										<th class="text-center">Actions</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>June 20 2019</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-teal-400 rounded-round btn-icon btn-sm">
+														<span class="letter-icon">T</span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">Table of Elements</a>											
+												</div>
+											</div>
+										</td>
+										<td><span class="badge bg-danger-400">Not Submitted</span></td>																
+										<td>0/100</td>	
+										<td><span class="badge bg-danger-400">Not Submitted</span></td>
+										<td class="text-center">
+											<div class="list-icons">
+												<div class="dropdown">
+													<a href="#" class="list-icons-item" data-toggle="dropdown">
+														<i class="icon-menu9"></i>
+													</a>
+
+													<div class="dropdown-menu dropdown-menu-right">
+														<a href="student_chatblank_dashboard.html" class="dropdown-item"><i class="icon-file-pdf"></i> Send Inquiry</a>
+														<a href="student_chat_dashboard.html" class="dropdown-item"><i class="icon-file-excel"></i> View Details</a>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+									
+									<tr>
+										<td>June 5 2019</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-teal-400 rounded-round btn-icon btn-sm">
+														<span class="letter-icon">B</span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">Branches of Science</a>											
+												</div>
+											</div>
+										</td>
+										<td><span class="badge bg-success-400">Submitted</span></td>																
+										<td>87/100</td>	
+										<td><span class="badge bg-success-400">Passed</span></td>
+										<td class="text-center">
+											<div class="list-icons">
+												<div class="dropdown">
+													<a href="#" class="list-icons-item" data-toggle="dropdown">
+														<i class="icon-menu9"></i>
+													</a>
+
+													<div class="dropdown-menu dropdown-menu-right">
+														<a href="student_chatblank_dashboard.html" class="dropdown-item"><i class="icon-file-pdf"></i> Send Inquiry</a>
+														<a href="student_chat_dashboard.html" class="dropdown-item"><i class="icon-file-excel"></i> View Details</a>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+									
+									<tr>
+										<td>May 25 2019</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-teal-400 rounded-round btn-icon btn-sm">
+														<span class="letter-icon">F</span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">Famous Scientist</a>											
+												</div>
+											</div>
+										</td>
+										<td><span class="badge bg-success-400">Submitted</span></td>																
+										<td>65/100</td>	
+										<td><span class="badge bg-danger-400">Failed</span></td>
+										<td class="text-center">
+											<div class="list-icons">
+												<div class="dropdown">
+													<a href="#" class="list-icons-item" data-toggle="dropdown">
+														<i class="icon-menu9"></i>
+													</a>
+
+													<div class="dropdown-menu dropdown-menu-right">
+														<a href="student_chatblank_dashboard.html" class="dropdown-item"><i class="icon-file-pdf"></i> Send Inquiry</a>
+														<a href="student_chat_dashboard.html" class="dropdown-item"><i class="icon-file-excel"></i> View Details</a>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<!-- /Project List -->
+						
+						<!-- Homework List -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Homeworks List</h5>
+								<div class="header-elements">
+									<div class="list-icons">
+										<a class="list-icons-item">
+											<div class="form-group form-group-feedback form-group-feedback-right">
+													<input type="text" class="form-control" id="mobile" placeholder="Search">
+													<div class="form-control-feedback">
+														<i class="icon-search4 text-muted" id="mobileIcon"></i>
+													</div>
+											</div>
+										</a>
+										<a class="list-icons-item" data-action="collapse"></a>
+										<a class="list-icons-item" data-action="reload"></a>
+										<a class="list-icons-item" data-action="remove"></a>
+									</div>
+								</div>
+							</div>
+					
+
+							<table class="table datatable-basic">
+								<thead>
+									<tr>
+										<th>Date</th>
+										<th>Homework Title</th>
+										<th>Submitted</th>
+										<th>Score</th>
+										<th>Status</th>
+										<th class="text-center">Actions</th>
+									</tr>
+								</thead>
+								<tbody>
+								
+									<tr>
+										<td>June 5 2019</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-teal-400 rounded-round btn-icon btn-sm">
+														<span class="letter-icon">B</span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">Branches of Science</a>											
+												</div>
+											</div>
+										</td>
+										<td><span class="badge bg-success-400">Submitted</span></td>																
+										<td>12/15</td>	
+										<td><span class="badge bg-success-400">Passed</span></td>
+										<td class="text-center">
+											<div class="list-icons">
+												<div class="dropdown">
+													<a href="#" class="list-icons-item" data-toggle="dropdown">
+														<i class="icon-menu9"></i>
+													</a>
+
+													<div class="dropdown-menu dropdown-menu-right">
+														<a href="student_chatblank_dashboard.html" class="dropdown-item"><i class="icon-file-pdf"></i> Send Inquiry</a>
+														<a href="student_chat_dashboard.html" class="dropdown-item"><i class="icon-file-excel"></i> View Details</a>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+									
+									<tr>
+										<td>June 20 2019</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-teal-400 rounded-round btn-icon btn-sm">
+														<span class="letter-icon">T</span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">Table of Elements</a>											
+												</div>
+											</div>
+										</td>
+										<td><span class="badge bg-danger-400">Not Submitted</span></td>																
+										<td>0/25</td>	
+										<td><span class="badge bg-danger-400">Not Submitted</span></td>
+										<td class="text-center">
+											<div class="list-icons">
+												<div class="dropdown">
+													<a href="#" class="list-icons-item" data-toggle="dropdown">
+														<i class="icon-menu9"></i>
+													</a>
+
+													<div class="dropdown-menu dropdown-menu-right">
+														<a href="student_chatblank_dashboard.html" class="dropdown-item"><i class="icon-file-pdf"></i> Send Inquiry</a>
+														<a href="student_chat_dashboard.html" class="dropdown-item"><i class="icon-file-excel"></i> View Details</a>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+									
+									
+									
+									<tr>
+										<td>May 25 2019</td>
+										<td>
+											<div class="d-flex align-items-center">
+												<div class="mr-3">
+													<a href="#" class="btn bg-teal-400 rounded-round btn-icon btn-sm">
+														<span class="letter-icon">F</span>
+													</a>
+												</div>
+												<div>
+													<a href="#" class="text-default font-weight-semibold letter-icon-title">Famous Scientist</a>											
+												</div>
+											</div>
+										</td>
+										<td><span class="badge bg-success-400">Submitted</span></td>																
+										<td>7/25</td>	
+										<td><span class="badge bg-danger-400">Failed</span></td>
+										<td class="text-center">
+											<div class="list-icons">
+												<div class="dropdown">
+													<a href="#" class="list-icons-item" data-toggle="dropdown">
+														<i class="icon-menu9"></i>
+													</a>
+
+													<div class="dropdown-menu dropdown-menu-right">
+														<a href="student_chatblank_dashboard.html" class="dropdown-item"><i class="icon-file-pdf"></i> Send Inquiry</a>
+														<a href="student_chat_dashboard.html" class="dropdown-item"><i class="icon-file-excel"></i> View Details</a>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<!-- /Homework List -->
+						
+						<!-- Exam List -->
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Exam List</h5>
+								<div class="header-elements">
+									<div class="list-icons">
+										<a class="list-icons-item">
+											<div class="form-group form-group-feedback form-group-feedback-right">
+													<input type="text" class="form-control" id="mobile" placeholder="Search">
+													<div class="form-control-feedback">
+														<i class="icon-search4 text-muted" id="mobileIcon"></i>
+													</div>
+											</div>
+										</a>
+										<a class="list-icons-item" data-action="collapse"></a>
+										<a class="list-icons-item" data-action="reload"></a>
+										<a class="list-icons-item" data-action="remove"></a>
+									</div>
+								</div>
+							</div>
+					
+
+							<table class="table datatable-basic">
+								<thead>
+									<tr>
+										<th>Date</th>										
+										<th>Taken</th>
+										<th>Score</th>
+										<th>Status</th>
+										<th class="text-center">Actions</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>June 20 2019</td>
+										
+										<td><span class="badge bg-danger-400">No</span></td>																
+										<td>0/25</td>	
+										<td><span class="badge bg-danger-400">Failed</span></td>
+										<td class="text-center">
+											<div class="list-icons">
+												<div class="dropdown">
+													<a href="#" class="list-icons-item" data-toggle="dropdown">
+														<i class="icon-menu9"></i>
+													</a>
+
+													<div class="dropdown-menu dropdown-menu-right">
+														<a href="student_chatblank_dashboard.html" class="dropdown-item"><i class="icon-file-pdf"></i> Send Inquiry</a>
+														<a href="student_chat_dashboard.html" class="dropdown-item"><i class="icon-file-excel"></i> View Details</a>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+									
+									<tr>
+										<td>June 5 2019</td>
+										
+										<td><span class="badge bg-success-400">Yes</span></td>																
+										<td>8/10</td>	
+										<td><span class="badge bg-success-400">Passed</span></td>
+										<td class="text-center">
+											<div class="list-icons">
+												<div class="dropdown">
+													<a href="#" class="list-icons-item" data-toggle="dropdown">
+														<i class="icon-menu9"></i>
+													</a>
+
+													<div class="dropdown-menu dropdown-menu-right">
+														<a href="student_chatblank_dashboard.html" class="dropdown-item"><i class="icon-file-pdf"></i> Send Inquiry</a>
+														<a href="student_chat_dashboard.html" class="dropdown-item"><i class="icon-file-excel"></i> View Details</a>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+									
+									<tr>
+										<td>May 25 2019</td>
+										
+										<td><span class="badge bg-success-400">Yes</span></td>																
+										<td>35/50</td>	
+										<td><span class="badge bg-danger-400">Failed</span></td>
+										<td class="text-center">
+											<div class="list-icons">
+												<div class="dropdown">
+													<a href="#" class="list-icons-item" data-toggle="dropdown">
+														<i class="icon-menu9"></i>
+													</a>
+
+													<div class="dropdown-menu dropdown-menu-right">
+														<a href="student_chatblank_dashboard.html" class="dropdown-item"><i class="icon-file-pdf"></i> Send Inquiry</a>
+														<a href="student_chat_dashboard.html" class="dropdown-item"><i class="icon-file-excel"></i> View Details</a>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<!-- /Exam List -->
+						
+					
+					</div>
+				</div>
+				
+				
+				<!-- /dashboard content -->
+
+			</div>
+			<!-- /content area -->
+
+
+			<!-- Footer -->
+			<div class="navbar navbar-expand-lg navbar-light">
+				<div class="text-center d-lg-none w-100">
+					<button type="button" class="navbar-toggler dropdown-toggle" data-toggle="collapse" data-target="#navbar-footer">
+						<i class="icon-unfold mr-2"></i>
+						Footer
+					</button>
+				</div>
+
+				<div class="navbar-collapse collapse" id="navbar-footer">
+					<span class="navbar-text">
+						&copy; 2020 <a href="#">Student Performance Management System</a> by <a href="http://cdsi.ph" target="_blank">Complete Digital Solutions Inc.</a>
+					</span>
+
+					<ul class="navbar-nav ml-lg-auto">
+						<li class="nav-item"><a href="https://kopyov.ticksy.com/" class="navbar-nav-link" target="_blank"><i class="icon-lifebuoy mr-2"></i> Support</a></li>
+						<li class="nav-item"><a href="http://demo.interface.club/limitless/docs/" class="navbar-nav-link" target="_blank"><i class="icon-file-text2 mr-2"></i> Docs</a></li>
+					</ul>
+				</div>
+			</div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+
+</body>
+</html>

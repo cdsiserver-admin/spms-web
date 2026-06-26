@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<div th:replace="fragments/common_navbar::sidebar" >Sidebar goes here</div>
+
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i class="icon-arrow-left52 mr-2"></i> <span class="font-weight-semibold">Project Templates</span></h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+			<!-- Content area -->
+			<div class="content pt-0">								
+				<div class="row">
+					<div class="col-xl-12">			
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 class="card-title">Project Template List</h5>
+								<div class="header-elements">
+									<div class="list-icons">
+										<a th:href="@{/teachers/createproject}" class="list-icons-item">
+											<button type="button" class="btn bg-primary-400">Add Project</button>											
+										</a>										
+									</div>
+								</div>
+							</div>
+					
+
+							<table class="table table-bordered table-hover" id="dataTables-projectList">
+								<thead>
+									<tr>
+										<th>Project Title</th>										
+										<th>Project Description</th>
+										<th>Subject</th>										
+										<th class="text-center">Action</th>
+									</tr>
+								</thead>
+								<tbody>
+								
+								</tbody>
+							</table>
+						</div>									
+					</div>
+				</div>
+			</div>
+			<!-- /content area -->
+
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+	
+	<script th:inline="javascript">
+    
+	    $(document).ready(function() {     
+	        
+	    	$(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	    	$("#projectMainSubMenu").addClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#projectMgtNavSub1").addClass("active");
+	        
+			displayProjectListDatatable();
+			
+			function displayProjectListDatatable(){
+	    		
+				let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/ '';
+	    		var dataTable = $('#dataTables-projectList').DataTable({	    			
+	    			"ajax" : {
+	    				url : contextRoot + "/teachers/projectManagementDto",
+	    				dataSrc: "projectList",
+	    			},	    			
+	    			responsive: false,
+	    			"lengthMenu": [5, 10, 25, 50],
+	    			"columnDefs": [
+	    			    { "width": "5%", "targets": 3 }
+	    			],
+	    			"columns": [
+	    				{ data: "projectTitle" },
+	    				{ data: "projectDescription"},
+	    				{ 
+	    					data: "subjectName",
+	    					render : function(data, type, row, meta) {	    						
+	    						return "<div class='d-flex align-items-center'><div class='mr-3'><a class='btn bg-teal-400 rounded-round btn-icon btn-sm'><span class='letter-icon'>"+ data.substring(0,1) + "</span></a></div><div><a class='text-default font-weight-semibold letter-icon-title'>" + data + "</a></div></div>";		    						
+	    					}
+	    				},  				
+	    				{
+							data: "projectId",
+							render: function(data, type, row, meta) {								
+								return (`
+                                    <div class="list-icons">
+										<div class="dropdown">
+											<a href="#" class="list-icons-item" data-toggle="dropdown">
+												<i class="icon-menu9"></i>
+											</a>
+											<div class="dropdown-menu dropdown-menu-right">														
+												<a href="${contextRoot}/teachers/editproject/${data}" class="dropdown-item"><i class="icon-pencil7"></i> Edit</a>
+												<a href="${contextRoot}/teachers/assignproject/${data}" class="dropdown-item"><i class="icon-import"></i> Assign Project</a>							
+												<a href="${contextRoot}/teachers/viewprojectassignments/${data}" class="dropdown-item"><i class="icon-import"></i> View Project Assignments</a>					
+											</div>
+										</div>
+									</div>
+                                `);
+							}
+						}
+	    			]
+	    		});  		
+	    	} //end displayProjectListDatatable()
+	    });
+    
+    </script>
+	
+	
+
+</body>
+</html>

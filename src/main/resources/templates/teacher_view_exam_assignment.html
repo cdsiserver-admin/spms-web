@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<th:block th:replace="fragments/common::header('__#{title.generic}__')">Header goes here</th:block>
+
+</head>
+
+<body>
+
+	<div th:replace="fragments/common_navbar::topbar">Topbar goes here</div>
+					
+	<!-- Page content -->
+	<div class="page-content">
+
+		<div th:replace="fragments/common_navbar::sidebar" >Sidebar goes here</div>
+
+		<!-- Main content -->
+		<div class="content-wrapper">
+
+			<!-- Page header -->
+			<div class="page-header">
+				<div class="page-header-content header-elements-md-inline">
+					<div class="page-title d-flex">
+						<h4><i onclick="goBack()" class="icon-arrow-left52 mr-2" style="cursor: pointer;"></i> <span class="font-weight-semibold">Exam Assignment List</h4>
+						<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+					</div>					
+				</div>
+			</div>
+			<!-- /page header -->
+
+
+			<!-- Content area -->
+			<div class="content pt-0">								
+				<div class="row">
+					<div class="col-xl-12">
+						<div class="card">
+							<div class="card-header header-elements-inline">
+								<h5 th:text="${exam.examTitle}+' ('+ ${exam.subjectName} +')'" class="card-title">Exam Assignment List</h5>								
+							</div>					
+
+							<table class="table table-bordered table-hover" id="dataTables-examAssignmentList">
+								<thead>
+									<tr>
+										<th>Exam Date</th>																				
+										<th>Assignment Type</th>
+										<th>Assigned To</th>																			
+										<th class="text-center">Action</th>
+									</tr>
+								</thead>
+								<tbody>
+								
+								</tbody>
+							</table>
+						</div>													
+					</div>
+				</div>
+			</div>
+			<!-- /content area -->
+
+			<!-- Footer -->
+			<div th:replace="fragments/common :: footer"></div>
+			<!-- /footer -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+	
+	<!-- /Start of javascript -->
+	<script>
+        function goBack() {
+        	window.history.back();
+        }
+    </script>
+    
+    <script th:inline="javascript">
+    
+	    $(document).ready(function() {     
+	        
+	    	$(".nav-item").removeClass("nav-item-expanded nav-item-open");
+	    	$("#examMainSubMenu").addClass("nav-item-expanded nav-item-open");
+	        $(".nav-link").removeClass("active");
+			$("#examMgtNavSub2").addClass("active");
+	        
+			displayExamAssignmentListDatatable();
+			
+			function displayExamAssignmentListDatatable(){
+	    		
+				let contextRoot = /*[[${#httpServletRequest.getContextPath()}]]*/ '';
+				let examId = /*[[${examId}]]*/ '';
+	    		var dataTable = $('#dataTables-examAssignmentList').DataTable({	    			
+	    			"ajax" : {
+	    				url : contextRoot + "/teachers/viewExamAssignmentDto/"+examId,
+	    				dataSrc: "examAssignmentList",
+	    			},	    			
+	    			"lengthMenu": [10, 25, 50],	    	
+	    			"columnDefs": [
+	    			    { "width": "5%", "targets": 3 }
+	    			],
+	    			"columns": [	    				
+	    				{ data: "examDate" },	    					    					    				
+	    				{
+							data: "assignmentTypeName",
+							render: function(data, type, row, meta) {	
+								if(row.assignmentType === 'I'){
+									return (`
+										<div class="d-flex align-items-center">
+											<div class="mr-3">												
+												<a class="btn bg-primary-400 rounded-round btn-icon btn-sm">
+													<span class="letter-icon">I</span>
+												</a>												
+											</div>
+											<div>
+												<a class="text-default font-weight-semibold letter-icon-title">Individual</a>											
+											</div>
+										</div>
+									`);
+								} else {
+									return (`
+											<div class="d-flex align-items-center">
+											<div class="mr-3">												
+												<a class="btn bg-violet-400 rounded-round btn-icon btn-sm">
+													<span class="letter-icon">S</span>
+												</a>												
+											</div>
+											<div>
+												<a class="text-default font-weight-semibold letter-icon-title">Section</a>											
+											</div>
+										</div>
+									`);
+								}								
+							}
+						},
+	    				{ data: "assignedTo" },	    					    				
+	    				{
+							data: "studentExamId",
+							render: function(data, type, row, meta) {	
+								if(row.assignmentType === 'I'){
+									return (`
+										<div class="mr-3">										
+											<a href="${contextRoot}/teachers/examindividualdetails/${data}"class="list-icons-item" >
+												<i class="icon-pencil7"></i>
+											</a>
+										</div>
+									`);
+								} else {
+									return (`
+										<div class="mr-3">										
+											<a href="${contextRoot}/teachers/examsectiondetails/${data}"class="list-icons-item" >
+												<i class="icon-pencil7"></i>
+											</a>
+										</div>
+									`);
+								}								
+							}
+						}
+	    			]
+	    		});  		
+	    	} //end displayExamAssignmentListDatatable()
+	    });
+    
+    </script>
+    
+</body>
+</html>
